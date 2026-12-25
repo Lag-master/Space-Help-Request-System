@@ -63,6 +63,13 @@
     { id: 'p4', n: '英文版', k: 'p', room: REC, lang: 'en', set: a => a.P.ev('tap', { sel: HELP }), notes: [
       ['L', 'P', '#langbtn', '', '中英切換', '手機不是中文時，會自動顯示英文。', async a => { await a.P.click('#langbtn'); }, '切換語言'],
       ['R', 'P', CAT, '', '自動翻譯', '翻得不好，可以在設定裡自己改。', 'd3']] },
+    { id: 'p9', n: '暫停使用', k: 'p', room: STU, plain: true, pre: s => s.stop(STU), notes: [
+      ['L', 'P', 'div', '', '地點停用時', '掃 QR code 會看到這一頁，不能送出求助。'],
+      ['R', 'P', 'div', '', '重新開放', '在「設定」把地點打開，原本的 QR code 就能再用。', 'd3']] },
+    { id: 'p10', n: '網路中斷', k: 'p', room: REC, set: async a => { await a.P.ev('net', false); await a.P.ev('tap', { sel: HELP }); await a.P.ev('tap', { sel: CAT, text: '麥克風' }); await a.P.ev('tap', { sel: '[data-act="tipsend"]' }); await a.P.until('has', { sel: '[data-act="retry"]' }); }, notes: [
+      ['L', 'P', '.state', '', '沒有網路', '會提醒求助可能沒有送出，不會讓人一直空等。'],
+      ['L', 'P', '[data-act="retry"]', '', '重新連線', '網路恢復後按這裡。不按也會自動重試。', async a => { await a.P.ev('net', true); await a.P.click('[data-act="retry"]'); await a.idle(); }, '恢復網路並重試'],
+      ['R', 'P', '.bfoot', '', '聯絡方式', '一直連不上，就改打頁面下方的分機。']] },
     idleRoom('p5', '攝影棚', STU, '攝影棚顯示拍攝的動畫。', '燈光、相機、提詞機和錄影軟體。'),
     idleRoom('p6', '自製室', 'DEMOmedia1', '自製室顯示電腦作業的動畫。', '電腦、軟體、螢幕和網路。'),
     idleRoom('p7', '教室', CLA, '教室顯示上課的動畫。', '投影機、麥克風、電腦和網路。'),
@@ -72,8 +79,8 @@
     { id: 'n1', n: '同時送出的通知', k: 's', pre: s => s.help(REC, '麥克風'), view: 'notice', notes: [
       ['L', 'S', '.cd.ml', '', 'Email', '寄到設定好的信箱，最多 5 個。'],
       ['L', 'S', '.cd.dk', '', '桌面通知', '辦公頁開著時，電腦右下角會跳出來。Chrome 可能會擋下，請用響鈴、Email 或 Teams。'],
-      ['R', 'S', '.cd.tm', '', 'Teams 頻道', '手機裝了 Teams，人不在座位也收得到。'],
-      ['R', 'S', '#sN', '', '三種都能分開開關', '在辦公頁的「設定」調整。', 'd5']] },
+      ['R', 'S', '.cd.tm', '', 'Teams 頻道', '手機裝了 Teams，人不在座位也收得到。有人前往或取消前往，也會再傳一則。'],
+      ['R', 'S', '#sN', '', '都能分開開關', '在辦公頁的「設定」調整，響鈴也在那裡。', 'd5']] },
 
     // ---------- 辦公頁 ----------
     { id: 'c1', n: '好幾間同時求助', k: 'o', view: 'monitor', pre: s => { s.help(CLA, '投影機'); s.skip(3 * 6e4); s.help(REC, '麥克風'); s.go(CLA, 'desk'); s.skip(1.2 * 6e4); s.help(STU, '燈光'); s.skip(6e4); }, set: a => a.O.ev('into', { sel: '#rows .row.going', block: 'end' }), notes: [
@@ -82,7 +89,7 @@
       ['R', 'O', '#rows .row.going', '', '同事已經出發', '顯示是誰，不用再互相問。'],
       ['R', 'O', '#hero .hsub', '', '等太久會標出來', '超過 30 分鐘顯示「超時」，時間可以改。', 'd7']] },
     { id: 'c2', n: '統計', k: 'o', view: 'stats', to: [['c3', 'O', '[data-act="stx"][data-v="pdf"]', '', 'over']], notes: [
-      ['L', 'O', '.stseg', '', '期間', '本月、近 3 個月、近 12 個月、年度，或自己選日期。', async a => { await a.O.click('.stseg button', '近 12 個月'); await a.idle(); }, '看近 12 個月'],
+      ['L', 'O', '.stseg', '', '期間', '本月、近 3 個月、近 12 個月、年度，或自己選日期（一次最多一年）。', async a => { await a.O.click('.stseg button', '近 12 個月'); await a.idle(); }, '看近 12 個月'],
       ['L', 'O', '#stkpi', '', '六個數字', '件數、多久有人回應、多久處理完、有幾件等太久。'],
       ['L', 'O', '#sttrend', '', '趨勢', '哪個月特別忙，可以提早排人力。'],
       ['R', 'O', '#stloc', '', '只看一個地點', '下面所有數字會跟著換。', async a => { await a.O.cur('#stloc', { pick: '錄音間 1' }); await a.idle(); }, '選錄音間 1'],
@@ -94,7 +101,7 @@
       ['R', 'O', '#stevents', '', '異常紀錄', '密碼一直輸錯、通知沒寄出、忘了按「已處理」都會列出來。']] },
     { id: 'c3', n: 'PDF 報表', k: 's', view: 'report', notes: [
       ['L', 'S', '.pg img', '', 'A4 報表', '件數、趨勢和各空間的問題類型。'],
-      ['R', 'S', '.pg img:last-child', '', '跟著篩選走', '選了哪個期間、哪個地點，報表就是那個範圍。', 'c2']] },
+      ['R', 'S', '.pg img:last-child', '', '跟著篩選走', '全部地點：每個空間一張圓餅圖。單一地點：列出完整的問題排行。', 'c2']] },
     { id: 'c5', n: '分享 QR code', k: 'o', view: 'share', notes: [
       ['L', 'O', '#sharearea img.qr', '', 'QR code', '每個空間一張。圖上是示範網址，掃了不會連到系統。'],
       ['R', 'O', '#sharearea a[download]', '', '下載', '印出來貼在門口。'],
@@ -109,17 +116,19 @@
       ['R', 'O', '#loginf', '', '值班人員', '只有監看、統計、分享，和自己電腦的響鈴、桌面通知。', async a => { await a.O.type('#lid', 'desk'); await a.O.type('#lpw', 'demo1234'); await a.O.click('#lbtn'); await a.idle(); await sleep(500); await a.O.click('.nav button', '設定'); }, '用值班人員登入', null, false, true],
       ['L', 'O', '#login .note', '', '記住 30 天', '公用電腦用完記得按登出。']] },
     { id: 'd2', n: '外觀', k: 'o', view: 'settings', set: block('#s-look'), notes: [
-      ['L', 'O', '#b_logo', '', '單位 Logo', '貼上圖片連結。放在雲端硬碟的圖要先開共用。'],
+      ['L', 'O', '#b_logo', '', '單位 Logo', '貼上圖片連結。放在雲端硬碟的圖要先開共用。深色模式可以另外放一張。'],
       ['L', 'O', '#b_head', '', '頁首文字', '改了會先在這裡預覽。', async a => { await a.O.type('#b_head', '影音服務中心'); }, '改名稱'],
       ['R', 'O', '#b_theme', '', '深色模式', '可以固定，也可以跟著手機切換。', async a => { await a.O.click('#b_theme button', '深色'); }, '切成深色'],
       ['R', 'O', '#b_foot', '', '頁尾聯絡方式', '斷線或鎖定時，會請使用者改打這裡的電話。'],
-      ['R', 'O', '#savebar', '', '記得儲存', '改完按下方的「儲存」，手機頁才會套用。', async a => { if (!(await a.O.ev('has', { sel: 'body.sbon' }))) await a.O.type('#b_head', '影音服務中心'); await save(a); }, '改名並儲存']] },
+      ['R', 'O', '#savebar', '', '記得儲存', '改完按下方的「儲存」，手機頁才會套用。不想改了，按「放棄變更」。', async a => { if (!(await a.O.ev('has', { sel: 'body.sbon' }))) await a.O.type('#b_head', '影音服務中心'); await save(a); }, '改名並儲存'],
+      ['L', 'O', '.colors', '', '背景色', '淺色、深色各設一種，文字顏色會自動跟著換。', async a => { await a.O.cur('#b_bg', { pick: '#e4eef4' }); }, '換成淡藍色']] },
     { id: 'd3', n: '地點', k: 'o', view: 'settings', set: block('#s-rooms'), notes: [
       ['L', 'O', '#roomsarea .sw', '', '啟用／停用', '整修時先停用，掃 QR code 會看到「暫停使用」。', async a => { await a.O.click('#roomsarea .sw'); await a.idle(); }, '停用攝影棚 A'],
       ['L', 'O', '#r_cats_DEMOstudio', '', '問題選項', '用頓號分開，最多 10 個。'],
-      ['L', 'O', '#e_wel_DEMOstudio', '', '英文', '灰色字是自動翻譯，自己填的優先。'],
+      ['L', 'O', '#e_wel_DEMOstudio', '', '英文', '灰色字是自動翻譯，自己填的優先。沒看到這一欄，就勾選上方的「顯示英文欄位」。'],
       ['R', 'O', '#r_type_DEMOstudio', '', '空間類型', '決定動畫、預設的問題和排錯提示。'],
-      ['R', 'O', '#newroom', '', '新增地點', '新增後到「分享」拿 QR code。', async a => { await a.O.type('#newroom', '剪輯室'); await a.O.cur('#newtype', { pick: '自製室' }); await a.O.click('[data-act="addroom"]'); await a.idle(); }, '新增剪輯室']] },
+      ['R', 'O', '#newroom', '', '新增地點', '新增後到「分享」拿 QR code。', async a => { await a.O.type('#newroom', '剪輯室'); await a.O.cur('#newtype', { pick: '自製室' }); await a.O.click('[data-act="addroom"]'); await a.idle(); }, '新增剪輯室'],
+      ['R', 'O', '#r_wel_DEMOstudio', '', '歡迎提示', '顯示在手機頁首頁，按鈕的上方。']] },
     { id: 'd4', n: '自行排錯', k: 'o', view: 'settings', set: async a => { await a.O.ev('open', '#rm_DEMOrecord .rtips'); await sleep(120); await a.O.ev('into', { sel: '#rm_DEMOrecord .rtips', block: 'start' }); }, notes: [
       ['L', 'O', '#r_tips_DEMOrecord .tip', '', '每種問題一則提示', '一行一個步驟。已經有建議內容，改成你們的設備會更準。', async a => { await a.O.type('#r_tips_DEMOrecord .tip textarea:not(.en)', '確認錄音介面的紅燈有亮\n麥克風線插在 1 號孔\n仍沒有聲音就送出求助'); await save(a); }, '改提示並儲存'],
       ['R', 'O', '#r_tips_DEMOrecord .tb', '', '建議或已自訂', '清空就會恢復成建議內容。'],
@@ -127,7 +136,7 @@
     { id: 'd5', n: '通知設定', k: 'o', view: 'settings', set: block('#s-notify'), notes: [
       ['L', 'O', '#mailarea .sw', '', 'Email', '不想收信可以關掉。', async a => { await a.O.click('#mailarea .sw'); await a.idle(); }, '關閉 Email'],
       ['L', 'O', '#c_to', '', '通知信箱', '換承辦人時，記得改這裡。'],
-      ['R', 'O', '#teamsarea [data-act="teamstest"]', '', 'Teams', '貼上頻道的工作流程網址就能用，先傳一則測試。', async a => { await a.O.click('[data-act="teamstest"]'); await a.idle(); }, '傳送測試'],
+      ['R', 'O', '#teamsarea [data-act="teamstest"]', '', 'Teams', '貼上頻道的工作流程網址就能用，先傳一則測試。換頻道按「更換網址」。', async a => { await a.O.click('[data-act="teamstest"]'); await a.idle(); }, '傳送測試'],
       ['L', 'O', '[data-act="belltest"]', '', '響鈴', '有人求助就響，每 15 秒一次，直到有人按「我去處理」。', async a => { await a.O.click('[data-act="belltest"]'); }, '試聽'],
       ['R', 'O', '#deskarea .sw', '', '桌面通知', '每台電腦各自打開。Chrome 可能會擋下，請用響鈴、Email 或 Teams。', async a => { await a.O.click('#deskarea .sw'); await sleep(900); if (await a.O.ev('has', { sel: '[data-act="desktest"]' })) await a.O.click('[data-act="desktest"]'); }, '打開並測試']] },
     { id: 'd6', n: '密碼', k: 'o', view: 'settings', set: block('#s-pw'), notes: [
@@ -140,7 +149,8 @@
       ['L', 'O', '#secarea .f', '冷卻秒數', '間隔', '處理完多久才能再求助。'],
       ['L', 'O', '#secarea .f', '再次提醒', '提醒', '多久沒人接手就再通知。填 0 就不提醒。'],
       ['R', 'O', '#clrdate', '', '清除舊紀錄', '先顯示會刪幾筆，處理中的不會被刪。', async a => { await a.O.cur('#clrdate', { pick: '2026-06-30' }); await a.idle(); }, '選 6 月 30 日'],
-      ['R', 'O', '#clrok', '', '再確認一次', '要輸入「確認清除」才能刪，避免按錯。']] },
+      ['R', 'O', '#clrok', '', '再確認一次', '要輸入「確認清除」才能刪，避免按錯。'],
+      ['R', 'O', '[data-act="resetsec"]', '', '填入預設值', '數字改亂了就按這裡，再按「儲存」。', async a => { await a.O.type('#s_冷卻秒數', '90'); await a.O.click('[data-act="resetsec"]'); await a.idle(); }, '改掉再恢復']] },
 
     // ---------- 試算表 ----------
     { id: 'e1', n: '求助紀錄', k: 's', view: 'sheet', tab: '求助紀錄', pre: s => { s.help(REC, '麥克風'); s.go(REC); }, notes: [
@@ -155,6 +165,6 @@
       ['R', 'S', '#sT button', '設定', '設定工作表', '和辦公頁的設定是同一份，改哪邊都可以。', async a => { await a.tab('設定'); }, '打開設定']] }
   ];
   window.SECTIONS = [
-    { id: 'h', n: '一次求助，兩邊同時更新', t: '求助流程', f: 'h1 h2 h3 h4 h5 h6', r: 1 }, { id: 'p', n: '手機頁的其他狀況', t: '手機頁', f: 'p1 p2 p3 p4 p5 p6 p7 p8', r: 0 }, { id: 'n', n: '通知', t: '通知', f: 'n1', r: 0 },
+    { id: 'h', n: '一次求助，兩邊同時更新', t: '求助流程', f: 'h1 h2 h3 h4 h5 h6', r: 1 }, { id: 'p', n: '手機頁的其他狀況', t: '手機頁', f: 'p1 p2 p3 p4 p9 p10 p5 p6 p7 p8', r: 0 }, { id: 'n', n: '通知', t: '通知', f: 'n1', r: 0 },
     { id: 'c', n: '辦公頁', t: '辦公頁', f: 'c1 c2 c4 c3 c5', r: 2 }, { id: 'e', n: 'Google 試算表', t: '試算表', f: 'e1 e2', r: 2 }, { id: 'd', n: '登入與設定', t: '設定', f: 'd1 d2 d3 d4 d5 d6 d7', r: 3 }];
 })();

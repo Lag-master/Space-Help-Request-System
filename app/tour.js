@@ -66,8 +66,8 @@
   W.onNotice = (k, m) => k === 'mail' ? note('Email 寄到 ' + m.to, m.subject) : note('Teams 頻道', m.lines.slice(1).join('　'));
 
   const tok = c => (W.call('apiVerify', c, '4827') || {}).token || '', key = u => W.call('apiLogin', u, 'demo1234').token;
-  const SRV = { help: (c, cat) => W.call('apiHelp', c, tok(c), cat, true), go: (c, u) => W.call('apiGo', key(u || 'admin'), c), verify: (c, p) => W.call('apiVerify', c, p), skip: ms => W.skipMs(ms) };
-  const mount = (d, html, o) => new Promise(r => { UP[d] = false; const h = html.replace('<head>', () => `<head><base href="${esc(UA)}"><script>window.__DEMO=${JSON.stringify(o).replace(/</g, '\\u003c')}<\/script><script src="app/bridge.js"><\/script>`); FR[d].onload = () => { UP[d] = true; r(); }; FR[d].srcdoc = h; });
+  const SRV = { help: (c, cat) => W.call('apiHelp', c, tok(c), cat, true), go: (c, u) => W.call('apiGo', key(u || 'admin'), c), verify: (c, p) => W.call('apiVerify', c, p), stop: c => W.call('apiSetRoomOn', key('admin'), c, false), skip: ms => W.skipMs(ms) };
+  const mount = (d, html, o) => new Promise(r => { UP[d] = false; if (!html.includes('<head>')) html = `<!DOCTYPE html><html><head></head><body>${html}</body></html>`; const h = html.replace('<head>', () => `<head><base href="${esc(UA)}"><script>window.__DEMO=${JSON.stringify(o).replace(/</g, '\\u003c')}<\/script><script src="app/bridge.js"><\/script>`); FR[d].onload = () => { UP[d] = true; r(); }; FR[d].srcdoc = h; });
   const rate = () => AUTO ? +$('rate').value : 1.15;
   function tool(g) {
     const dead = () => g !== GEN, dev = d => { const t = { ev: async (x, y) => dead() ? undefined : send(d, x, y), cur: async (sel, o) => { if (dead()) return; if (nar()) front(d); const r = await t.ev('cur', { sel, rate: rate(), ...o }); if (!r && !dead()) console.warn('找不到', d, sel, o && o.text || ''); return r; }, click: (sel, text) => t.cur(sel, { click: true, text }), type: (sel, v) => t.cur(sel, { type: v }), until: async (x, y) => { for (let i = 0; i < 100 && !dead(); i++) { if (await t.ev(x, y)) return true; await sleep(60); } } }; return t; };
@@ -87,7 +87,7 @@
     if (hasO) jobs.push(mount('O', W.page({ view: 'office' }), { ...now(), ls: f.out ? { bell: 'off' } : { bell: id === 'd5' ? 'on' : 'off', otok: key('admin'), officeView: f.view === 'report' ? 'stats' : f.view || 'monitor' } }));
     quiet = false; for (const [d, x] of Object.entries(BOX)) { x.style.left = f.X + (d === 'P' || d === 'O' ? devX(f, d) : 0) + 'px'; x.style.top = f.Y + 'px'; } $('of').style.width = (f.k === 'b' ? 960 : 1100) + 'px'; FR.O.className = f.k === 'b' ? 'z' : '';
     await Promise.all(jobs); if (a.dead()) return;
-    if (hasP) await a.P.until('has', { sel: '#view > *:not(#loading)' });
+    if (hasP) await a.P.until('has', { sel: f.plain ? 'div' : '#view > *:not(#loading)' });
     if (hasO) { await a.O.until('has', { sel: f.out ? '#lbtn' : f.view === 'settings' ? '#roomsarea .rm' : f.view === 'share' ? '#sharearea .sh' : f.view === 'stats' || f.view === 'report' ? '#stlocs .hb' : '#rows .row' }); await a.idle(); }
     if (f.set) await f.set(a); if (f.k === 's') { if (f.view === 'sheet') { sheet(f.tab); const D = SHOT && Q.get('do'); if (D === 'menu') $('ml').hidden = false; if (D === 'acc') { menu('新增帳號'); await sleep(400); } if (D && W.sheets[D]) sheet(D); } else if (f.view === 'notice') notice(); else await report(a); }
     if (a.dead()) return; await sleep(80); if (a.dead()) return;
@@ -168,7 +168,7 @@
   $('mn').onclick = () => { $('ml').hidden = !$('ml').hidden; }; $('ml').innerHTML = MENU.map(m => `<button data-m="${m[0]}">${m[0]}</button>`).join(''); $('ml').onclick = e => { const b = e.target.closest('[data-m]'); if (b) menu(b.dataset.m); };
   $('sG').addEventListener('change', e => { if (e.target.dataset.r) put(e.target); }); $('sT').onclick = e => { const b = e.target.closest('[data-t]'); if (b) sheet(b.dataset.t); };
   function notice() {
-    panel('同一次求助，三種通知', false); const m = W.mails[0], t = W.teams[0];
+    panel('同一次求助送出的通知', false); const m = W.mails[0], t = W.teams[0];
     $('sG').innerHTML = `<div class="nt"><div><h3>Email</h3><div class="cd ml"><strong>${esc(m.subject)}</strong><small>寄給 ${esc(m.to)}　${m.at}</small>${esc(m.body)}</div></div><div><h3>Teams 頻道</h3><div class="cd tm"><i>${esc(t.lines[0])}</i><strong>${esc(t.lines[1])}</strong>${t.lines.slice(2).map(esc).join('\n')}</div></div><div><h3>桌面通知</h3><div class="cd dk"><small>瀏覽器</small><strong>求助系統</strong>錄音間 1 求助中：麥克風</div></div></div>`;
   }
   async function report(a) { panel('求助統計報表（PDF）', false); await a.O.until('has', { sel: '#sttrend svg' }); const L = await a.O.ev('report') || []; $('sG').innerHTML = `<div class="pg">${L.map((x, i) => `<img alt="報表第 ${i + 1} 頁" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(x)}">`).join('')}</div>`; await Promise.all([...$$('.pg img')].map(i => i.decode().catch(() => {}))); }

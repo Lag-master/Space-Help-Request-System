@@ -25,10 +25,10 @@
   document.head.appendChild(css);
 
   // ---------- 伺服器呼叫 ----------
-  const WAIT = {}; let seq = 0, pend = 0; const POLL = /^api(Room|Office)$/;
+  const WAIT = {}; let seq = 0, pend = 0, net = true; const POLL = /^api(Room|Office)$/;
   const mk = (ok, ng) => new Proxy({}, { get(_, fn) {
     if (fn === 'withSuccessHandler') return h => mk(h, ng); if (fn === 'withFailureHandler') return h => mk(ok, h);
-    return (...a) => { const id = ++seq; if (!POLL.test(fn)) pend++; WAIT[id] = { ok, ng, poll: POLL.test(fn) }; up({ type: 'gas', id, fn, args: JSON.parse(JSON.stringify(a)) }); };
+    return (...a) => { if (!net) { setTimeout(() => { if (ng) ng(new Error('NetworkError')); }, 300); return; } const id = ++seq; if (!POLL.test(fn)) pend++; WAIT[id] = { ok, ng, poll: POLL.test(fn) }; up({ type: 'gas', id, fn, args: JSON.parse(JSON.stringify(a)) }); };
   } });
   window.google = { script: { run: mk(), host: { close: () => up({ type: 'close' }) } } };
 
@@ -50,7 +50,7 @@
     skip: ms => { skip += ms; if (window.load && C.phone) window.load(); else if (window.poll) window.poll(); return true; },
     again: () => { if (C.phone) { if (window.load) window.load(); } else if (window.poll) window.poll(); return true; },
     view: v => { window.showView(v); return true; }, key: () => { const k = ls.get('otok'); return k || ''; },
-    lang: () => { window.switchLang(); return true; }, open: sel => { const e = document.querySelector(sel); if (e) e.open = true; return !!e; },
+    net: v => { net = !!v; return true; }, lang: () => { window.switchLang(); return true; }, open: sel => { const e = document.querySelector(sel); if (e) e.open = true; return !!e; },
     tap: o => { const e = find(o.sel, o.text); if (e) e.click(); return !!e; },
     fill: o => { const e = find(o.sel); if (!e) return false; e.value = String(o.v); fire(e, 'input'); fire(e, 'change'); return true; },
     into: o => { const e = find(o.sel, o.text); if (e) e.scrollIntoView({ block: o.block || 'center' }); return !!e; },
