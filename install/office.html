@@ -105,7 +105,9 @@ body.needlogin .wrap>:not(.bhead):not(#login):not(.bfoot){display:none!important
 body:not(.needlogin) #login{display:none}
 .who{color:var(--ink)}
 body.staff #settings .snav,body.staff #settings .block:not(#s-notify),body.staff #s-notify .adm{display:none!important}
-body.staff #s-notify .desklabel{margin-top:0}
+body.staff #s-notify .belllabel{margin-top:0}
+.bellbar{display:block;width:100%;margin:0 0 18px;padding:14px 18px;border:0;background:var(--ink);color:var(--paper);font:700 17px/1.45 var(--f);text-align:left;cursor:pointer}
+.bellbar[hidden],body.needlogin .bellbar{display:none}
 .linkline{font-size:17px;margin-bottom:18px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
 select,input{font:400 18px/1.4 var(--f);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);padding:6px 2px;border-radius:0;outline:none}
 select{cursor:pointer}
@@ -448,6 +450,7 @@ applyTheme(BRAND);
     <p class="note">登入後這台電腦會記住 30 天，按右上角「登出」可以提早登出。帳號由管理者在試算表選單「求助系統 → 新增帳號」建立。</p>
   </section>
   <div class="offline" id="offline">連線中斷。畫面暫停更新，請檢查網路。</div>
+  <button type="button" class="bellbar" id="bellbar" data-act="bellgo" hidden>聲音還沒開啟，有人求助時不會響。點一下這裡開啟聲音</button>
   <section id="monitor">
     <div id="hero" class="hero idle"><div class="hs">載入中</div></div>
     <p class="sum" id="sum"></p>
@@ -480,7 +483,7 @@ applyTheme(BRAND);
     <nav class="snav" aria-label="設定分段"><button type="button" data-act="goto" data-v="s-look">外觀<i class="dot"></i></button><button type="button" data-act="goto" data-v="s-rooms">地點<i class="dot"></i></button><button type="button" data-act="goto" data-v="s-notify">通知<i class="dot"></i></button><button type="button" data-act="goto" data-v="s-pw">密碼</button><button type="button" data-act="goto" data-v="s-self">自行排錯</button><button type="button" data-act="goto" data-v="s-sec">安全與時間<i class="dot"></i></button><button type="button" data-act="goto" data-v="s-data">清除資料</button><label class="ensw"><input type="checkbox" id="enshow" checked> 顯示英文欄位</label></nav>
     <div class="block" id="s-look"><div><h3>外觀<i class="dot" title="有未儲存的變更"></i></h3><p class="note">頁首 logo、頁尾文字、深色模式與背景色。手機求助頁與辦公頁同時套用。</p></div><div><div class="err" id="errL"></div><div id="lookarea"><p class="note">載入中…</p></div></div></div>
     <div class="block" id="s-rooms"><div><h3>地點<i class="dot" title="有未儲存的變更"></i></h3><p class="note">名稱、位置、歡迎提示與問題選項。改名不會影響已印出的 QR code。</p></div><div><div class="err" id="errR"></div><div id="roomsarea"><p class="note">載入中…</p></div></div></div>
-    <div class="block" id="s-notify"><div><h3>通知<i class="dot" title="有未儲存的變更"></i></h3><p class="note">有人求助時，用 Email、Teams 或桌面通知提醒。可以同時開啟。</p></div><div><div class="adm"><div class="err" id="err3"></div><div class="nlabel">Email</div><div id="mailarea"></div><div class="err" id="errC"></div><div id="contactarea"></div><div class="nlabel nl2">Teams</div><div class="err" id="err6"></div><div id="teamsarea"></div></div><div class="nlabel nl2 desklabel">桌面通知（只設定這台電腦）</div><div id="deskarea"></div></div></div>
+    <div class="block" id="s-notify"><div><h3>通知<i class="dot" title="有未儲存的變更"></i></h3><p class="note">有人求助時，用 Email、Teams、響鈴或桌面通知提醒。可以同時開啟。</p></div><div><div class="adm"><div class="err" id="err3"></div><div class="nlabel">Email</div><div id="mailarea"></div><div class="err" id="errC"></div><div id="contactarea"></div><div class="nlabel nl2">Teams</div><div class="err" id="err6"></div><div id="teamsarea"></div></div><div class="nlabel nl2 belllabel">響鈴（只設定這台電腦）</div><div id="bellarea"></div><div class="nlabel nl2 desklabel">桌面通知（只設定這台電腦）</div><div id="deskarea"></div></div></div>
     <div class="block" id="s-pw"><div><h3>密碼</h3><p class="note">密碼一更換，已記住密碼的手機都要重新輸入。</p></div><div><div class="err" id="err1"></div><div id="pwarea"></div></div></div>
     <div class="block" id="s-self"><div><h3>自行排錯</h3><p class="note">送出求助前，先讓使用者看排錯提示。內容依空間類型自動帶入，可在「地點」逐一調整。</p></div><div><div class="err" id="err4"></div><div id="selfarea"></div></div></div>
     <div class="block" id="s-sec"><div><h3>安全與時間<i class="dot" title="有未儲存的變更"></i></h3><p class="note">所有地點共用。</p></div><div><div class="err" id="err2"></div><div id="secarea"></div></div></div>
@@ -565,6 +568,7 @@ function needLogin(e) {
 function showLogin(msg) {
   clearTimeout(timer);
   KEY = ''; try { localStorage.removeItem('otok'); } catch (e) {}
+  bellStop();
   document.body.classList.add('needlogin');
   document.getElementById('lerr').textContent = msg || '';
   var b = document.getElementById('lbtn'); b.disabled = false; b.textContent = '登入';
@@ -603,10 +607,12 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function 
 var OPSEQ = 0; // 按鈕操作後，之前還在路上的輪詢結果作廢，畫面不會跳回舊狀態
 function call(fn, args, errId) {
   OPSEQ++;
+  if (/^api(Go|Resolve)$/.test(fn)) bellQuiet = Date.now() + 20000; // 已經有人按了，等伺服器回覆時先不響
   var done = begin({ apiResolve: '處理中…', apiGo: '送出中…', apiUngo: '取消中…' }[fn] || '儲存中…');
   var r = google.script.run
     .withSuccessHandler(function (d) {
       done(!d.error, d.error || okText(fn, args));
+      bellQuiet = 0;
       fails = 0;
       document.getElementById('offline').style.display = 'none';
       if (errId) document.getElementById(errId).textContent = d.error || '';
@@ -615,6 +621,7 @@ function call(fn, args, errId) {
     })
     .withFailureHandler(function (e) {
       done(false, needLogin(e) ? '' : '操作失敗：' + errText(e));
+      bellQuiet = 0;
       if (needLogin(e)) return;
       fails++;
       release();
@@ -951,6 +958,7 @@ document.addEventListener('input', function (e) {
 });
 
 function showOffline() {
+  bellStop();
   document.getElementById('offline').style.display = 'block';
   document.getElementById('hero').className = 'hero idle';
   LASTH.hero = null;
@@ -996,6 +1004,7 @@ function render(d, force) {
     var k = r.code + ':' + r.start;
     if (!seen[k]) { seen[k] = 1; desktopNotify(r.name + ' 求助中' + (r.cat ? '：' + r.cat : '')); }
   });
+  bellSync(help);
 
   // 摘要與清單：求助中排最前
   put('sum', help.length
@@ -1095,7 +1104,7 @@ function showView(v) {
   document.getElementById('stats').style.display = v === 'stats' ? '' : 'none';
   if (v === 'share') loadShare();
   if (v === 'stats') loadStats();
-  if (v === 'settings') { renderDesk(); if (!document.body.classList.contains('staff')) loadAdmin(); }
+  if (v === 'settings') { renderBell(); renderDesk(); if (!document.body.classList.contains('staff')) loadAdmin(); }
   var bs = document.querySelectorAll('.nav button');
   for (var i = 0; i < bs.length; i++) bs[i].className = bs[i].getAttribute('data-v') === v ? 'on' : '';
   try { localStorage.setItem('officeView', v); } catch (e) {}
@@ -1285,6 +1294,69 @@ function copyText(t, b) {
   }
 }
 
+// ── 響鈴（每台電腦各自設定，預設開啟）：有人求助就響，之後每 15 秒再響，直到有人按「我去處理」或「已處理」──
+// 聲音由網頁自己產生，不需要通知權限；但瀏覽器規定，每次打開頁面後要先點一下或按一下鍵盤才能出聲
+var BELL_AC = window.AudioContext || window.webkitAudioContext, BELL_MS = 15000;
+var bellCtx = null, bellOk = false, bellTimer = null, bellIdle = null, bellSeen = {}, bellHelp = [], bellQuiet = 0;
+function bellOn() { if (!BELL_AC) return false; try { return localStorage.getItem('bell') !== 'off'; } catch (e) { return true; } }
+function bellBar() { document.getElementById('bellbar').hidden = !(KEY && bellOn() && !bellOk); }
+function bellRest() { clearTimeout(bellIdle); bellIdle = setTimeout(function () { bellCtx.suspend(); }, 3000); } // 沒在響就休息，不占用音效裝置
+function bellUnlock(then) {
+  if (!BELL_AC) return;
+  try {
+    if (!bellCtx) bellCtx = new BELL_AC();
+    bellCtx.resume().then(function () {
+      var first = !bellOk; bellOk = true; bellBar(); bellRest();
+      if (then) then(); else if (first && bellTimer) bellPlay(); // 開聲音之前就有人在等
+    }, function () {});
+  } catch (e) {}
+}
+function bellTone(f, t) {
+  [[1, 0.42], [2, 0.12], [3, 0.05]].forEach(function (p) {
+    var o = bellCtx.createOscillator(), g = bellCtx.createGain();
+    o.frequency.value = f * p[0];
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(p[1], t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+    o.connect(g); g.connect(bellCtx.destination); o.start(t); o.stop(t + 1.25);
+  });
+}
+function bellPlay() {
+  if (!bellOk) return;
+  clearTimeout(bellIdle);
+  bellCtx.resume().then(function () { var t = bellCtx.currentTime + 0.05; bellTone(784, t); bellTone(622, t + 0.45); bellRest(); }, function () {}); // 叮、咚
+}
+function bellStop() { clearInterval(bellTimer); bellTimer = null; bellBar(); }
+function bellSync(help) {
+  bellHelp = help;
+  var wait = 0, fresh = false;
+  help.forEach(function (r) {
+    var k = r.code + ':' + r.start;
+    if (r.go) { delete bellSeen[k]; return; } // 之後取消前往，會重新響
+    wait++; if (!bellSeen[k]) { bellSeen[k] = 1; fresh = true; }
+  });
+  if (!wait || !bellOn()) { bellStop(); return; }
+  bellBar();
+  if (bellTimer && !fresh) return;
+  clearInterval(bellTimer);
+  bellTimer = setInterval(function () { if (Date.now() >= bellQuiet) bellPlay(); }, BELL_MS);
+  bellPlay();
+}
+function renderBell() {
+  var on = bellOn();
+  document.getElementById('bellarea').innerHTML = !BELL_AC ? '<p class="note">這個瀏覽器不支援響鈴。</p>'
+    : '<div class="mailst tg">' + sw('bell', on, '響鈴') + tgl(on) + (on
+      ? '<span>有人求助就響，每 15 秒一次，直到有人按「我去處理」。</span><button class="text" data-act="belltest">試聽</button>'
+      : '<span>開啟後，有人求助時這台電腦會響。</span>') + '</div>' +
+      '<p class="note deskhint">只對這台電腦有效。電腦要開聲音、不能睡眠，辦公頁也要開著。</p>';
+}
+function bellToggle(b) {
+  var on = b.getAttribute('aria-checked') !== 'true';
+  try { if (on) localStorage.removeItem('bell'); else localStorage.setItem('bell', 'off'); } catch (e) {}
+  renderBell(); bellSync(bellHelp);
+  toast(on ? '響鈴已開啟' : '響鈴已關閉');
+}
+['click', 'keydown'].forEach(function (n) { document.addEventListener(n, function () { if (!bellOk && bellOn()) bellUnlock(); }, true); });
+if (bellOn()) bellUnlock(); // 瀏覽器允許的話直接開啟；不允許就顯示提示列，等第一次點擊
+
 // ── 桌面通知（每台電腦各自設定；瀏覽器允許後，打開辦公頁就自動生效）──
 function deskState() {
   if (typeof Notification === 'undefined') return 'na';
@@ -1335,6 +1407,7 @@ document.addEventListener('change', function (e) {
 document.addEventListener('click', function (e) {
   var s0 = e.target.closest('.sw');
   if (s0 && s0.getAttribute('data-sw') === 'desk') { if (deskState() !== 'denied') deskToggle(s0); else toast('瀏覽器已封鎖通知，請照下方說明到網站設定開啟', 'err'); return; }
+  if (s0 && s0.getAttribute('data-sw') === 'bell') { bellToggle(s0); return; }
   if (s0) { if (!s0.disabled) onSwitch(s0); return; }
   var b = e.target.closest('[data-act]');
   if (!b || b.disabled) return;
@@ -1347,6 +1420,7 @@ document.addEventListener('click', function (e) {
     toast('已登出');
     return;
   }
+  if (act === 'bellgo' || act === 'belltest') { bellUnlock(bellPlay); return; }
   if (act === 'goto') { var tg = document.getElementById(b.getAttribute('data-v')); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (act === 'theme') { var sb = b.parentNode.querySelectorAll('button'); for (var q = 0; q < sb.length; q++) sb[q].setAttribute('aria-pressed', sb[q] === b ? 'true' : 'false'); previewLook(); refreshDirty(); return; }
   if (act === 'bgreset') { document.getElementById('b_bg').value = '#fafaf7'; document.getElementById('b_bgDark').value = '#121212'; previewLook(); refreshDirty(); return; }
