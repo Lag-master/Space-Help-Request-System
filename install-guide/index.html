@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安裝課程｜空間求助系統</title>
+<meta name="description" content="從零開始安裝 QR code 空間求助系統的逐步課程，並說明每個功能的用法和注意事項。只需要一個 Google 帳號，不用寫程式。">
+<link rel="canonical" href="https://lag-master.github.io/Space-Help-Request-System/install-guide/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d2327;--mu:#59616a;--bl:#00517d;--ln:#0d8ce0;--bd:#d9dde0;--hit:#0d8ce0}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+a{color:#0068ab}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ln);outline-offset:3px}
+.w{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+aside{background:var(--bl);color:#fff}aside>div{position:sticky;top:0;max-height:100vh;overflow:auto;padding:22px 0}
+aside h1{font-size:21px;line-height:1.4;margin:0 24px 4px;font-weight:900}aside p{margin:0 24px 18px;font-size:14.5px;color:#d3e6f1}
+nav a{display:flex;gap:12px;align-items:baseline;padding:6px 24px;color:#fff;text-decoration:none;line-height:1.4}nav a i{font-style:normal;font-weight:700;width:1.3em;flex:none;color:#a9d6f0}nav a:hover{background:#00436a}nav a[aria-current]{background:#fff;color:var(--bl);font-weight:700}nav a[aria-current] i{color:#0b6fb3}
+aside .x{margin:20px 24px 0;font-size:14.5px}aside .x a{color:#fff}
+main{padding:44px clamp(16px,5vw,72px) 80px;max-width:1300px}
+main h2{font-size:clamp(28px,3.4vw,40px);line-height:1.25;margin:0;font-weight:900}main .in{margin:12px 0 0;max-width:44em}
+ol.s{list-style:none;padding:0;margin:0}ol.s>li{padding:34px 0;border-top:1px solid var(--bd);margin-top:34px}ol.s>li+li{margin-top:0}
+.t{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 14px;max-width:46em}.t>b{grid-row:span 9;width:40px;height:40px;border-radius:50%;background:var(--bl);color:#fff;display:grid;place-items:center;font-size:18px}
+.t h3{margin:4px 0 0;font-size:21px;line-height:1.5}.t p,.t ul{margin:6px 0 0}.t ul{padding-left:1.3em}
+.t kbd{font:inherit;font-size:.9em;background:#edf0f2;border:1px solid #c8ced2;border-radius:5px;padding:1px 7px}
+.nt{background:#fdf4dc;border-radius:8px;padding:12px 16px;margin-top:14px}.nt>b{display:block}.t .nt ul{margin:2px 0 0}.nt li+li{margin-top:3px}
+.t table,.ix{border-collapse:collapse;width:100%;margin:10px 0 0;font-size:16px}.t th,.t td,.ix th,.ix td{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid var(--bd)}.t th,.ix th{font-weight:700;color:var(--mu);font-size:14.5px}.t td:first-child{width:34%}.ix{max-width:46em}.ix td:first-child{width:58%}.ix a{display:inline-block;padding:3px 0}
+.lh{font-size:21px;margin:34px 0 0}.gh{display:block;font-size:14px;color:#a9d6f0;margin:18px 0 2px;padding:0 24px;white-space:nowrap}.gh:first-child{margin-top:0}li[id]{scroll-margin-top:16px}.no{color:var(--mu)}
+.shot{display:block;position:relative;padding:0;border:0;width:100%;margin:18px 0 0;background:#edf0f2;box-shadow:0 0 0 1px #c3cace,0 6px 22px rgba(0,40,65,.12);border-radius:4px;cursor:zoom-in}
+.shot img{display:block;width:100%;border-radius:4px}.cap{margin:8px 0 0;font-size:14.5px;color:var(--mu)}
+.r{position:absolute;border:3px solid var(--hit);border-radius:7px;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.r em{position:absolute;left:-15px;top:-15px;width:24px;height:24px;border-radius:50%;background:var(--hit);color:#fff;font:700 14px/24px sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}.r.d em{left:auto;right:-13px}.r.u em{top:-6px}
+.t ol{margin:6px 0 0;padding:0;list-style:none}.t ol li{display:grid;grid-template-columns:24px 1fr;gap:9px;margin-top:5px}.t ol li em{width:24px;height:24px;border-radius:50%;background:var(--hit);color:#fff;font:700 14px/24px sans-serif;text-align:center;margin-top:3px}
+.nx{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid var(--bd);padding-top:28px}.nx a{padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;border:1px solid #9db4c1;color:var(--bl)}.nx a.go{background:var(--bl);border-color:var(--bl);color:#fff;margin-left:auto}
+.done{background:#e4eef4;padding:16px 20px;border-radius:8px;margin:0 0 28px;max-width:48em}
+details{border-top:1px solid var(--bd);padding:14px 0;max-width:48em}summary{font-weight:700;cursor:pointer;font-size:18px}details p{margin:8px 0 0}
+dialog{border:0;padding:0;width:min(1600px,96vw);max-height:94vh;background:#fff;border-radius:8px;overflow:hidden}dialog::backdrop{background:rgba(10,25,35,.75)}dialog .b{overflow:auto;max-height:calc(94vh - 56px);padding:16px}dialog .c{position:relative;margin:auto}dialog .c img{display:block;width:100%}dialog header{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 8px 0 18px;font-weight:700}dialog header button{border:0;background:#edf0f2;border-radius:8px;min-height:40px;padding:0 18px;font-weight:700}
+@media(max-width:900px){.w{display:block}aside>div{position:static;max-height:none;padding:18px 0 12px}aside h1,aside p{margin-inline:16px}nav{display:flex;overflow-x:auto;padding:0 10px;gap:4px;scrollbar-width:none}nav a{flex:none;padding:10px 13px;min-height:44px;gap:7px;border-radius:8px}.gh{margin:0;padding:0 4px 0 12px;align-self:center}aside .x{margin:10px 16px 0}main{padding-top:28px}.t h3{font-size:19px}.r{border-width:2px}.r em{transform:scale(.8)}}
+@media print{aside,.nx{display:none}.w{display:block}section[hidden]{display:block!important}ol.s>li{break-inside:avoid}}
+</style></head><body>
+<div class="w"><aside><div><h1>空間求助系統<br>安裝課程</h1><p>前 8 章從零安裝，約 30 分鐘。後面說明每個功能的用法和注意事項。</p><nav id="nav" aria-label="章節"></nav><p class="x"><a href="../">看互動展示</a></p></div></aside>
+<main id="m"></main></div>
+<dialog id="d"><header><span id="dt"></span><button id="dx">關閉</button></header><div class="b" id="db"><div class="c" id="dc"></div></div></dialog>
+<noscript>這個課程需要開啟瀏覽器的 JavaScript。文字版步驟請看 GitHub 上的 README。</noscript>
+<script>{
+const GH='https://github.com/Lag-master/Space-Help-Request-System/tree/main/install';
+// 圖：g-* 是 Google 的實際安裝畫面 [左,上,寬,高,倍率]；其他是展示站的系統畫面（框的位置由畫面量出來）
+const G={copy:[1180,215,388,70],gemini:[768,0,800,460],ext:[236,18,212,190],blank:[0,0,900,300],plus:[0,0,298,220],save:[150,0,300,86],auth:[420,200,720,300],warn:[40,30,556,560,1],ok:[90,470,456,160,1],dep:[868,0,700,240],type:[480,118,616,492],who:[480,118,616,492],ready:[480,118,616,492],url:[480,118,616,492,1],pen:[480,104,616,491],new:[480,104,616,491]};
+const R={"h1":[[20,110,350,47],[65,209,260,190],[20,489,350,64],[42,144,867,218],[42,422,867,358]],"h2":[[20,279,350,54],[137,579,173,22],[81,568,40,44]],"h3":[[35,278,320,255],[20,550,350,64],[151,614,88,44]],"h4":[[20,196,350,29],[63,498,24,58],[159,661,72,44],[330,223,291,81],[335,418,143,49],[378,351,196,42]],"h5":[[20,196,350,29],[25,241,340,162],[425,309,100,29],[374,418,126,49],[511,425,66,34]],"p1":[[20,274,350,66]],"p2":[[20,245,350,64],[20,670,350,59]],"p4":[[314,12,56,44],[20,272,350,54]],"n1":[[34,127,501,226],[34,422,440,142],[565,127,501,172]],"c1":[[378,0,333,22],[48,518,994,113],[48,631,994,149],[433,77,224,48]],"c2":[[48,182,385,37],[48,307,994,155],[48,558,994,222],[495,180,131,41],[688,173,86,32],[792,173,115,32]],"c4":[[36,0,493,398],[561,0,493,340],[48,502,994,213]],"c3":[[70,81,467,660],[563,81,467,660]],"c5":[[48,378,180,180],[404,515,112,32],[268,508,120,45]],"d1":[[335,241,420,46],[335,330,420,46],[335,406,420,53]],"d2":[[510,114,532,38],[510,487,532,38],0,[510,618,532,127]],"d3":[[336,132,58,32],[336,641,706,38],[375,541,667,63],[703,203,339,41]],"d4":[[336,71,706,249],[391,72,39,22]],"d5":[[336,160,58,32],[412,232,520,38],[711,391,76,32],[336,495,58,32]],"d6":[[336,132,58,32],[568,233,104,52],[459,241,78,41],[932,246,76,32]],"d7":[[336,130,706,58],[336,246,706,58],[336,362,706,74],[416,603,190,40],[416,692,230,38]],"e1":[[0,623,1100,40]],"e2":[[292,12,112,38],[178,63,89,40],[267,63,221,40]],"x-menu":[[292,12,112,38],[22,68,186,40],[22,152,186,40]],"x-acc":[[362,192,376,54],[362,348,376,36],[362,436,376,100],[362,552,104,42]],"x-set":[[278,143,260,40],[278,183,260,40]],"x-room":[[48,63,97,238],[372,63,222,238]]};
+const C=[
+{t:'準備',sec:'安裝',g:'完成後你會有：一個 Google 帳號，和三個程式檔的來源頁。',in:'需要一台電腦、Chrome 瀏覽器、一個 Google 帳號。系統會一直靠這個帳號運作，通知信也由它寄出。建議用單位的公用帳號，不要用個人帳號，以後換人只要交接帳號。',s:[
+ {h:'打開程式檔所在的頁面',p:[`到 <a href="${GH}" target="_blank" rel="noopener">GitHub 的 install 資料夾</a>。會用到三個檔案，不用下載，也不用註冊 GitHub。`,'<ul><li><b>code.gs</b>：在 Google 上執行的程式</li><li><b>room.html</b>：使用者掃 QR code 看到的手機頁</li><li><b>office.html</b>：工作人員用的辦公頁</li></ul>']},
+ {h:'知道怎麼複製整份檔案',p:['點開檔案後，按程式碼右上角兩個重疊方框的圖示，整份內容就會複製起來。第 3 章會用到三次。'],i:'copy',r:[[1410,246,24,26]]}]},
+{t:'建立試算表',g:'完成後你會有：一份空白試算表，之後所有紀錄和設定都存在這裡。',in:'整個系統放在一份 Google 試算表裡，不用另外買主機。',s:[
+ {h:'開一份新的試算表',p:['在網址列輸入 <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> 按 Enter。右邊出現 Gemini 側欄時，按 X 關掉。有些帳號不會出現。'],i:'gemini',r:[[1518,57,32,32]]},
+ {h:'改名稱',p:['點左上角的名稱，改成「求助系統」，按 Enter。']},
+ {h:'這份試算表不要分享出去',p:['右上角「共用」維持預設的「限制」。使用者掃 QR code、工作人員打開辦公頁，都不需要看到這份試算表。'],w:['能編輯這份試算表的人，看得到門口密碼，也能新增帳號。']}]},
+{t:'貼上程式',g:'完成後你會有：三個程式檔都已貼好並儲存。',in:'程式放在試算表附帶的 Apps Script 裡，複製、貼上就好，不用寫程式。',s:[
+ {h:'打開 Apps Script',p:['在試算表上方選單操作，會另外開一個分頁。'],k:['點「擴充功能」','點「Apps Script」'],i:'ext',r:[[346,27,60,26],[352,104,94,28]]},
+ {h:'把原本的內容全部選起來',p:['在程式區點一下，按 <kbd>Ctrl</kbd>＋<kbd>A</kbd> 全選。原本這幾行是空範本，等一下會整個換掉。'],i:'blank',r:[[272,98,176,100]]},
+ {h:'貼上 code.gs',p:['到 GitHub 複製 <b>code.gs</b> 整份內容，回來按 <kbd>Ctrl</kbd>＋<kbd>V</kbd>。左邊的檔名叫「程式碼.gs」，不用改。'],w:['貼好後捲到最上面，第二行應該是「攝影棚／錄音間求助系統」。如果上面還有 function myFunction，代表舊內容沒有清乾淨。']},
+ {h:'新增手機頁的檔案',k:['按「檔案」旁邊的「＋」','選「HTML」'],i:'plus',r:[[203,53,32,32],[204,131,70,30]]},
+ {h:'檔名輸入 room',p:['只打 <b>room</b> 四個小寫英文字母，按 Enter。系統會自動加上 .html。','檔案裡有幾行空範本，一樣 <kbd>Ctrl</kbd>＋<kbd>A</kbd> 全選，再貼上 GitHub 的 <b>room.html</b> 整份內容。'],w:['檔名要完全一樣。打成 Room 或 room.html，網頁會打不開。']},
+ {h:'再新增一個檔案，檔名 office',p:['照同樣的做法，按「＋」→「HTML」，檔名輸入 <b>office</b>，貼上 GitHub 的 <b>office.html</b> 整份內容。','左邊現在應該有三個檔案：程式碼.gs、room.html、office.html。']},
+ {h:'儲存',k:['名稱旁邊變成打勾的雲朵，才算完成','按磁碟圖示，或按 <kbd>Ctrl</kbd>＋<kbd>S</kbd>'],i:'save',r:[[294,12,28,28],[295,55,34,28]]}]},
+{t:'初始化',g:'完成後你會有：建好的工作表，和預設的攝影棚、錄音間兩個地點。',in:'第一次執行時，Google 會要你同意這個程式讀寫試算表、寄信。中間會出現警告，屬於正常流程。',s:[
+ {h:'回到試算表，重新整理',p:['按 <kbd>F5</kbd>，等幾秒，上方選單最右邊會出現「求助系統」。']},
+ {h:'按「求助系統 → 1. 初始化」',k:['點「求助系統」','點「1. 初始化」'],i:'x-menu',ch:250,n:[0,1],cap:'示意畫面：實際的選單在 Google 試算表上方，和「擴充功能」同一排。'},
+ {h:'按「確定」',i:'auth',r:[[852,373,52,30]]},
+ {h:'選擇你的 Google 帳號',p:['會跳出新視窗，列出你登入過的帳號。選剛才建立試算表的那一個。']},
+ {h:'出現紅色警告時，點「前往…（不安全）」',p:['程式是你自己剛貼上的，沒有送 Google 審查，所以會出現這一頁。<b>不要按藍色的「返回安全頁面」</b>。','有些帳號要先點左下角的「進階」，才會出現這個連結。'],i:'warn',r:[[150,398,206,24]]},
+ {h:'看清楚要同意什麼，按「繼續」',p:['這套系統會要求這些權限：','<ul><li>讀寫試算表：存紀錄和設定。</li><li>以你的名義寄信：有人求助時寄通知。</li><li>連線到外部服務：傳訊息到 Teams、自動翻譯英文。</li></ul>','如果每一項前面有勾選框，請全部勾選。少勾一項，對應的功能就不能用。'],w:['Google 給的權限範圍是整個帳號，不只這一份試算表。這也是建議用公用帳號安裝的原因。'],i:'ok',r:[[324,546,212,44]]},
+ {h:'再按一次「1. 初始化」',p:['同意之後如果沒有自動開始，回試算表再按一次。右下角會顯示「初始化中…」，大約 30 秒，完成後按「確定」。','下方會多出設定、房間、帳號、求助紀錄等工作表。'],w:['重複執行初始化不會刪資料，只會補上缺少的項目。','執行到一半請不要關掉視窗。']}]},
+{t:'建立管理者帳號',g:'完成後你會有：可以登入辦公頁的管理者帳號。',in:'現場求助不用帳號，只有工作人員打開辦公頁才需要。',s:[
+ {h:'按「求助系統 → 新增帳號」',k:['點「求助系統」','點「新增帳號」'],i:'x-menu',ch:250,n:[0,2],cap:'示意畫面：實際的選單在 Google 試算表上方。'},
+ {h:'填好資料，按「建立帳號」',k:['帳號：英文小寫或數字，3 到 30 個字','權限：第一個帳號固定是管理者','密碼：4 到 12 個字，輸入兩次','按「建立帳號」'],w:['密碼不會寫在試算表裡，忘記時只能重設。','不要用容易猜的密碼，辦公頁的網址任何人都能打開。'],i:'x-acc'}]},
+{t:'發布網站',g:'完成後你會有：手機頁和辦公頁的網址。',in:'把程式變成可以打開的網頁。這一步只做一次，之後更新都不要再做，否則 QR code 會失效。',s:[
+ {h:'新增部署作業',p:['回到 Apps Script 分頁。'],k:['按右上角的「部署」','選「新增部署作業」'],i:'dep',r:[[1332,10,80,32],[1334,58,88,30]]},
+ {h:'類型選「網頁應用程式」',k:['按齒輪','選「網頁應用程式」'],i:'type',r:[[595,167,34,34],[608,206,150,28]]},
+ {h:'「誰可以存取」改成「所有人」',p:['預設是「只有我自己」，不改的話掃 QR code 會打不開。','選「所有人」，使用者才不用登入 Google。辦公頁仍然要輸入帳號密碼。'],w:['不要選「所有已登入 Google 帳戶的使用者」，現場的人會被要求先登入。'],i:'who',r:[[648,513,420,38]]},
+ {h:'確認三個欄位，按「部署」',k:['說明：填「第一版」','執行身分：我','誰可以存取：所有人','按「部署」'],i:'ready',r:[[646,244,438,48],[646,330,438,48],[646,410,438,48],[1016,566,68,36]]},
+ {h:'複製網址',p:['下面那一個「網址」才是網站，結尾是 /exec。圖中灰色處是遮住的網址。'],k:['按網址下方的「複製」','按「完成」'],i:'url',r:[[490,430,64,28],[1016,566,68,36]]},
+ {h:'把網址貼到「設定」工作表',p:['回到試算表，點下方的「設定」，貼到「網頁網址」右邊那一格。QR code 會用這個網址產生。'],w:['網址結尾要是 /exec。結尾是 /dev 的是測試用，別人打不開。'],i:'x-set',ch:330,n:[0],cap:'示意畫面：圖中是示範網址。'}]},
+{t:'設定成自己的單位',g:'完成後你會有：名稱、地點、聯絡方式都正確的系統。',in:'之後都在辦公頁操作，不用再碰程式。',s:[
+ {h:'打開辦公頁並登入',p:['在剛才的網址後面加上 <b>?view=office</b>，例如 https://script.google.com/…/exec?view=office。把這個網址加入書籤，用第 5 章的帳號登入。'],w:['畫面最上面「由 Google Apps Script 的使用者建立」是 Google 自動加的，拿不掉，不影響使用。'],i:'d1',n:[0,1,2]},
+ {h:'改名稱和聯絡方式',p:['點上方的「設定」，第一區就是「外觀」。頁首填單位名稱，頁尾填分機和服務台位置。改完按畫面下方的「儲存」。'],i:'d2',n:[1,3]},
+ {h:'改成你們的地點',p:['預設有「攝影棚」和「錄音間」。直接改名稱、位置和問題選項，不夠就在這一區最下面新增。用不到的先停用。'],i:'d3',n:[3,1]},
+ {h:'決定要不要門口密碼',p:['預設所有地點共用一組 4 位數密碼，是系統隨機產生的。寫在門口，只有到現場的人看得到。不需要的話，模式改成「無密碼」。'],i:'d6',n:[1,2]},
+ {h:'確認通知信箱',p:['預設是安裝用的 Google 帳號信箱，改成實際值班的人，多個信箱用逗號分開。Teams 和桌面通知可以之後再開。'],i:'d5',n:[1]}]},
+{t:'測試並張貼',g:'完成後你會有：可以正式使用的系統。',in:'一定要用真的手機走過一次，再把 QR code 貼出去。',s:[
+ {h:'下載 QR code',p:['點上方的「分享」，每個地點都有一張。'],i:'c5',n:[1],cap:'圖中的 QR code 是示範用，掃了不會連到任何系統。'},
+ {h:'用手機掃，按「我需要協助」',p:['先輸入門口密碼，再選問題類型送出。'],w:['第一次打開大約要等幾秒，這是 Google 的速度，屬於正常。'],i:'h1',d:'p',n:[2]},
+ {h:'看辦公頁有沒有變紅',p:['幾秒內整塊變紅。按「我去處理」，手機會變成「工作人員正在前往」。再按「已處理」，兩邊都恢復正常。'],i:'h4',n:[4]},
+ {h:'確認收到通知信',p:['沒看到的話，先找垃圾郵件匣。']},
+ {h:'印出來，貼在門口',p:['QR code 旁邊寫上「遇到問題請掃描」和 4 位數密碼。安裝到這裡完成。'],w:['貼之前，每一張都掃一次，確認地點名稱正確。']}]},
+{t:'功能總覽',sec:'功能說明',g:'需要某個功能時，回到這一頁找位置。',in:'系統的功能都列在這裡，點名稱可以跳到用法和注意事項。',s:[],
+ list:[['使用空間的人：手機頁',[['送出求助','10-1','掃 QR code'],['先自己排除','10-2','送出前'],['看有沒有人要來','10-3','送出後'],['取消求助','10-4','送出後'],['輸入門口密碼','10-5','第一次打開'],['切換英文','10-6','右上角']]],
+ ['所有工作人員：辦公頁',[['看哪一間在求助','11-1','監看'],['我去處理、已處理','11-2','監看'],['沒人接手與忘記結案','11-3','自動執行'],['收通知的三種方式','11-4','Email、Teams、電腦'],['看統計數字','12-1','統計'],['各地點與異常紀錄','12-2','統計'],['匯出 Excel 和 PDF','12-3','統計'],['下載 QR code','13-1','分享']]],
+ ['管理者：設定',[['外觀','14-1','設定'],['新增、停用、修改地點','14-2','設定'],['Email 與 Teams 通知','14-3','設定'],['門口密碼','14-4','設定'],['自行排錯','14-5','設定'],['次數和時間','14-6','設定'],['清除舊紀錄','14-7','設定']]],
+ ['管理者：試算表',[['填處理說明','15-1','求助紀錄'],['新增、停用帳號','15-2','帳號'],['哪些能改、哪些不能改','15-3','各工作表'],['沒人開網頁時也提醒','15-4','Apps Script'],['更新程式','16-2','Apps Script'],['換 Google 帳號','16-4','Google 帳號']]]]},
+{t:'手機頁',g:'使用空間的人只會用到這一章。',in:'掃 QR code 就能打開，不用安裝，也不用登入。',s:[
+ {h:'送出求助',p:['按「我需要協助」，選最接近的問題。'],k:['選問題類型','15 秒沒有選，會直接送出','按錯了可以返回'],w:['剛結束一次求助後，要等 30 秒才能再按，避免誤觸。','同一個地點一小時最多 20 次，超過會請使用者直接聯絡工作人員。'],i:'h2',d:'p',n:[0,1,2]},
+ {h:'先自己排除',p:['管理者有開啟「自行排錯」時，送出前會先列出可以自己檢查的步驟。'],k:['照著試試看','還是不行就送出','好了就按「問題解決了」'],w:['按「問題解決了」不會通知任何人，系統會記一筆「自行排除」。'],i:'h3',d:'p',n:[0,1,2]},
+ {h:'看有沒有人要來',p:['送出後會顯示等了幾分鐘、通常多久會有人到。有人按「我去處理」，這裡就會變成「工作人員正在前往」。'],w:['手機頁關掉也沒關係，再掃一次會回到目前的狀態。','「通常多久」是用過去的紀錄算的，剛開始使用時不會出現。'],i:'h5',d:'p',n:[0]},
+ {h:'取消求助',p:['問題自己好了，按「取消求助」，辦公頁的紅色就會消失。'],i:'h4',d:'p',n:[2]},
+ {h:'輸入門口密碼',p:['手機輸入一次就會記住，換密碼之後才要重新輸入。'],w:['連續錯 5 次會鎖 15 分鐘，鎖的是<b>整個地點</b>，不是只有那支手機。','鎖住時很急的話，請使用者打頁面下方的分機。'],i:'p2',d:'p',n:[0,1]},
+ {h:'切換英文',p:['手機不是中文時會自動顯示英文，也可以按右上角切換。'],w:['英文是自動翻譯，不通順的地方可以在<a href="#14-2">「地點」</a>自己改。'],i:'p4',d:'p',n:[0]}]},
+{t:'監看與通知',g:'值班時開著辦公頁就好。',in:'管理者和值班人員都看得到這一頁。',s:[
+ {h:'看哪一間在求助',p:['畫面大約每 4 秒自動更新，不用重新整理。好幾間同時求助時，等最久、還沒有人去的排在最上面。'],k:['等最久的','其他求助','已經有同事前往的'],w:['值班電腦不要進入睡眠，睡著就不會更新。','超過 30 分鐘會標示「超時」。'],i:'c1',n:[0,1,2]},
+ {h:'我去處理、已處理',k:['出發前按「我去處理」，這裡會顯示誰正在前往','處理完按「已處理」，兩邊恢復正常','臨時走不開，按「取消前往」，會回到等待中'],w:['也可以不按「我去處理」，直接按「已處理」。但平均回應時間就算不出來。','處理完一定要按「已處理」，不然下一個人不能求助。'],i:'h5',n:[2,3,4]},
+ {h:'沒人接手與忘記結案',p:['5 分鐘沒有人按「我去處理」，會再通知一次。','忘了按「已處理」，隔天會自動結案，紀錄寫成「逾時未結案」。'],w:['再提醒需要有人開著手機頁或辦公頁。兩邊都關著時也要提醒，請看<a href="#15-4">第 15 章</a>。']},
+ {h:'收通知的三種方式',p:['三種可以同時開，也可以分開關。'],k:['Email：寄到設定好的信箱','桌面通知：辦公頁開著時，電腦右下角會跳出來','Teams：傳到指定的頻道，手機也收得到'],w:['桌面通知要在<b>每一台電腦</b>的「設定」各自打開，瀏覽器詢問時按「允許」。手機不能用。','同一地點一小時最多寄 10 封信。','免費的 Google 帳號每天大約能寄 100 封，快用完時會先停止寄信，並記在異常紀錄。'],i:'n1',ch:600,n:[0,1,2]}]},
+{t:'統計',g:'開會或寫報告時，直接匯出就能用。',in:'資料來自試算表的「求助紀錄」，不用自己算。',s:[
+ {h:'看統計數字',k:['選期間：本月、近 3 個月、近 12 個月、年度或自訂','只看一個地點','六個重點數字','每月求助件數'],w:['「平均回應時間」只算有按「我去處理」的案件。','「自行排除」不算在求助件數裡。'],i:'c2',n:[0,3,1,2]},
+ {h:'各地點與異常紀錄',k:['點一個地點，右邊會換成它的問題類型','哪一種問題最多','最近 30 天的異常：密碼一直輸錯、通知沒寄出、忘了結案'],w:['「通知失敗」連續出現時，先檢查信箱有沒有打錯、Teams 網址是否還有效。'],i:'c4',n:[0,1,2]},
+ {h:'匯出 Excel 和 PDF',p:['先選好期間和地點，再按「匯出 Excel」或「下載 PDF 報表」，檔案會依照目前的篩選產生。'],w:['檔案會直接下載到電腦的「下載」資料夾。','PDF 的字型來自網路，載入失敗時會改用電腦內建的字型，內容不受影響。'],i:'c3',n:[0,1]}]},
+{t:'分享 QR code',g:'改名稱不用重印，換網址才要。',in:'每個啟用中的地點都有一張 QR code。',s:[
+ {h:'下載或複製連結',k:['下載 QR code 圖片，印出來張貼','複製連結，直接傳給使用的人'],w:['地點改名後，原本的 QR code 還是能用。','用「新增部署作業」重新發布，或換 Google 帳號，網址會變，<b>所有 QR code 都要重印</b>。','停用的地點不會出現在這裡，掃了會顯示「暫停使用」。'],i:'c5',n:[1,2]}]},
+{t:'設定',g:'改完記得按「儲存」，手機頁才會套用。',in:'只有管理者能改。文字類的設定改完要按畫面下方的「儲存」，開關類的按了就生效。每次修改都會記在「設定紀錄」工作表。',s:[
+ {h:'外觀',k:['單位 Logo：貼圖片連結','頁首文字','頁尾聯絡方式'],w:['Logo 放在 Google 雲端硬碟時，要先把共用改成「知道連結的任何人」，否則別人看不到。','頁尾任何人都看得到，不要寫密碼或私人電話。'],i:'d2',n:[0,1,3]},
+ {h:'新增、停用、修改地點',k:['啟用或停用','空間類型：決定動畫、預設的問題和排錯提示','英文：留空就自動翻譯','問題選項：用頓號分開，最多 10 個'],w:['最多 30 個地點。','正在求助的地點不能停用，要先處理完。','英文問題選項的數量，要和中文一樣多。'],i:'d3',n:[0,3,2,1]},
+ {h:'Email 與 Teams 通知',p:['Teams 要先在頻道取得網址：','<ul><li>在 Teams 頻道名稱旁按「⋯」→「工作流程」。</li><li>選「Send webhook alerts to a channel」，照畫面建立。</li><li>複製最後出現的網址，貼到這裡，按「傳送測試」。</li></ul>'],k:['開關 Email','通知信箱，最多 5 個，用逗號分開','傳送 Teams 測試訊息','這台電腦的桌面通知'],w:['Teams 網址等於鑰匙，拿到的人都能傳訊息到頻道，不要外流。','建立工作流程的人離開單位或停用帳號，Teams 通知可能會停止，要由新的人重新建立。'],i:'d5',n:[0,1,2,3]},
+ {h:'門口密碼',k:['所有地點共用一組，或各自設定','選模式','目前的密碼','立刻換一組'],p:['<table><tr><th>模式</th><th>說明</th></tr><tr><td>無密碼</td><td>掃了就能求助</td></tr><tr><td>全手動</td><td>自己輸入 4 位數字</td></tr><tr><td>半自動</td><td>按一下，由系統產生新的</td></tr><tr><td>全自動</td><td>每天自動換一組</td></tr></table>'],w:['一換密碼，所有手機都要重新輸入，門口貼的也要一起換。','「全自動」每天都要更新門口的數字，沒有電子看板不建議使用。'],i:'d6',n:[0,2,1,3]},
+ {h:'自行排錯',p:['每個地點可以為每種問題寫提示，一行一個步驟。系統已經附上建議內容。'],k:['改成你們實際的設備','顯示目前是建議內容，還是自己改過的'],w:['清空內容會恢復成建議內容。','不想要這一步，可以把整個功能關掉。'],i:'d4',n:[0,1]},
+ {h:'次數和時間',p:['<table><tr><th>項目</th><th>意思</th></tr><tr><td>錯誤上限</td><td>門口密碼錯幾次會鎖定，預設 5 次</td></tr><tr><td>鎖定分鐘</td><td>鎖多久，預設 15 分鐘</td></tr><tr><td>冷卻秒數</td><td>處理完多久才能再求助，預設 30 秒</td></tr><tr><td>等候過久分鐘</td><td>超過就標示「超時」，預設 30 分鐘</td></tr><tr><td>再次提醒分鐘</td><td>沒人接手多久再通知，預設 5 分鐘，0 是不提醒</td></tr></table>'],i:'d7',n:[0,1,2]},
+ {h:'清除舊紀錄',k:['選日期，系統會先告訴你會刪幾筆','輸入「確認清除」才能刪除'],w:['<b>刪除後網頁上不能復原。</b>先用試算表的「檔案 → 建立副本」備份。','誤刪時，馬上到試算表的「檔案 → 版本記錄」找回。','統計數字會跟著變少。'],i:'d7',n:[3,4]}]},
+{t:'試算表',g:'平常只要填處理說明，其他交給系統。',in:'只有能編輯試算表的人可以操作。圖中是示意畫面，欄位和實際的試算表相同。',s:[
+ {h:'填處理說明',p:['「求助紀錄」每一列是一次求助。右邊的「處理說明」可以自己填，例如「更換麥克風線」。'],w:['時間、編號和結果由系統寫入，不要改，統計會用到。'],i:'e1',n:[0]},
+ {h:'新增、停用帳號',p:['新增和重設密碼，都在選單「求助系統」。'],k:['從選單新增或重設','管理者或值班人員','改成「否」就停用'],w:['值班人員能用監看、統計和分享，不能改設定。','離職或調動時馬上停用，那個人就不能再登入。','重設密碼後，那個帳號在所有電腦都要重新登入。','不要直接在工作表打字新增帳號，那樣沒有密碼，不能登入。'],i:'e2',ch:200,n:[0,1,2]},
+ {h:'哪些能改、哪些不能改',p:['<table><tr><th>工作表</th><th>用途</th></tr><tr><td>求助紀錄</td><td>只填「處理說明」</td></tr><tr><td>統計</td><td>自動計算，不要改</td></tr><tr><td>房間</td><td>建議在辦公頁改</td></tr><tr><td>自行排錯</td><td>建議在辦公頁改</td></tr><tr><td>設定</td><td>「網頁網址」在這裡改，其他建議在辦公頁改</td></tr><tr><td>帳號</td><td>可以改名稱、權限、啟用</td></tr><tr><td>設定紀錄</td><td>誰在什麼時候改了什麼，不要改</td></tr></table>'],k:['「代碼」不要改，改了那張 QR code 就失效','黃色欄位可以改'],w:['不要改工作表的名稱和第一列的標題。','格式跑掉時，執行「求助系統 → 2. 整理版面」。'],i:'x-room',ch:330,n:[0,1]},
+ {h:'沒人開網頁時也提醒（選用）',p:['平常由手機頁或辦公頁順便檢查。想要兩邊都關著時也能提醒，可以加一個定時器：','<ul><li>在 Apps Script 左邊按時鐘圖示「觸發條件」。</li><li>按右下角「新增觸發條件」。</li><li>函式選 <b>checkWaiting</b>，事件來源選「時間驅動」，類型選「分鐘計時器」，間隔選「每 5 分鐘」。</li><li>按「儲存」。</li></ul>'],w:['這個功能不用付費。']}]},
+{t:'更新與交接',sec:'維護',g:'照這一章做，系統就能一直用下去。',in:'平常要做的事、程式怎麼更新、換人怎麼交接，還有常見問題。',s:[
+ {h:'平常要做的事',p:['<ul><li>每週看一次「統計」的異常紀錄。</li><li>值班的人有變動時，更新帳號和通知信箱。</li><li>每學期用「檔案 → 建立副本」備份試算表。</li></ul>'],w:['備份的副本不要拿來用，它的網址和 QR code 都不一樣。']},
+ {h:'更新程式（一）：貼上新版',p:['照<a href="#3-3">第 3 章</a>的方式，用新版內容蓋掉 程式碼.gs、room.html、office.html，再按儲存。資料和設定都在試算表裡，不會受影響。'],w:['三個檔案要一起換。','更新後如果 Teams 或翻譯不能用，在 Apps Script 上方選 <b>authorize</b>，按「執行」，重新同意一次權限。']},
+ {h:'更新程式（二）：建立新版本',p:['按「部署 → 管理部署作業」，再按鉛筆圖示。接著版本選「建立新版本」，按「部署」。'],k:['版本選「建立新版本」','按「部署」'],w:['<b>不要按「新增部署作業」</b>，那樣會產生新網址，貼出去的 QR code 全部失效。','只儲存沒有部署，網頁不會更新。'],i:'new',r:[[648,254,420,36],[1016,552,68,36]]},
+ {h:'換 Google 帳號',p:['只是換人管理：交接同一個 Google 帳號就好，網址和 QR code 都不變。','真的要換帳號，照這個順序做：','<ul style="list-style:decimal"><li>用舊帳號把試算表分享給新帳號，權限選「編輯者」。</li><li>用新帳號打開，按「檔案 → 建立副本」。資料和程式會一起複製。</li><li>在副本執行「求助系統 → 1. 初始化」，同意權限。</li><li>按「求助系統 → 重設帳號密碼」，把每個帳號都設一次。帳號名單會複製，密碼不會。</li><li>照<a href="#6-1">第 6 章</a>重新發布，把新網址貼到「設定」。</li><li>重新貼上 Teams 網址，重印所有 QR code。</li><li>確認新系統正常後，封存舊的部署。</li></ul>'],w:['系統靠安裝它的帳號運作。舊帳號停用<b>之前</b>就要搬完，否則網頁會打不開。']}],
+ faq:[['沒有出現「求助系統」選單','重新整理試算表，等 10 秒左右。還是沒有的話，回 Apps Script 確認已經儲存。'],
+ ['掃 QR code 要求登入 Google','部署時「誰可以存取」沒有選「所有人」。到「部署 → 管理部署作業」按鉛筆修改，再部署一次。'],
+ ['掃 QR code 顯示「找不到這個房間」','「房間」工作表的代碼被改過或刪掉。用「檔案 → 版本記錄」找回，或到「分享」重新下載 QR code。'],
+ ['QR code 下面沒有連結','「設定」工作表的「網頁網址」是空的，把 /exec 結尾的網址貼上去。'],
+ ['沒有收到 Email','先看垃圾郵件匣，再檢查「設定」的通知信箱，和「統計」最下面的異常紀錄。'],
+ ['Teams 沒有收到','按「傳送測試」看錯誤訊息。常見原因是工作流程被停用，或建立的人帳號停用了。'],
+ ['桌面通知沒有跳出來','確認那台電腦的「設定」有打開，瀏覽器和 Windows 都允許通知，而且辦公頁沒有關掉。'],
+ ['辦公頁登入被鎖住','等 15 分鐘再試。同一天再被鎖，時間會加倍。'],
+ ['忘記管理者密碼','到試算表選單「求助系統 → 重設帳號密碼」。'],
+ ['改了設定，手機沒有變','確認有按「儲存」，再把手機頁重新整理。'],
+ ['網頁最上面有一條 Google 的提示','那是 Google 對這類網頁自動加上的，拿不掉，不影響使用。']]}
+];
+const $=i=>document.getElementById(i);
+const info=s=>{const g=G[s.i];if(g)return {src:`shots/g-${s.i}.png`,o:g,w:g[2],h:g[3],mw:Math.round(g[2]*(g[4]||1.2245)),r:s.r};const ph=s.d=='p',w=ph?390:/^h\d/.test(s.i)?960:1100;return {src:`../img/${s.i}-${ph?'p':'o'}.jpg`,o:[0,0],w,h:s.ch||780,cut:s.ch,mw:ph?340:w,r:(s.n?s.n.map(n=>R[s.i][n]):R[s.i]).filter(Boolean)}};
+const ring=(v,n)=>v.r.map((q,i)=>{const p=n?5:0,x=Math.max(0,q[0]-v.o[0]),y=Math.max(0,q[1]-v.o[1]);return `<span class="r${x<18?' d':''}${y<12?' u':''}" style="left:${x/v.w*100}%;top:${y/v.h*100}%;width:${Math.min(q[2],v.w-x)/v.w*100}%;height:${Math.min(q[3],v.h-y)/v.h*100}%">${n?`<em>${i+1}</em>`:''}</span>`}).join('');
+const shot=(s,id)=>{const v=info(s);return `<button class="shot" data-s="${id}" aria-label="放大畫面：${s.h.replace(/<[^>]+>/g,'')}" style="max-width:${v.mw}px${v.cut?`;aspect-ratio:${v.w}/${v.h};overflow:hidden`:''}"><img loading="lazy" src="${v.src}" alt="${s.h}的畫面" width="${v.w}" height="${v.cut?780:v.h}" style="height:auto">${ring(v,v.r.length>1&&s.k)}</button>${s.cap?`<p class="cap">${s.cap}</p>`:''}`};
+const step=(s,c,i)=>{const m=s.k&&s.k.length>1;return `<li id="s${c+1}-${i+1}"><div class="t"><b>${i+1}</b><h3>${s.h}</h3>${(s.p||[]).map(p=>/^<(ul|table)/.test(p)?p:`<p>${p}</p>`).join('')}${s.k?`<ol>${s.k.map((k,n)=>`<li>${m?`<em>${n+1}</em>`:''}<span>${k}</span></li>`).join('')}</ol>`:''}${s.w?`<div class="nt"><b>注意</b><ul>${s.w.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</div>${s.i?shot(s,c+'-'+i):''}</li>`};
+$('nav').innerHTML=C.map((c,i)=>`${c.sec?`<b class="gh">${c.sec}</b>`:''}<a href="#${i+1}"><i>${i+1}</i><span>${c.t}</span></a>`).join('');
+$('m').innerHTML=C.map((c,i)=>`<section id="c${i+1}" hidden><h2>${c.t}</h2><p class="in">${c.in}</p>${i==0?'<p class="in no">Google 的畫面是實際安裝時拍的，帳號、頭像和網址用灰色遮住。系統畫面取自互動展示，資料皆為虛構。點圖可以放大。Google 偶爾會調整介面文字，位置大致相同。</p>':''}${c.list?c.list.map(([t,L])=>`<h3 class="lh">${t}</h3><table class="ix"><tr><th>功能</th><th>在哪裡</th></tr>${L.map(x=>`<tr><td><a href="#${x[1]}">${x[0]}</a></td><td>${x[2]}</td></tr>`).join('')}</table>`).join('')+'<div style="height:34px"></div>':`<ol class="s">${c.s.map((s,n)=>step(s,i,n)).join('')}</ol>`}${c.faq?`<h2 style="font-size:28px;margin:20px 0 14px">常見問題</h2>${c.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}<div style="height:34px"></div>`:''}<p class="done">${c.g}</p><div class="nx">${i?`<a href="#${i}">上一章：${C[i-1].t}</a>`:''}${C[i+1]?`<a class="go" href="#${i+2}">下一章：${C[i+1].t}</a>`:''}</div></section>`).join('');
+const N=$('nav').querySelectorAll('a');
+const go=()=>{const n=Math.min(C.length,Math.max(1,parseInt(location.hash.slice(1))||1));C.forEach((c,i)=>{$('c'+(i+1)).hidden=i+1!=n;const a=N[i];i+1==n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});document.title=C[n-1].t+'｜空間求助系統安裝課程';const a=N[n-1];$('nav').scrollLeft=a.offsetLeft-$('nav').offsetLeft-60;const st=$('s'+location.hash.slice(1));st?st.scrollIntoView():scrollTo(0,0)};
+addEventListener('hashchange',go);go();
+$('m').onclick=e=>{const b=e.target.closest('.shot');if(!b)return;const [c,i]=b.dataset.s.split('-'),s=C[c].s[i],v=info(s);$('dt').textContent=s.h;$('dc').style.cssText='';$('dc').style.width=Math.max(v.mw,v.src[0]=='.'?Math.round(v.w*1.35):0)+'px';$('dc').style.cssText+=v.cut?`;aspect-ratio:${v.w}/${v.h};overflow:hidden`:'';$('dc').innerHTML=`<img src="${v.src}" alt="${s.h}的畫面">`+ring(v,v.r.length>1&&s.k);$('d').showModal();$('db').scrollTo(0,0)};
+$('dx').onclick=()=>$('d').close();$('d').onclick=e=>{if(e.target==$('d'))$('d').close()};
+window.LESSON=C;
+}</script></body></html>
