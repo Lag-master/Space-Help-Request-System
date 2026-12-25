@@ -71,7 +71,7 @@
     // ---------- 通知 ----------
     { id: 'n1', n: '同時送出的通知', k: 's', pre: s => s.help(REC, '麥克風'), view: 'notice', notes: [
       ['L', 'S', '.cd.ml', '', 'Email', '寄到設定好的信箱，最多 5 個。'],
-      ['L', 'S', '.cd.dk', '', '桌面通知', '辦公頁開著時，電腦右下角會跳出來並有提示音。'],
+      ['L', 'S', '.cd.dk', '', '桌面通知', '辦公頁開著時，電腦右下角會跳出來。Chrome 可能會擋下，請以 Email 或 Teams 為主。'],
       ['R', 'S', '.cd.tm', '', 'Teams 頻道', '手機裝了 Teams，人不在座位也收得到。'],
       ['R', 'S', '#sN', '', '三種都能分開開關', '在辦公頁的「設定」調整。', 'd5']] },
 
@@ -128,7 +128,7 @@
       ['L', 'O', '#mailarea .sw', '', 'Email', '不想收信可以關掉。', async a => { await a.O.click('#mailarea .sw'); await a.idle(); }, '關閉 Email'],
       ['L', 'O', '#c_to', '', '通知信箱', '換承辦人時，記得改這裡。'],
       ['R', 'O', '#teamsarea [data-act="teamstest"]', '', 'Teams', '貼上頻道的工作流程網址就能用，先傳一則測試。', async a => { await a.O.click('[data-act="teamstest"]'); await a.idle(); }, '傳送測試'],
-      ['R', 'O', '#deskarea .sw', '', '桌面通知', '每台值班電腦都要各自打開。手機不能用。', async a => { await a.O.click('#deskarea .sw'); await sleep(900); if (await a.O.ev('has', { sel: '[data-act="desktest"]' })) await a.O.click('[data-act="desktest"]'); }, '打開並測試']] },
+      ['R', 'O', '#deskarea .sw', '', '桌面通知', '每台電腦各自打開。Chrome 可能會擋下，請以 Email 或 Teams 為主。', async a => { await a.O.click('#deskarea .sw'); await sleep(900); if (await a.O.ev('has', { sel: '[data-act="desktest"]' })) await a.O.click('[data-act="desktest"]'); }, '打開並測試']] },
     { id: 'd6', n: '密碼', k: 'o', view: 'settings', set: block('#s-pw'), notes: [
       ['L', 'O', '#pwarea [data-sw="link"]', '', '共用或各自設定', '所有空間用同一組，或每間不一樣。', async a => { await a.O.click('#pwarea [data-sw="link"]'); await a.idle(); }, '改成各自設定'],
       ['L', 'O', '#pwarea .pwbig', '', '目前密碼', '門口貼的數字要和這裡一樣。'],
