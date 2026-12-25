@@ -84,7 +84,7 @@
     const f = BY[id]; LIVE = false; R = []; off(); $('ld').textContent = '載入中…'; EPOCH++; for (const i in WT) { WT[i](); delete WT[i]; } UP.P = UP.O = false; quiet = true; $('no').innerHTML = '';
     W.reset(); if (f.pre) f.pre(SRV); const hasP = f.k === 'b' || f.k === 'p', hasO = f.k === 'b' || f.k === 'o' || f.view === 'report', now = () => ({ now: W.now() }), jobs = [];
     if (hasP) jobs.push(mount('P', W.page({ r: f.room }), { ...now(), phone: 1, ls: { ['tok_' + f.room]: f.pin ? '' : tok(f.room), lang: f.lang || 'zh' } }));
-    if (hasO) jobs.push(mount('O', W.page({ view: 'office' }), { ...now(), ls: f.out ? {} : { otok: key('admin'), officeView: f.view === 'report' ? 'stats' : f.view || 'monitor' } }));
+    if (hasO) jobs.push(mount('O', W.page({ view: 'office' }), { ...now(), ls: f.out ? { bell: 'off' } : { bell: id === 'd5' ? 'on' : 'off', otok: key('admin'), officeView: f.view === 'report' ? 'stats' : f.view || 'monitor' } }));
     quiet = false; for (const [d, x] of Object.entries(BOX)) { x.style.left = f.X + (d === 'P' || d === 'O' ? devX(f, d) : 0) + 'px'; x.style.top = f.Y + 'px'; } $('of').style.width = (f.k === 'b' ? 960 : 1100) + 'px'; FR.O.className = f.k === 'b' ? 'z' : '';
     await Promise.all(jobs); if (a.dead()) return;
     if (hasP) await a.P.until('has', { sel: '#view > *:not(#loading)' });
