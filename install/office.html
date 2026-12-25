@@ -66,6 +66,9 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-o
 .row.help .st{font-weight:800;font-size:24px}
 .row.help b{font-size:30px}
 .row .go{padding:12px 26px;font-size:17px}
+.row .nm,.row .st,.row .wt{word-break:keep-all;overflow-wrap:anywhere}
+/* 視窗較窄時，各欄一起縮，避免只有地點欄被擠到換行 */
+@media (min-width:901px) and (max-width:1300px){.lh,.row{grid-template-columns:90px minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,1.5fr) 244px;column-gap:12px}.row .wt{font-size:18px}.row.help .st{font-size:20px}.row.help b{font-size:26px}}
 
 /* 設定 */
 .block{padding:44px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:48px}
