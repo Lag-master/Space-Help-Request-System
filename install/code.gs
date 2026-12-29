@@ -1,20 +1,20 @@
 /**
- * 攝影棚／錄音間求助系統 v1.3
+ * 舉手｜空間協助系統 v1.3
  * 使用方式：貼到試算表的「擴充功能 → Apps Script」，存檔後重新整理試算表，
- * 從選單「求助系統 → 1. 初始化」開始。
+ * 從選單「舉手 → 1. 初始化」開始。
  */
 
 const TZ = 'Asia/Taipei';
 const SH = { SET: '設定', ROOM: '房間', LOG: '系統紀錄', CASE: '求助紀錄', CHG: '設定紀錄', USER: '帳號', STAT: '統計', TR: '翻譯', TIPS: '自行排錯' };
 const TIPS_HEAD = ['地點', '問題類型', '排錯提示'];
 const MODES = ['無密碼', '全手動', '半自動', '全自動'];
-const SEC_DEF = { '錯誤上限': 5, '鎖定分鐘': 15, '冷卻秒數': 30, '等候過久分鐘': 30, '再次提醒分鐘': 5 };
+const SEC_DEF = { '錯誤上限': 5, '鎖定分鐘': 5, '冷卻秒數': 30, '等候過久分鐘': 30, '再次提醒分鐘': 5 };
 const SEC_RANGE = { '錯誤上限': [3, 20], '鎖定分鐘': [1, 120], '冷卻秒數': [0, 600], '等候過久分鐘': [5, 180], '再次提醒分鐘': [0, 60] };
 
 /* ===================== 試算表選單 ===================== */
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('求助系統')
+  SpreadsheetApp.getUi().createMenu('舉手')
     .addItem('1. 初始化', 'setup')
     .addItem('2. 整理版面', 'tidySheets')
     .addSeparator()
@@ -54,10 +54,12 @@ function setup() {
     ['共用密碼', genPw_(), '4 位數字'],
     ['共用密碼日期', '', '系統使用，請勿修改'],
     ['錯誤上限', '5', '3～20 次'],
-    ['鎖定分鐘', '15', '1～120 分鐘'],
+    ['鎖定分鐘', '5', '1～120 分鐘'],
     ['冷卻秒數', '30', '0～600 秒'],
     ['等候過久分鐘', '30', '5～180 分鐘'],
-    ['再次提醒分鐘', '5', '0～60 分鐘，0 代表不提醒']
+    ['再次提醒分鐘', '5', '0～60 分鐘，0 代表不提醒'],
+    ['服務時間', '', '例如：週一至週五 08:00-17:00；留白代表不限時間'],
+    ['休息日期', '', '例如：2027-01-01、2027-02-05~2027-02-10']
   ];
   defs.forEach(function (d) { if (have.indexOf(d[0]) < 0) s.appendRow(d); });
 
@@ -74,14 +76,14 @@ function setup() {
   ensureTips_(book);
   migrate_();
 
-  book.toast('正在建立分頁並整理格式，大約需要 30 秒。', '求助系統：初始化中…', -1);
+  book.toast('正在建立分頁並整理格式，大約需要 30 秒。', '舉手：初始化中…', -1);
   tidy_();
   clearCache_();
-  book.toast('初始化完成。', '求助系統：完成', 5);
+  book.toast('初始化完成。', '舉手：完成', 5);
   ui.alert('初始化完成',
     '下一步：\n1. 按右上角「部署 → 新增部署作業」，類型選「網頁應用程式」，執行身分選「我」，存取權選「所有人」。\n' +
     '2. 把得到的網址貼到「設定」分頁的「網頁網址」。\n' +
-    '3. 執行選單「求助系統 → 新增帳號」建立管理者帳號，登入辦公頁後在「分享」取得各地點的 QR code。', ui.ButtonSet.OK);
+    '3. 執行選單「舉手 → 新增帳號」建立管理者帳號，登入辦公頁後在「分享」取得各地點的 QR code。', ui.ButtonSet.OK);
 }
 
 
@@ -89,10 +91,10 @@ function setup() {
 function tidySheets() {
   const ui = SpreadsheetApp.getUi(); // 從網頁呼叫時會在這裡中止
   const book = SpreadsheetApp.getActive();
-  book.toast('正在整理各分頁的格式，大約需要 30 秒，完成前請先不要編輯。', '求助系統：整理中…', -1);
+  book.toast('正在整理各分頁的格式，大約需要 30 秒，完成前請先不要編輯。', '舉手：整理中…', -1);
   tidy_();
   clearCache_();
-  book.toast('各分頁的格式已整理好。', '求助系統：完成', 5);
+  book.toast('各分頁的格式已整理好。', '舉手：完成', 5);
   ui.alert('整理完成', '已統一各分頁的格式，並移除不再使用的欄位。', ui.ButtonSet.OK);
 }
 
@@ -118,7 +120,7 @@ function headMap_(head) { const m = {}; head.forEach(function (h, i) { const k =
 
 function tidy_() {
   const book = book_();
-  try { if (/^未命名/.test(book.getName())) book.rename('求助系統'); } catch (e) {}
+  try { if (/^未命名/.test(book.getName())) book.rename('舉手｜空間協助系統'); } catch (e) {}
   try { if (book.getSpreadsheetTimeZone() !== TZ) book.setSpreadsheetTimeZone(TZ); } catch (e) {} // 時區不是台北時，統計的日期會差一天
   clearCache_();
 
@@ -242,7 +244,7 @@ const SET_GROUPS = [
   ['基本', ['網頁網址', '通知信箱']],
   ['通知', ['Email 通知', 'Teams 通知']],
   ['密碼（建議在辦公頁設定）', ['密碼連動', '共用密碼模式', '共用密碼', '共用密碼日期']],
-  ['安全與時間', ['錯誤上限', '鎖定分鐘', '冷卻秒數', '等候過久分鐘', '再次提醒分鐘']],
+  ['安全與時間', ['服務時間', '休息日期', '錯誤上限', '鎖定分鐘', '冷卻秒數', '等候過久分鐘', '再次提醒分鐘']],
   ['自行排錯', ['自行排錯']],
   ['外觀（建議在辦公頁設定）', ['頁首 Logo', '頁首 Logo（深色）', 'Logo 連結', '頁首文字', '頁尾內容', '深色模式', '背景色', '背景色（深色）']]
 ];
@@ -351,10 +353,10 @@ function doGet(e) {
   try { migrateLog_(); } catch (err) {}
   if (p.view === 'office') {
     html = pageHtml_('office').replace('__BRAND__', function () { return jsonSafe_(brand_()); });
-    title = '求助系統・辦公端';
+    title = '舉手・辦公端';
   } else {
     const room = findRoom_(p.r);
-    if (!room) return msgPage_('找不到這個房間，請重新掃描 QR code。<br><small>Location not found. Please scan the QR code again.</small>');
+    if (!room) return msgPage_('找不到這個地點，請重新掃描 QR&nbsp;code，或直接聯絡工作人員。<br><small>Location not found. Please scan again or contact the staff.</small>');
     if (!room.enabled) return msgPage_('「' + escHtml_(room.name) + '」目前暫停使用，請洽工作人員。<br><small>This location is temporarily unavailable. Please contact the staff.</small>');
     sweep_(room.code, true);
     const info = { name: room.name };
@@ -365,7 +367,7 @@ function doGet(e) {
     // 只留這個地點用到的待機插圖，手機少下載約四成
     const sc = typeDef_(room.type).scene;
     html = pageHtml_('room').replace(/<template id="sc-(idle-[a-z]+)">[\s\S]*?<\/template>\n?/g, function (all, id) { return id === sc ? all : ''; }).replace('__ROOM__', JSON.stringify(room.code)).replace('__INFO__', function () { return jsonSafe_(info); }).replace('__BRAND__', function () { return jsonSafe_(b); });
-    title = room.name + '・求助';
+    title = room.name + '・舉手';
   }
   return HtmlService.createHtmlOutput(html).setTitle(title)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
@@ -374,14 +376,20 @@ function doGet(e) {
 function jsonSafe_(o) { return JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'); }
 
 function escHtml_(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+// 頁尾內容（聯絡方式）；讀不到設定時就不顯示
+function msgFoot_() {
+  let f = '';
+  try { f = brand_().foot; } catch (e) {}
+  return f ? '<aside><b>聯絡工作人員</b>' + f.split('\n').filter(function (x) { return x.trim(); }).map(function (x) { return '<p>' + escHtml_(x) + '</p>'; }).join('') + '</aside>' : '';
+}
 function msgPage_(t) {
-  return HtmlService.createHtmlOutput('<div style="font-family:sans-serif;padding:40px;text-align:center;font-size:20px">' + t + '</div>')
+  return HtmlService.createHtmlOutput('<style>body{margin:0;background:linear-gradient(#dde8ef,#f5f9fb 340px) no-repeat #f5f9fb;color:#163f4e;font:500 21px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}div{box-sizing:border-box;max-width:480px;min-height:90vh;margin:auto;padding:32px 28px;display:flex;flex-direction:column;justify-content:center}svg{width:150px;margin:0 0 20px -8px}section{word-break:keep-all;overflow-wrap:anywhere}small{display:block;margin-top:12px;font-size:16px;color:#4b6773}aside{margin-top:28px;padding:16px 18px;border:1px solid #dce6eb;border-radius:18px;background:#fff;font-size:17px;overflow-wrap:anywhere}aside b{display:block;font-size:19px}aside p{margin:2px 0 0}</style><div><svg viewBox="0 0 160 132" aria-hidden="true"><circle cx="80" cy="66" r="58" fill="#c3e3f1"/><path d="M42 60 80 18l38 42" fill="none" stroke="#1f5265" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="17" r="6" fill="#2f9fc9"/><rect x="20" y="56" width="120" height="52" rx="12" fill="#153c4a"/><rect x="20" y="56" width="120" height="46" rx="12" fill="#1f5265"/><rect x="28" y="63" width="104" height="32" rx="7" fill="#fff"/><rect x="66" y="70" width="8" height="18" rx="3" fill="#e0405f"/><rect x="86" y="70" width="8" height="18" rx="3" fill="#e0405f"/></svg><section>' + t + '</section>' + msgFoot_() + '</div>')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
 }
 
 /* ===================== 現場頁 API ===================== */
 
-function apiRoom(code, token) { sweep_(code); return roomView_(code, token); }
+function apiRoom(code, token, dev) { sweep_(code); return roomView_(code, token, dev); }
 
 /* ===================== 沒人接手再提醒、隔天自動結案 ===================== */
 // 不需要另外的服務：房間頁和辦公頁每次查詢狀態時順便檢查。
@@ -400,13 +408,14 @@ function sweepAll_() {
   propPrefetch_(all.map(function (r) { return 'S_' + r.code; }));
   all.forEach(function (r) { sweep_(r.code); });
 }
-// 該做什麼：close＝隔天自動結案（換日且已超過 6 小時，避免半夜求助馬上被結掉）；remind＝再提醒一次
+// 該做什麼：close＝隔天自動結案（換日且已超過 6 小時，避免半夜求助馬上被結掉）；remind＝再提醒一次（每隔「再次提醒分鐘」一次，直到有人接手；不在服務時間不提醒）
 function sweepNeed_(st) {
   if (st.status !== '求助中' || !st.start) return '';
   const now = Date.now();
   if (now - st.start >= 6 * 36e5 && fastTime_(new Date(st.start)).slice(0, 10) !== fastTime_(new Date(now)).slice(0, 10)) return 'close';
   const mins = getSec_()['再次提醒分鐘'];
-  return mins > 0 && !st.go && !st.rem && now - (st.free || st.start) >= mins * 60000 ? 'remind' : '';
+  const last = Math.max(st.start, st.free || 0, st.rem || 0); // 上一次通知的時間；少算 15 秒，每 5 分鐘的定時檢查才不會剛好差一點
+  return mins > 0 && !st.go && now - last >= mins * 60000 - 15000 && hours_().open ? 'remind' : '';
 }
 function sweep_(code, closeOnly) {
   try {
@@ -427,7 +436,7 @@ function sweep_(code, closeOnly) {
       }
       st.rem = Date.now();
       putState_(code, st);
-      again = { name: room.name, cat: st.cat, min: Math.floor((Date.now() - st.start) / 60000) };
+      again = { name: room.name, cat: st.cat, min: Math.max(1, Math.round((Date.now() - st.start) / 60000)) };
     });
     if (again) { notifyTeams_(again.name, again.cat, again.min); notify_(again.name, again.cat, again.min); }
   } catch (e) {}
@@ -460,32 +469,53 @@ function apiVerify(code, pw) {
   });
 }
 
-function apiHelp(code, token, cat, tipSeen) {
+function apiHelp(code, token, cat, tipSeen, dev) {
   sweep_(code, true);
   let sent = null;
   const v = withLock_(function () {
-    const v = roomView_(code, token);
-    if (!v.auth || v.status === '求助中' || v.cooldownRemain > 0) return v;
+    const v = roomView_(code, token, dev);
+    if (!v.auth || v.status === '求助中' || v.closed || v.cooldownRemain > 0) return v;
     const c = CacheService.getScriptCache(), hk = 'helph_' + code + '_' + fmt_(new Date(), 'yyyyMMddHH'), nh = Number(c.get(hk) || 0);
     if (nh >= 20) {
       if (nh === 20) log_(findRoom_(code).name, '求助略過', '', '', '同一地點一小時內已送出 20 次，暫停受理');
       try { c.put(hk, String(nh + 1), 3700); } catch (e) {}
       v.error = '這個地點這一小時內求助次數太多，請直接聯絡工作人員。';
-      v.errorEn = 'Too many requests from this location in the past hour. Please contact the staff directly.';
+      v.errorEn = 'Too many requests from here. Please contact the staff.';
       return v;
     }
     try { c.put(hk, String(nh + 1), 3700); } catch (e) {}
     const room = findRoom_(code);
     cat = room.cats.indexOf(cat) >= 0 ? cat : '';
-    const st = { status: '求助中', start: Date.now(), cat: cat, end: 0, endBy: '', id: caseId_() };
+    const st = { status: '求助中', start: Date.now(), cat: cat, end: 0, endBy: '', id: caseId_(), dev: devId_(dev) };
     putState_(code, st);
     sent = { room: room, name: room.name, cat: cat, id: st.id, start: st.start };
-    return roomView_(code, token);
+    return roomView_(code, token, dev);
   });
   if (sent) { // 鎖外再寫紀錄、寄信，不拖慢其他人
     let n = '';
     try { n = [notifyTeams_(sent.name, sent.cat), notify_(sent.name, sent.cat)].filter(String).join('；'); } catch (e) {} // 通知最急，先發
     try { caseAdd_(sent.id, sent.room, sent.cat, sent.start, !!tipSeen, n); } catch (e) {}
+  }
+  return v;
+}
+
+// 送出後更改問題類型：只有送出求助的那支手機可以改；改超過 5 次就不再另外通知
+function apiRecat(code, token, cat, dev) {
+  let sent = null;
+  const v = withLock_(function () {
+    const v = roomView_(code, token, dev);
+    if (!v.auth || v.status !== '求助中') return v;
+    const st = getState_(code), room = findRoom_(code);
+    if (!st.dev || st.dev !== String(dev || '') || room.cats.indexOf(cat) < 0 || st.cat === cat) return v;
+    const was = st.cat;
+    st.cat = cat; st.rc = (st.rc || 0) + 1;
+    putState_(code, st);
+    sent = { id: st.id, name: room.name, cat: cat, was: was, n: st.rc };
+    return roomView_(code, token, dev);
+  });
+  if (sent) {
+    if (sent.n <= 5) { try { notifyTeams_(sent.name, sent.cat, 0, sent.was); notify_(sent.name, sent.cat, 0, sent.was); } catch (e) {} }
+    try { withLock_(function () { caseCat_(sent.id, sent.cat); }); } catch (e) {}
   }
   return v;
 }
@@ -506,21 +536,23 @@ function apiSolved(code, token, cat) {
   return v;
 }
 
-function apiCancel(code, token) {
+function apiCancel(code, token, dev) {
   let goNote = null;
   const r = withLock_(function () {
-    const v = roomView_(code, token);
+    const v = roomView_(code, token, dev);
     if (!v.auth || v.status !== '求助中') return v;
     const st = getState_(code);
     if (st.go) goNote = { by: st.goBy, name: findRoom_(code).name, cat: st.cat };
     endHelp_(code, '使用者取消', '（使用者）');
-    return roomView_(code, token);
+    return roomView_(code, token, dev);
   });
   if (goNote) goTeams_('使用者已取消求助（' + goNote.by + ' 可以不用前往）', goNote.name, goNote.cat, false);
   return r;
 }
 
-function roomView_(code, token) {
+function devId_(dev) { return String(dev || '').replace(/[^\w-]/g, '').slice(0, 24); }
+// dev：這支手機的代號。自己送出的求助還沒結束時，就算換了門口密碼也不用再輸入一次
+function roomView_(code, token, dev) {
   const room = findRoom_(code);
   if (!room) return { error: '找不到房間', errorEn: 'Location not found.' };
   if (!room.enabled) return { error: '此地點目前暫停使用', errorEn: 'This location is temporarily unavailable.' };
@@ -529,19 +561,22 @@ function roomView_(code, token) {
   const v = {
     room: { name: room.name, welcome: room.welcome, cats: room.cats, scene: typeDef_(room.type).scene }
   };
-  if (cfg.mode !== '無密碼' && !(token && token === makeToken_(code, cfg))) {
+  const st = getState_(code), own = !!(st.dev && st.dev === devId_(dev));
+  if (cfg.mode !== '無密碼' && !(own && st.status === '求助中') && !(token && token === makeToken_(code, cfg))) {
     const lk = lockInfo_(code);
     v.auth = false;
+    if (own && st.end && Date.now() - st.end < 6e5) v.over = st.endBy; // 剛結束的是自己的求助：密碼畫面上說一聲
     v.lockRemain = lk.until > Date.now() ? secLeft_(lk.until) : 0;
     try { v.en = roomEn_(room, null); } catch (e) {}
+    v.closed = closedInfo_();
     return v;
   }
-  const st = getState_(code);
   const sec = getSec_();
   v.auth = true;
   v.status = st.status; v.start = st.start; v.cat = st.cat; v.end = st.end; v.endBy = st.endBy;
   v.now = Date.now();
-  if (st.status === '求助中') { v.eta = etaFor_(room.name); v.going = !!st.go; }
+  if (st.status === '求助中') { v.eta = etaFor_(room.name); v.going = !!st.go; v.dev = !st.dev ? '' : own || cfg.mode === '無密碼' ? st.dev : '-'; } // 別支手機的代號不送出去
+  v.closed = closedInfo_();
   if (selfOn_(s)) {
     v.tips = {};
     room.cats.concat(['']).forEach(function (c) { const t = tipFor_(room, c); if (t) v.tips[c] = t; });
@@ -549,6 +584,72 @@ function roomView_(code, token) {
   v.cooldownRemain = (st.status !== '求助中' && st.end) ? Math.max(0, Math.ceil((st.end + sec['冷卻秒數'] * 1000 - Date.now()) / 1000)) : 0;
   try { v.en = roomEn_(room, v.tips); } catch (e) {} // 英文版用
   return v;
+}
+
+// ── 服務時間 ──
+// 設定寫法：「週一至週五 08:00-17:00」或「週一、週三 09:00-12:00」；留白、看不懂時一律當成不限時間，求助不會被擋掉
+const DAYC = '日一二三四五六';
+function parseHours_(t) {
+  t = String(t == null ? '' : t).trim();
+  const m = t.match(/(\d{1,2})[:：](\d{2})\s*[-–—~～至到]\s*(\d{1,2})[:：](\d{2})/);
+  if (!m) return null;
+  const a = Number(m[1]) * 60 + Number(m[2]), b = Number(m[3]) * 60 + Number(m[4]);
+  if (Number(m[2]) > 59 || Number(m[4]) > 59 || b > 1440 || a >= b) return null;
+  const days = [false, false, false, false, false, false, false];
+  const head = t.slice(0, m.index).replace(/星期|禮拜|[週周]/g, '').replace(/天/g, '日')
+    .replace(/([日一二三四五六])\s*[-–—~～至到]\s*([日一二三四五六])/g, function (x, p, q) {
+      let i = DAYC.indexOf(p), o = '';
+      for (let n = 0; n < 7; n++) { o += DAYC.charAt(i); if (DAYC.charAt(i) === q) break; i = (i + 1) % 7; }
+      return o;
+    });
+  for (let i = 0; i < head.length; i++) { const d = DAYC.indexOf(head.charAt(i)); if (d >= 0) days[d] = true; }
+  if (days.indexOf(true) < 0) { if (head.trim()) return null; for (let i = 0; i < 7; i++) days[i] = true; }
+  return { days: days, from: a, to: b };
+}
+function hm_(n) { return ('0' + Math.floor(n / 60)).slice(-2) + ':' + ('0' + n % 60).slice(-2); }
+function hoursStr_(h) { // 存進設定的統一寫法
+  if (!h) return '';
+  return [1, 2, 3, 4, 5, 6, 0].filter(function (d) { return h.days[d]; }).map(function (d) { return '週' + DAYC.charAt(d); }).join('、') + ' ' + hm_(h.from) + '-' + hm_(h.to);
+}
+// 休息日期：「2027-01-01、2027-02-05~2027-02-10」→ [[開始, 結束], …]；看不懂的部分略過
+function parseOff_(t) {
+  const out = [], re = /(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:\s*[~～至到]\s*(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2}))?/g;
+  const ymd = function (y, m, d) { const s = y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2), x = new Date(s + 'T00:00:00Z'); return isNaN(x.getTime()) || x.toISOString().slice(0, 10) !== s ? '' : s; };
+  let m;
+  while ((m = re.exec(String(t == null ? '' : t)))) { const a = ymd(m[1], m[2], m[3]), b = m[4] ? ymd(m[4], m[5], m[6]) : a; if (a && b && a <= b) out.push([a, b]); }
+  return out.sort(function (x, y) { return x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0; });
+}
+function offStr_(L) { return L.map(function (x) { return x[0] === x[1] ? x[0] : x[0] + '~' + x[1]; }).join('、'); }
+function isOff_(L, s) { return L.some(function (x) { return s >= x[0] && s <= x[1]; }); }
+function hours_() {
+  const h = parseHours_(getSettings_().o['服務時間']);
+  if (!h) return { open: true };
+  const d = new Date(Date.now() + 288e5), day = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes();
+  const L = parseOff_(getSettings_().o['休息日期']), off = isOff_(L, d.toISOString().slice(0, 10));
+  return { open: !off && h.days[day] && m >= h.from && m < h.to, h: h, day: day, m: m, L: L, off: off, t: d.getTime() };
+}
+// 不在服務時間：回傳手機頁要顯示的服務時間和下一次開始的時間；服務時間內回傳 null
+function closedInfo_() {
+  const x = hours_();
+  if (x.open) return null;
+  const E = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], h = x.h, run = [];
+  [1, 2, 3, 4, 5, 6, 0].forEach(function (d, i) { if (!h.days[d]) return; const l = run[run.length - 1]; if (l && l.i === i - 1) { l.b = d; l.i = i; l.n++; } else run.push({ a: d, b: d, i: i, n: 1 }); });
+  const zh = [], en = [];
+  run.forEach(function (r) {
+    const one = r.n === 1, two = r.n === 2;
+    zh.push('週' + DAYC.charAt(r.a) + (one ? '' : (two ? '、' : '至') + '週' + DAYC.charAt(r.b)));
+    en.push(E[r.a] + (one ? '' : (two ? ', ' : '–') + E[r.b]));
+  });
+  let k = 0;
+  const at = function (n) { return new Date(x.t + n * 864e5).toISOString().slice(0, 10); };
+  while (k < 90 && !(h.days[(x.day + k) % 7] && (k > 0 || x.m < h.from) && !isOff_(x.L, at(k)))) k++;
+  const nd = (x.day + k) % 7, t = hm_(h.from), all = run.length === 1 && run[0].n === 7, md = Number(at(k).slice(5, 7)) + '/' + Number(at(k).slice(8, 10));
+  return {
+    zh: (all ? '每天' : zh.join('、')) + ' ' + t + '–' + hm_(h.to), en: (all ? 'Daily' : en.join(', ')) + ' ' + t + '–' + hm_(h.to),
+    off: x.off,
+    nextZh: k >= 90 ? '' : (k === 0 ? '今天' : k === 1 ? '明天' : md + '（' + DAYC.charAt(nd) + '）') + ' ' + t,
+    nextEn: k >= 90 ? '' : (k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : E[nd] + ' ' + md) + ' ' + t
+  };
 }
 
 // 預估抵達時間：取「求助紀錄」分頁最近 30 次「已處理」的等待分鐘，給出中間一半的範圍（快取 10 分鐘）
@@ -596,25 +697,38 @@ function endHelp_(code, by, who) {
 
 function apiOffice(key) { checkKey_(key); sweepAll_(); return officeData_(); }
 
-function apiResolve(key, code) {
-  return withLock_(function () { const u = checkKey_(key); endHelp_(code, '工作人員處理', u.name); return officeData_(); });
+// start：畫面上那一件的開始時間。畫面太久沒更新時，避免按到後來才送出的另一件
+const STALE = '這件已經結束，現在是新的求助。沒有幫你按掉，請看最新狀況';
+function sameCase_(st, start) { return !start || Number(start) === Number(st.start); }
+function apiResolve(key, code, start) {
+  return withLock_(function () {
+    const u = checkKey_(key), st = getState_(code);
+    if (st.status === '求助中' && !sameCase_(st, start)) return withErr_(STALE);
+    endHelp_(code, '工作人員處理', u.name);
+    return officeData_();
+  });
 }
 
 // 我去處理：房間頁改成「工作人員正在前往」，辦公頁標示誰前往中，Teams 通知其他同事
-function apiGo(key, code) {
+// take：改由我去。帶著畫面上看到的前往時間；如果剛好又換了人，就不會再搶過來
+function apiGo(key, code, start, take) {
   let sent = null;
   const d = withLock_(function () {
     const u = checkKey_(key), st = getState_(code), room = findRoom_(code);
     if (!room || st.status !== '求助中') return withErr_('這個求助已經結束');
-    if (st.go) return st.goId === u.id ? officeData_() : withErr_((st.goBy || '其他同事') + ' 已經在前往');
+    if (!sameCase_(st, start)) return withErr_(STALE);
+    if (st.go && st.goId === u.id) return officeData_();
+    if (st.go && Number(take) !== Number(st.go)) return withErr_((st.goBy || '其他同事') + ' 已經在前往');
+    const from = st.go ? st.goBy || '其他同事' : '';
+    st.go1 = from ? st.go1 || st.go : 0; // 換人時，回應時長仍從第一個人接手算
     st.go = Date.now(); st.goBy = u.name || '工作人員'; st.goId = u.id;
     putState_(code, st);
-    sent = { id: st.id, start: st.start, t: st.go, name: room.name, by: st.goBy, cat: st.cat };
+    sent = { id: st.id, start: st.start, t: st.go1 || st.go, name: room.name, by: st.goBy, cat: st.cat, from: from };
     return officeData_();
   });
   if (sent) {
-    goTeams_(sent.by + ' 已前往', sent.name, sent.cat, false);
-    try { withLock_(function () { goLog_(code, sent); }); } catch (e) {}
+    goTeams_(sent.by + (sent.from ? ' 改由自己前往（原本是 ' + sent.from + '）' : ' 已前往'), sent.name, sent.cat, false);
+    try { withLock_(function () { goLog_(code, sent); if (sent.from) caseNote_(sent.id, '改由 ' + sent.by + ' 前往（原本是 ' + sent.from + '）'); }); } catch (e) {}
   }
   return d;
 }
@@ -625,7 +739,7 @@ function apiUngo(key, code) {
     if (!room || st.status !== '求助中' || !st.go) return officeData_();
     if (st.goId !== u.id) return withErr_('只有 ' + (st.goBy || '前往的同事') + ' 本人可以取消前往');
     sent = { id: st.id, start: st.start, name: room.name, by: u.name || st.goBy, cat: st.cat };
-    st.go = 0; st.goBy = ''; st.goId = ''; st.free = Date.now(); st.rem = 0; // 重新開始計算「沒人接手」的時間
+    st.go = 0; st.go1 = 0; st.goBy = ''; st.goId = ''; st.free = Date.now(); st.rem = 0; // 重新開始計算「沒人接手」的時間
     putState_(code, st);
     return officeData_();
   });
@@ -639,7 +753,7 @@ function apiUngo(key, code) {
 function goLog_(code, sent) {
   delete _pc['S_' + code];
   const st = getState_(code);
-  caseGo_(sent.id, sent.start, st.id === sent.id && st.status === '求助中' ? st.go || 0 : sent.t || 0);
+  caseGo_(sent.id, sent.start, st.id === sent.id && st.status === '求助中' ? st.go1 || st.go || 0 : sent.t || 0);
 }
 function goTeams_(what, name, cat, urgent) {
   try {
@@ -723,21 +837,48 @@ function apiSetSec(key, obj) {
 }
 // 沒送來的項目維持原值；欄位清空視為沒填，不當成 0
 function secVal_(obj, k, old) { const v = obj ? obj[k] : null; return v == null ? old[k] : String(v).trim() === '' ? NaN : Number(v); }
-function setSec_(obj) {
+function setSec_(obj, base) {
   {
     const old = getSec_();
+    if (base) {
+      const s = getSettings_().o, names = { '服務時間': '服務時間', '休息日期': '休息日期' }, td = today_();
+      const now = Object.assign({}, old, { '服務時間': hoursStr_(parseHours_(s['服務時間'])), '休息日期': offStr_(parseOff_(s['休息日期']).filter(function (x) { return x[1] >= td; })) });
+      Object.keys(SEC_DEF).forEach(function (k) { names[k] = k; });
+      clash_('全部', base, now, names);
+    }
     const errs = [];
     Object.keys(SEC_DEF).forEach(function (k) {
       const n = secVal_(obj, k, old);
       const a = SEC_RANGE[k][0], b = SEC_RANGE[k][1];
       if (!Number.isInteger(n) || n < a || n > b) errs.push(k + '請填 ' + a + '～' + b);
     });
+    let hr = null; // 服務時間：沒送來就不動；空白＝不限時間
+    if (obj && obj['服務時間'] != null) {
+      const raw = String(obj['服務時間']).trim();
+      hr = raw ? parseHours_(raw) : false;
+      if (raw && !hr) errs.push('服務時間請至少選一天，結束時間要晚於開始時間');
+    }
+    let of = null; // 休息日期：沒送來就不動
+    if (obj && obj['休息日期'] != null) {
+      const raw = String(obj['休息日期']).trim();
+      of = parseOff_(raw);
+      if (of.length !== raw.split(/[、,，\s]+/).filter(String).length) errs.push('休息日期的結束日不能早於開始日');
+      if (of.length > 60) errs.push('休息日期最多 60 筆');
+    }
     if (errs.length) return errs.join('；') + '。設定未儲存。';
     const vals = {};
+    if (of) {
+      const was = offStr_(parseOff_(getSettings_().o['休息日期'])), now = offStr_(of);
+      if (was !== now) { vals['休息日期'] = now; chg_('全部', '休息日期', was || '沒有', now || '沒有'); }
+    }
     Object.keys(SEC_DEF).forEach(function (k) {
       const n = secVal_(obj, k, old);
       if (n !== old[k]) { vals[k] = String(n); chg_('全部', k, old[k], n); }
     });
+    if (hr != null) {
+      const was = hoursStr_(parseHours_(getSettings_().o['服務時間'])), now = hoursStr_(hr);
+      if (was !== now) { vals['服務時間'] = now; chg_('全部', '服務時間', was || '不限時間', now || '不限時間'); }
+    }
     setSettings_(vals);
     return '';
   }
@@ -806,9 +947,11 @@ function officeData_() {
     return { target: t, label: labelOf_(t), mode: c.mode, pw: c.mode === '無密碼' ? '' : c.pw };
   });
   const me = _user || { name: '', role: '管理者' };
-  if (me.role !== '管理者') return { now: Date.now(), me: me, sec: getSec_(), rooms: rooms, roomList: active.map(function (r) { return { code: r.code, name: r.name }; }) };
+  const cl = closedInfo_();
+  if (me.role !== '管理者') return { now: Date.now(), me: me, sec: getSec_(), closed: cl ? cl.nextZh || '未定' : '', rooms: rooms, roomList: active.map(function (r) { return { code: r.code, name: r.name }; }) };
   return {
-    now: Date.now(), me: me, linked: linked, rooms: rooms, targets: targets, sec: getSec_(),
+    now: Date.now(), me: me, linked: linked, rooms: rooms, targets: targets, closed: cl ? cl.nextZh || '未定' : '',
+    sec: Object.assign(getSec_(), { '服務時間': hoursStr_(parseHours_(s['服務時間'])), '休息日期': offStr_(parseOff_(s['休息日期'])) }),
     mail: { on: mailOn_(s), to: String(s['通知信箱'] || '').trim() },
     teams: teamsView_(),
     self: { on: selfOn_(s), count: (getSettings_().tips || []).filter(function (t) { return t.room !== '全部'; }).length },
@@ -972,7 +1115,7 @@ function sameStr_(a, b) { a = String(a); b = String(b); let d = a.length ^ b.len
 function apiLogin(id, pw) {
   id = String(id || '').trim().toLowerCase().slice(0, 40);
   pw = String(pw == null ? '' : pw);
-  if (!users_().length) return { error: '還沒有任何帳號。請到試算表選單「求助系統 → 新增帳號」建立第一個管理者帳號。' };
+  if (!users_().length) return { error: '還沒有任何帳號。請到試算表選單「舉手 → 新增帳號」建立第一個管理者帳號。' };
   const c = CacheService.getScriptCache(), ik = id.replace(/[^a-z0-9._-]/g, '_'), fk = 'lf_' + ik;
   const gk = 'lfg_' + fmt_(new Date(), 'yyyyMMddHH');
   if (Number(c.get(gk) || 0) >= 200) return { error: '登入失敗次數異常，系統暫停登入，請稍後再試。' };
@@ -1113,7 +1256,7 @@ function tidyUsers_(sh) {
     sh.getRange(2, 3, n, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(ROLES).build());
     sh.getRange(2, 4, n, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['是', '否']).build());
     sh.getRange(2, 1, n, 1).setNumberFormat('@');
-    if (sh.getRange(1, 8).getValue() === '') sh.getRange(1, 8).setValue('新增帳號、重設密碼請用選單「求助系統」；停用請把「啟用」改成「否」').setFontColor('#8a8a85').setFontWeight('normal');
+    if (/^$|選單「求助系統」/.test(String(sh.getRange(1, 8).getValue()))) sh.getRange(1, 8).setValue('新增帳號、重設密碼請用選單「舉手」；停用請把「啟用」改成「否」').setFontColor('#8a8a85').setFontWeight('normal');
   } catch (e) {}
 }
 
@@ -1243,7 +1386,9 @@ function caseAdd_(id, room, cat, start, tipSeen, notice) {
     fmt_(new Date(start), 'yyyy-MM-dd HH:mm:ss'), '', '', '', '處理中', '', '', tipSeen ? '是' : '', notice || '', '']);
   flush_();
   // 還沒寫進紀錄就已經有人接手、處理完或取消：把先記下的結果補上
-  const go = later_(id, 'go'), end = later_(id, 'end');
+  const go = later_(id, 'go'), end = later_(id, 'end'), ct = later_(id, 'cat'), nt = later_(id, 'note');
+  if (nt) withLock_(function () { caseNote_(id, nt); });
+  if (ct) withLock_(function () { caseCat_(id, ct); });
   if (go) withLock_(function () { caseGo_(id, go[0], go[1]); });
   if (end) withLock_(function () { caseEnd_(id, end[0], end[1], end[2], end[3]); });
 }
@@ -1278,12 +1423,58 @@ function caseEnd_(id, start, end, result, by) {
   const over = min >= getSec_()['等候過久分鐘'];
   book_().getSheetByName(SH.CASE).getRange(row, 7, 1, 6).setValues([[fmt_(new Date(end), 'yyyy-MM-dd HH:mm:ss'), min, durTxt_(end - start), result, cell_(by || ''), over && result === '已處理' ? '是' : '']]);
 }
+// 送出後更改問題類型：更新紀錄的「問題類型」欄
+function caseCat_(id, cat) {
+  const row = caseRowOr_(id, 'cat', cat);
+  if (row) book_().getSheetByName(SH.CASE).getRange(row, 5).setValue(cell_(cat));
+}
 // 接手（我去處理）：記下接手時間與回應時長；t 為 0 代表取消前往，清空兩欄
 function caseGo_(id, start, t) {
   const row = caseRowOr_(id, 'go', [start, t]);
   if (!row) return;
   const sh = book_().getSheetByName(SH.CASE), col = goCols_(sh);
   sh.getRange(row, col, 1, 2).setValues([t ? [fmt_(new Date(t), 'yyyy-MM-dd HH:mm:ss'), Math.round((t - start) / 6000) / 10] : ['', '']]);
+}
+// 在「處理說明」欄補一句（例如換人前往）；已經寫過的內容保留在前面
+function caseNote_(id, text) {
+  const row = caseRowOr_(id, 'note', text);
+  if (!row) return;
+  const c = book_().getSheetByName(SH.CASE).getRange(row, 15), was = String(c.getValue() || '').trim();
+  if (was.indexOf(text) < 0) c.setValue(cell_(was ? was + '；' + text : text));
+}
+// 改名時，近 30 天的異常紀錄也一起改
+function evRename_(was, now) {
+  const keys = []; for (let i = 0; i <= EV_DAYS; i++) keys.push('EV_' + fmt_(new Date(Date.now() - i * 864e5), 'yyyyMMdd'));
+  propPrefetch_(keys);
+  keys.forEach(function (key) {
+    let o = null, hit = false;
+    try { o = JSON.parse(propGet_(key) || 'null'); } catch (e) {}
+    if (!o) return;
+    Object.keys(o).forEach(function (k) {
+      const e = o[k]; if (!e || e.r !== was) return;
+      const k2 = now + '|' + e.e;
+      if (o[k2]) return; // 新名稱同一天已經有同一種事件，保留原樣
+      e.r = now; delete o[k]; o[k2] = e; hit = true;
+    });
+    if (hit) propSet_(key, JSON.stringify(o));
+  });
+}
+// 地點改名：舊的求助紀錄一起改成新名稱，統計才不會分成兩個。回傳改了幾筆
+function caseRename_(was, now) {
+  const sh = book_().getSheetByName(SH.CASE), n = sh ? sh.getLastRow() - 1 : 0;
+  if (n < 1 || was === now) return 0;
+  const rg = sh.getRange(2, 3, n, 1);
+  let hit = 0;
+  const v = rg.getValues().map(function (r) {
+    if (String(r[0]).trim() !== was) return [cell_(r[0])];
+    hit++;
+    return [cell_(now)];
+  });
+  if (!hit) return 0;
+  rg.setNumberFormat('@').setValues(v);
+  propSet_('STV', String(Date.now())); // 統計快取作廢
+  try { CacheService.getScriptCache().remove('eta_v1'); } catch (e) {}
+  return hit;
 }
 // 找「接手時間」欄；舊試算表沒有時加在最後面（不覆蓋使用者自己加的欄位）
 function goCols_(sh) {
@@ -1571,24 +1762,29 @@ function parseTime_(t) {
 
 function mailOn_(o) { return String(o['Email 通知'] || '開').trim() !== '關'; }
 
-// again：等了幾分鐘還沒人接手（再次提醒）；第一次通知時不給
-function notify_(name, cat, again) {
+// again：等了幾分鐘還沒人接手（再次提醒）；was：更改前的問題類型（更正通知）。第一次通知時都不給
+// 再次提醒沒有次數上限，也不佔用新求助的每小時額度；當日寄信額度剩 20 封以下時，留給新的求助
+function notify_(name, cat, again, was) {
   const o = getSettings_().o;
   if (!mailOn_(o)) return '';
   const to = String(o['通知信箱'] || '').trim();
   if (!to) return 'Email 未設定信箱';
   // 防濫用：同一地點每小時最多 10 封；當日額度剩 5 封以下時保留不寄
-  const cache = CacheService.getScriptCache(), hk = 'mailc_' + name + '_' + fmt_(new Date(), 'yyyyMMddHH');
+  const cache = CacheService.getScriptCache(), hk = (was != null ? 'mailx_' : 'mailc_') + name + '_' + fmt_(new Date(), 'yyyyMMddHH');
   const sentHr = Number(cache.get(hk) || 0);
-  if (sentHr >= 10) { log_(name, '通知略過', cat, '', '同一地點一小時內已寄出 10 封，暫停寄信'); return 'Email 略過（每小時上限）'; }
+  if (!again && sentHr >= 10) { log_(name, '通知略過', cat, '', '同一地點一小時內已寄出 10 封，暫停寄信'); return 'Email 略過（每小時上限）'; }
   let left = 100;
   try { left = MailApp.getRemainingDailyQuota(); } catch (e) {}
+  if (again && left <= 20) {
+    if (!cache.get('mailkeep')) { try { cache.put('mailkeep', '1', 21600); } catch (e) {} log_(name, '通知略過', cat, '', '今日寄信額度僅剩 ' + left + ' 封，再次提醒暫停寄信，留給新的求助'); }
+    return 'Email 略過（保留額度）';
+  }
   if (left <= 5) { log_(name, '通知略過', cat, '', '今日寄信額度僅剩 ' + left + ' 封，暫停寄信'); return 'Email 略過（今日額度不足）'; }
-  try { cache.put(hk, String(sentHr + 1), 3700); } catch (e) {}
+  if (!again) { try { cache.put(hk, String(sentHr + 1), 3700); } catch (e) {} }
   const now = new Date();
-  const subject = (again ? '【再次提醒】' : '【求助】') + name + (cat ? '・' + cat : '') + ' ' + fmt_(now, 'HH:mm');
-  const body = again ? name + ' 已等待 ' + again + ' 分鐘，還沒有人按「我去處理」' + (cat ? '，問題類型：' + cat : '') + '。' : name + ' 於 ' + fmt_(now, 'yyyy-MM-dd HH:mm') + ' 送出求助' + (cat ? '，問題類型：' + cat : '') + '。';
-  try { MailApp.sendEmail({ to: to, subject: subject, body: body + '\n\n此信由求助系統自動寄出。' }); return 'Email 已寄出'; }
+  const subject = (again ? '【再次提醒】' : was != null ? '【更正】' : '【求助】') + name + (cat ? '・' + cat : '') + ' ' + fmt_(now, 'HH:mm');
+  const body = again ? name + ' 已等待 ' + again + ' 分鐘，還沒有人按「我去處理」' + (cat ? '，問題類型：' + cat : '') + '。' : was != null ? name + ' 的求助，問題類型改成「' + cat + '」' + (was ? '（原本是「' + was + '」）' : '') + '。' : name + ' 於 ' + fmt_(now, 'yyyy-MM-dd HH:mm') + ' 送出求助' + (cat ? '，問題類型：' + cat : '') + '。';
+  try { MailApp.sendEmail({ to: to, subject: subject, body: body + '\n\n此信由「舉手」空間協助系統自動寄出。' }); return 'Email 已寄出'; }
   catch (e) { log_(name, '通知失敗', cat, '', String(e && e.message || e)); return 'Email 失敗'; }
 }
 
@@ -1600,7 +1796,7 @@ function teamsUrlOk_(u) {
 }
 function teamsCard_(title, lines, urgent) {
   const body = [
-    { type: 'TextBlock', text: urgent ? '求助通知' : '求助系統', size: 'Small', weight: 'Bolder', color: urgent ? 'Attention' : 'Default' },
+    { type: 'TextBlock', text: urgent ? '求助通知' : '舉手｜空間協助系統', size: 'Small', weight: 'Bolder', color: urgent ? 'Attention' : 'Default' },
     { type: 'TextBlock', text: title, size: 'ExtraLarge', weight: 'Bolder', wrap: true, spacing: 'Small' }
   ].concat(lines.map(function (t) { return { type: 'TextBlock', text: t, wrap: true, spacing: 'Small', isSubtle: true }; }));
   return { type: 'message', attachments: [{ contentType: 'application/vnd.microsoft.card.adaptive', contentUrl: null,
@@ -1615,13 +1811,13 @@ function postTeams_(payload) {
     return c >= 200 && c < 300 ? { ok: true } : { ok: false, msg: 'Teams 回應代碼 ' + c };
   } catch (e) { return { ok: false, msg: String(e && e.message || e).slice(0, 120) }; }
 }
-function notifyTeams_(name, cat, again) {
+function notifyTeams_(name, cat, again, was) {
   if (!teamsOn_(getSettings_().o)) return '';
-  const cache = CacheService.getScriptCache(), hk = 'teamc_' + name + '_' + fmt_(new Date(), 'yyyyMMddHH');
+  const cache = CacheService.getScriptCache(), hk = (was != null ? 'teamx_' : 'teamc_') + name + '_' + fmt_(new Date(), 'yyyyMMddHH');
   const n = Number(cache.get(hk) || 0);
-  if (n >= 10) { log_(name, '通知略過', cat, '', 'Teams：同一地點一小時內已發 10 則，暫停發送'); return 'Teams 略過（每小時上限）'; }
-  try { cache.put(hk, String(n + 1), 3700); } catch (e) {}
-  const r = postTeams_(teamsCard_(name, again
+  if (!again && n >= 10) { log_(name, '通知略過', cat, '', 'Teams：同一地點一小時內已發 10 則，暫停發送'); return 'Teams 略過（每小時上限）'; }
+  if (!again) { try { cache.put(hk, String(n + 1), 3700); } catch (e) {} }
+  const r = postTeams_(teamsCard_(name, was != null ? ['問題類型改成「' + cat + '」' + (was ? '（原本是「' + was + '」）' : '') + '。'] : again
     ? ['再次提醒：已等待 ' + again + ' 分鐘，還沒有人按「我去處理」。', (cat ? '問題類型：' + cat + '　' : '') + '請盡快前往協助。']
     : [(cat ? '問題類型：' + cat + '　' : '') + '送出時間：' + fmt_(new Date(), 'HH:mm'), '請盡快前往協助，處理完記得在辦公頁按「已處理」。'], true));
   if (!r.ok) { log_(name, '通知失敗', cat, '', 'Teams：' + r.msg); return 'Teams 失敗'; }
@@ -1721,9 +1917,9 @@ function ownTips_(roomName) {
 /* ===================== 英文翻譯（手機求助頁） ===================== */
 // 查詢順序：「翻譯」分頁的手動英文 > 內建英文（空間類型的預設內容）> 自動翻譯（Google 翻譯，存進「翻譯」分頁）
 const TR_HEAD = ['中文', '英文', '來源'];
-const EN_TIP_PC = 'Check that the monitor and computer are both turned on\nMove the mouse or press any key to wake the screen\nIf nothing happens, send a help request — please don\'t force a shutdown';
-const EN_TIP_NET = 'Check that you are connected to the campus network and signed in\nOpen another website to see if only one site has the problem\nTurn Wi-Fi off and on again, then retry';
-const EN_TIP_ANY = 'Check that the equipment is powered on and all cables are firmly connected\nTurn it off for ten seconds, then turn it back on and try again';
+const EN_TIP_PC = 'Check that the monitor and computer are on\nMove the mouse or press a key to wake the screen\nStill stuck? Send a request. Please don\'t force a shutdown';
+const EN_TIP_NET = 'Check that you are signed in to the campus network\nSee if other websites open\nTurn Wi-Fi off and on, then retry';
+const EN_TIP_ANY = 'Check the power and all cables\nTurn it off for 10 seconds, then try again';
 const EN_BUILTIN = {
   '攝影棚': 'Studio', '錄音間': 'Recording booth', '自製室': 'Media lab', '教室': 'Classroom', '自學空間': 'Self-study area',
   '燈光': 'Lighting', '相機': 'Camera', '提詞機': 'Teleprompter', '錄影軟體': 'Recording software', '其他': 'Other',
@@ -1736,32 +1932,32 @@ EN_BUILTIN[TIP_ANY] = EN_TIP_ANY;
 (function () {
   const t = {
     '攝影棚': {
-      welcome: 'Welcome to the studio. If you have trouble with the lights, camera or recording, tap the button below.',
-      '燈光': 'Check that the light\'s power cord and extension cord are plugged in and switched on\nMake sure the dimmer is not turned all the way down\nLights get very hot after use — please don\'t touch the shade or take anything apart',
-      '相機': 'Check that the battery is charged and the memory card is inserted and has space\nMake sure the lens cap is off\nTurn the camera off for ten seconds, then turn it back on and try again',
-      '提詞機': 'Check that the teleprompter screen and the computer or tablet controlling it are both on\nMake sure both ends of the cable are firmly connected\nReopen the script in the teleprompter software',
-      '錄影軟體': 'Check that the camera or capture device is connected to the computer and selected as the video source\nSave your work, then close and reopen the software'
+      welcome: 'Trouble with the lights, camera or recording? Tap the button below.',
+      '燈光': 'Check that the power cords are plugged in and switched on\nTurn up the dimmer\nLights get very hot. Don\'t touch or open them',
+      '相機': 'Check the battery, memory card and free space\nTake off the lens cap\nTurn the camera off for 10 seconds, then try again',
+      '提詞機': 'Check that the screen and its computer or tablet are on\nCheck both ends of the cable\nReopen the script in the software',
+      '錄影軟體': 'Check that the camera is connected and selected as the video source\nSave your work, then reopen the software'
     },
     '錄音間': {
-      welcome: 'Welcome to the recording booth. If you have trouble with the microphone, headphones or audio software, tap the button below.',
-      '麥克風': 'Check that the audio interface is on and the microphone cable is in the correct input\nCondenser microphones need 48V phantom power turned on\nMake sure the gain knob is not turned all the way down, and select the right input in the software',
-      '耳機': 'Check that the headphones are plugged into the audio interface\'s headphone jack\nTurn up the headphone volume knob\nIn the audio software, make sure the output device is the audio interface',
-      '錄音軟體': 'Save your work, then close and reopen the software\nCheck the input and output device settings in the software\nUnplug and reconnect the audio interface\'s USB cable, then reopen the software'
+      welcome: 'Trouble with the mic, headphones or software? Tap the button below.',
+      '麥克風': 'Check that the audio interface is on and the mic cable is in the right input\nCondenser mics need 48V phantom power\nTurn up the gain and select the right input in the software',
+      '耳機': 'Plug the headphones into the audio interface\nTurn up the headphone volume\nIn the software, set the output to the audio interface',
+      '錄音軟體': 'Save your work, then reopen the software\nCheck the input and output settings\nReconnect the audio interface\'s USB cable, then reopen the software'
     },
     '自製室': {
-      welcome: 'Welcome to the media lab. If you have trouble with the computer, software or equipment, tap the button below.',
-      '軟體': 'Save your work, then close and reopen the software\nFor software that requires an account, make sure you are signed in\nSave all files before restarting the computer',
-      '螢幕': 'Check that the monitor is on and both ends of the video cable are firmly connected\nPress the input button on the monitor to switch to the correct source'
+      welcome: 'Trouble with the computer, software or equipment? Tap the button below.',
+      '軟體': 'Save your work, then reopen the software\nIf it needs an account, check that you are signed in\nSave all files before restarting the computer',
+      '螢幕': 'Check that the monitor is on and the video cable is firmly connected\nPress the input button to switch to the right source'
     },
     '教室': {
-      welcome: 'Welcome to the classroom. If you have trouble with the projector, sound or computer, tap the button below.',
-      '投影機': 'Turn on the projector with the remote or wall panel, and wait about a minute for it to warm up\nSwitch the input source to HDMI or Computer\nOn a laptop, press Win+P and choose "Duplicate"',
-      '麥克風': 'Check that the wireless microphone is switched on and the battery is charged\nMake sure the amplifier is on and the volume knob is not turned all the way down'
+      welcome: 'Trouble with the projector, sound or computer? Tap the button below.',
+      '投影機': 'Turn on the projector and wait about a minute\nSwitch the source to HDMI or Computer\nOn a laptop, press Win+P and choose "Duplicate"',
+      '麥克風': 'Check that the wireless mic is on and charged\nCheck that the amplifier is on, then turn up the volume'
     },
     '自學空間': {
-      welcome: 'Welcome to the self-study area. If you have trouble with the computer, headphones or network, tap the button below.',
-      '耳機': 'Check that the headphones are plugged into the computer\'s headphone jack, or connected via Bluetooth\nClick the speaker icon at the bottom right of the screen, turn up the volume and choose the right output device',
-      '座位設備': 'Check that the power outlet or extension cord switch is on\nIf a desk light or device is broken, please don\'t try to repair it yourself'
+      welcome: 'Trouble with the computer, headphones or network? Tap the button below.',
+      '耳機': 'Plug the headphones into the computer, or connect by Bluetooth\nClick the speaker icon, turn up the volume and choose the right output',
+      '座位設備': 'Check that the outlet or extension cord is switched on\nPlease don\'t try to repair broken lights or devices'
     }
   };
   Object.keys(t).forEach(function (type) {
@@ -2077,24 +2273,27 @@ function link_(v, label) {
 function apiSaveBrand(key, b) {
   return withLock_(function () { checkAdmin_(key); saveBrand_(b); return adminData_(); });
 }
-function saveBrand_(b) {
+function saveBrand_(b, base) {
   {
     b = b || {};
-    const logo = link_(b.logo, 'Logo'), logoDark = link_(b.logoDark, '深色 Logo');
-    const vals = {
-      '頁首 Logo': logo, '頁首 Logo（深色）': logoDark, 'Logo 連結': link_(b.link, 'Logo 連結'),
-      '頁首文字': txt_(b.head, 60, '頁首文字'), '頁尾內容': txt_(b.foot, 600, '頁尾內容'),
-      '深色模式': ['自動', '淺色', '深色'].indexOf(b.theme) >= 0 ? b.theme : '自動',
-      '背景色': color_(b.bg, '#fafaf7'), '背景色（深色）': color_(b.bgDark, '#121212')
+    const o = getSettings_().o, put = {}, cur = brand_();
+    const names = { logo: '頁首 Logo', logoDark: '頁首 Logo（深色）', link: 'Logo 連結', head: '頁首文字', foot: '頁尾內容', theme: '深色模式', bg: '背景色', bgDark: '背景色（深色）' };
+    const now = { logo: o['頁首 Logo'] || '', logoDark: o['頁首 Logo（深色）'] || '', link: o['Logo 連結'] || '', head: cur.head, foot: cur.foot, theme: cur.theme, bg: cur.bg, bgDark: cur.bgDark };
+    clash_('全部', base, now, names);
+    const vals = {}, to = {
+      logo: function (v) { return link_(v, 'Logo'); }, logoDark: function (v) { return link_(v, '深色 Logo'); }, link: function (v) { return link_(v, 'Logo 連結'); },
+      head: function (v) { return txt_(v, 60, '頁首文字'); }, foot: function (v) { return txt_(v, 600, '頁尾內容'); },
+      theme: function (v) { return ['自動', '淺色', '深色'].indexOf(v) >= 0 ? v : '自動'; },
+      bg: function (v) { return color_(v, '#fafaf7'); }, bgDark: function (v) { return color_(v, '#121212'); }
     };
-    const o = getSettings_().o, put = {};
+    Object.keys(names).forEach(function (k) { if (b[k] != null) vals[names[k]] = to[k](b[k]); }); // 沒有送來的欄位維持原樣
     Object.keys(vals).forEach(function (k) {
       const was = String(o[k] == null ? '' : o[k]);
       if (was !== vals[k]) { put[k] = vals[k]; chg_('全部', k, was.length > 60 ? was.slice(0, 60) + '…' : was, vals[k].length > 60 ? vals[k].slice(0, 60) + '…' : vals[k]); }
     });
     setSettings_(put);
     if (b.en && typeof b.en === 'object') {
-      const n = setTrPairs_([{ zh: vals['頁首文字'].replace(/^'/, ''), en: b.en.head }, { zh: vals['頁尾內容'].replace(/^'/, ''), en: b.en.foot }]);
+      const n = setTrPairs_(['head', 'foot'].filter(function (k) { return b.en[k] != null; }).map(function (k) { return { zh: plain_(b[k] != null ? b[k] : now[k]), en: b.en[k] }; }));
       if (n) chg_('全部', '英文（頁首頁尾）', '', '修改 ' + n + ' 項');
     }
     clearCache_();
@@ -2104,8 +2303,9 @@ function saveBrand_(b) {
 function apiSaveContact(key, to) {
   return withLock_(function () { checkAdmin_(key); saveContact_(to); return adminData_(); });
 }
-function saveContact_(to) {
+function saveContact_(to, base) {
   {
+    if (base != null) clash_('全部', { to: base }, { to: getSettings_().o['通知信箱'] || '' }, { to: '通知信箱' });
     const list = String(to || '').split(/[,，;；\s]+/).map(function (x) { return x.trim(); }).filter(String);
     if (list.length > 5) throw new Error('通知信箱最多 5 個');
     list.forEach(function (x) { if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(x)) throw new Error('信箱格式不正確：' + x); });
@@ -2169,42 +2369,79 @@ function saveRoomTips_(oldName, name, type, cats, tips) {
   if (all.length) sh.getRange(2, 1, all.length, 3).setValues(all);
 }
 
+/* 兩個人同時改設定：網頁只送真的改過的欄位（f），並附上他打開時看到的原值（base）。
+   原值和現在的內容不一樣，代表這一欄剛剛被別人改過，先不存，告訴他是誰改的、改成什麼。 */
+function plain_(v) { return String(v == null ? '' : v).replace(/\r/g, '').trim(); }
+function clash_(scope, base, now, names, items) {
+  if (!base) return;
+  const hit = Object.keys(names).filter(function (k) { return base[k] != null && now[k] != null && plain_(base[k]) !== plain_(now[k]); });
+  const d = trDict_(), en = (base.tr || []).slice(0, 60).some(function (p) { const h = d[plain_(p[0])]; return plain_(p[0]) && plain_(p[1]) !== (h && h.src === '手動' ? plain_(h.en) : ''); });
+  if (!hit.length && !en) return;
+  const who = lastBy_(scope, items || hit.map(function (k) { return names[k]; }).concat(['英文（頁首頁尾）'])) || '其他人';
+  const lab = hit.map(function (k) { return names[k]; }).concat(en ? ['英文'] : []), v = hit.length === 1 && !en ? plain_(now[hit[0]]).replace(/\s*\n\s*/g, ' ') : null;
+  throw new Error('「' + lab.join('、') + '」剛剛被' + who + '改過' + (v == null ? '' : v ? '，現在是「' + (v.length > 30 ? v.slice(0, 30) + '…' : v) + '」' : '，現在是空白') + '。要用你的內容，請再按一次儲存；要保留對方的，請按「放棄變更」');
+}
+// 從「設定紀錄」往回找，最後是誰改的
+function lastBy_(scope, items) {
+  try {
+    const sh = book_().getSheetByName(SH.CHG), last = sh ? sh.getLastRow() : 0, n = Math.min(last - 1, 300);
+    if (n < 1) return '';
+    const v = sh.getRange(last - n + 1, 1, n, 7).getValues();
+    for (let i = v.length - 1; i >= 0; i--) if (String(v[i][1]) === scope && items.indexOf(String(v[i][2])) >= 0) return String(v[i][6] || '').trim();
+  } catch (e) {}
+  return '';
+}
 function apiSaveRoom(key, code, f) {
   return withLock_(function () { checkAdmin_(key); saveRoom_(code, f); return adminData_(); });
 }
-function saveRoom_(code, f) {
+function saveRoom_(code, f, base) {
   {
     f = f || {};
+    const old = findRoom_(code);
+    if (!old) throw new Error('找不到這個地點');
+    const own = ownTips_(old.name), g = globalTips_();
+    const tipNow = function (c) { return own[c] != null ? own[c] : sugFor_(old.type, c, g); };
+    const now = { name: old.name, type: old.type, place: old.place, welcome: old.welcome, cats: old.cats.join('、') };
+    const names = { name: '名稱', type: '空間類型', place: '位置說明', welcome: '歡迎提示', cats: '問題選項' };
+    if (base && base.tips) Object.keys(base.tips).slice(0, 12).forEach(function (c) { base['tip:' + c] = base.tips[c]; now['tip:' + c] = tipNow(c); names['tip:' + c] = (c || '共用') + '的排錯步驟'; });
+    clash_(old.name, base, now, names, ['地點資料', '英文', '名稱']);
+    // 沒有送來的欄位維持原樣
+    const sent = Object.keys(now).filter(function (k) { return f[k] != null; });
+    ['name', 'type', 'place', 'welcome', 'cats'].forEach(function (k) { if (f[k] == null) f[k] = now[k]; });
     const name = txt_(f.name, 20, '名稱', true);
     if (getRooms_().some(function (r) { return r.code !== code && r.name === name; })) throw new Error('已經有叫「' + name + '」的地點');
     const type = String(f.type || '').trim();
     if (type && ROOM_TYPES.indexOf(type) < 0) throw new Error('空間類型不正確');
     const cats = cats_(f.cats);
-    const old = findRoom_(code);
-    if (!old) throw new Error('找不到這個地點');
     if (f.tips && typeof f.tips !== 'object') throw new Error('提示格式不正確');
-    const tips = f.tips ? cleanTips_(f.tips) : null; // 先檢查完再寫入
+    const tipIn = f.tips ? cleanTips_(f.tips) : null; // 先檢查完再寫入
+    const tips = tipIn || sent.indexOf('type') >= 0 || sent.indexOf('cats') >= 0 ? Object.assign({}, own, tipIn || {}) : null;
     if (f.en && typeof f.en === 'object') {
       const n0 = cats ? cats.split('、').length : 0;
       const ec0 = String(f.en.cats || '').split(/[、,，\n]/).map(function (x) { return x.trim(); }).filter(String);
       if (ec0.length && ec0.length !== n0) throw new Error('英文問題選項要和中文一樣是 ' + n0 + ' 個（目前 ' + ec0.length + ' 個），請用頓號「、」或逗號分隔');
       ['name', 'place', 'welcome', 'cats'].forEach(function (k) { if (String(f.en[k] || '').length > 600) throw new Error('英文內容太長'); });
     }
-    const r = writeRoom_(code, { '名稱': name, '空間類型': type, '位置說明': txt_(f.place, 40, '位置說明'), '歡迎提示': txt_(f.welcome, 120, '歡迎提示'), '問題選項': cats });
+    const all = { '名稱': name, '空間類型': type, '位置說明': txt_(f.place, 40, '位置說明'), '歡迎提示': txt_(f.welcome, 120, '歡迎提示'), '問題選項': cats }, put = {};
+    sent.forEach(function (k) { put[names[k]] = all[names[k]]; });
+    const r = writeRoom_(code, put);
+    const moved = r.name !== name ? caseRename_(r.name, plain_(f.name)) : 0;
+    if (r.name !== name) { try { evRename_(r.name, plain_(f.name)); } catch (e) {} }
     saveRoomTips_(old.name, name, type, cats ? cats.split('、') : [], tips);
     if (f.en && typeof f.en === 'object') {
       const e = f.en, pairs = [];
-      const plain = function (v) { return String(v == null ? '' : v).replace(/\r/g, '').trim(); };
-      pairs.push({ zh: name.replace(/^'/, ''), en: e.name }, { zh: plain(f.place), en: e.place }, { zh: plain(f.welcome), en: e.welcome });
+      const plain = plain_;
+      ['name', 'place', 'welcome'].forEach(function (k) { if (e[k] != null) pairs.push({ zh: plain(f[k]), en: e[k] }); });
       const zc = cats ? cats.split('、') : [];
       const ec = plain(e.cats) ? plain(e.cats).split(/[、,，\n]/).map(function (x) { return x.trim(); }).filter(String) : [];
-      zc.forEach(function (c, i) { pairs.push({ zh: c, en: ec[i] || '' }); });
-      if (e.tips && typeof e.tips === 'object' && tips) Object.keys(e.tips).slice(0, 12).forEach(function (c) { if (tips[c]) pairs.push({ zh: tips[c], en: e.tips[c] }); });
+      if (e.cats != null) zc.forEach(function (c, i) { pairs.push({ zh: c, en: ec[i] || '' }); });
+      if (e.tips && typeof e.tips === 'object') Object.keys(e.tips).slice(0, 12).forEach(function (c) { const zh = tipIn && tipIn[c] != null ? tipIn[c] : tips ? tips[c] || sugFor_(type, c, g) : tipNow(c); if (zh) pairs.push({ zh: zh, en: e.tips[c] }); });
       const n = setTrPairs_(pairs);
       if (n) chg_(name, '英文', '', '修改 ' + n + ' 項');
     }
     clearCache_();
-    chg_(name, '地點資料', r.name !== name ? '名稱：' + r.name : '', '已更新' + (r.name !== name ? '（新名稱：' + name + '）' : ''));
+    const what = sent.filter(function (k) { return k !== 'name' && plain_(f[k]) !== plain_(now[k]); }).map(function (k) { return names[k]; }).concat(tipIn ? ['排錯步驟'] : []);
+    if (sent.length || tipIn) chg_(name, '地點資料', r.name !== name ? '名稱：' + r.name : '', '已更新' + (what.length ? '：' + what.join('、') : '') + (r.name !== name ? '（新名稱：' + name + (moved ? '；' + moved + ' 筆舊紀錄一起改名' : '') + '）' : ''));
   }
 }
 
@@ -2213,14 +2450,14 @@ function apiSaveSettings(key, p) {
   return withLock_(function () {
     checkAdmin_(key);
     p = p || {};
-    const errors = {};
+    const errors = {}, was = p.base || {}, wasR = was.rooms || {};
     _chgBuf = [];
     try {
       const run = function (k, fn) { try { const e = fn(); if (e) errors[k] = e; } catch (x) { errors[k] = String(x && x.message || x); } };
-      if (p.look) run('look', function () { saveBrand_(p.look); });
-      if (p.contact != null) run('contact', function () { saveContact_(p.contact); });
-      if (p.sec) run('sec', function () { return setSec_(p.sec); });
-      Object.keys(p.rooms || {}).slice(0, 40).forEach(function (code) { run('room:' + code, function () { saveRoom_(code, p.rooms[code]); }); });
+      if (p.look) run('look', function () { saveBrand_(p.look, was.look); });
+      if (p.contact != null) run('contact', function () { saveContact_(p.contact, was.contact); });
+      if (p.sec) run('sec', function () { return setSec_(p.sec, was.sec); });
+      Object.keys(p.rooms || {}).slice(0, 40).forEach(function (code) { run('room:' + code, function () { saveRoom_(code, p.rooms[code], wasR[code]); }); });
     } finally { chgFlush_(); }
     clearCache_();
     return { admin: adminData_(), office: officeData_(), errors: errors };
@@ -2434,7 +2671,9 @@ function getRooms_() { loadCfg_(); return _rooms; }
 
 // 系統後來新增的設定列，補列時一併寫入說明
 const SET_DESC = {
-  '再次提醒分鐘': '求助送出後，超過這個時間還沒有人按「我去處理」，就再通知一次；0～60 分鐘，0 代表不提醒',
+  '再次提醒分鐘': '求助送出後，還沒有人按「我去處理」時，每隔這個時間再通知一次，直到有人接手；0～60 分鐘，0 代表不提醒',
+  '休息日期': '國定假日、停止服務的日子，例如：2027-01-01、2027-02-05~2027-02-10。這些日子整天都不是服務時間；要先設定「服務時間」才有作用',
+  '服務時間': '例如：週一至週五 08:00-17:00。不在服務時間時，手機頁改成顯示聯絡方式，不能送出求助；留白代表不限時間',
   'Teams 通知': '開：有人求助時發訊息到 Teams 頻道；關：不發（網址與開關都在辦公頁的設定）',
   '自行排錯': '開：送出求助前，先顯示「自行排錯」分頁的提示；關：直接送出（可在辦公頁的設定切換）',
   'Email 通知': '開：有人求助時寄信到「通知信箱」；關：不寄信，只在辦公頁顯示（可在辦公頁的設定切換）',
