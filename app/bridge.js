@@ -40,9 +40,9 @@
   function cursor() {
     if (CUR) return CUR;
     const st = document.createElement('style');
-    st.textContent = '#__cur{position:fixed;left:0;top:0;width:30px;height:30px;z-index:2147483647;pointer-events:none;transition:transform .7s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}#__cur.tap{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(13,140,224,.35);border:2px solid #0d8ce0}#__cur.tap svg{display:none}#__rip{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #0d8ce0;z-index:2147483646;pointer-events:none;animation:__rip .55s ease-out forwards}@keyframes __rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}';
+    st.textContent = '#__cur{position:fixed;left:0;top:0;width:30px;height:30px;z-index:2147483647;pointer-events:none;transition:transform .7s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}#__cur.tap{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(0,127,174,.35);border:2px solid #007fae}#__cur.tap svg{display:none}#__rip{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #007fae;z-index:2147483646;pointer-events:none;animation:__rip .55s ease-out forwards}@keyframes __rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}';
     document.head.appendChild(st); CUR = document.createElement('div'); CUR.id = '__cur'; if (C.phone) CUR.className = 'tap';
-    CUR.innerHTML = '<svg viewBox="0 0 26 26" width="30" height="30"><path d="M3 2 L3 21 L8.5 16 L12.5 24.5 L16 23 L12 14.8 L19.5 14.8 Z" fill="#1d2327" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    CUR.innerHTML = '<svg viewBox="0 0 26 26" width="30" height="30"><path d="M3 2 L3 21 L8.5 16 L12.5 24.5 L16 23 L12 14.8 L19.5 14.8 Z" fill="#0b1519" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
     document.body.appendChild(CUR); CUR.style.transform = `translate(${cx}px,${cy}px)`; return CUR;
   }
   const ACT = {

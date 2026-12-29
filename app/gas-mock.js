@@ -87,7 +87,7 @@
     return S;
   }
   const BOOK = {
-    getId: () => 'demo', getName: () => '求助系統', rename: () => {}, getSpreadsheetTimeZone: () => 'Asia/Taipei', setSpreadsheetTimeZone: () => {},
+    getId: () => 'demo', getName: () => '舉手', rename: () => {}, getSpreadsheetTimeZone: () => 'Asia/Taipei', setSpreadsheetTimeZone: () => {},
     getSheetByName: n => sheets[n] || null, insertSheet: n => { order.push(n); return (sheets[n] = mkSheet(n)); }, getSheets: () => order.map(n => sheets[n]),
     deleteSheet: s => { const n = s.getName(); delete sheets[n]; order = order.filter(x => x !== n); }, setActiveSheet: s => { BOOK._a = s.getName(); },
     moveActiveSheet: i => { order = order.filter(x => x !== BOOK._a); order.splice(i - 1, 0, BOOK._a); }, toast: () => {}

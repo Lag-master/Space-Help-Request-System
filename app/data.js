@@ -25,7 +25,7 @@
   const S = n => W.sheets[n], put = (n, rows) => { const d = S(n)._d; d.length = 1; rows.forEach(r => d.push(r)); };
   put('房間', ROOMS.map(r => [r[0], r[1], r[2], r[3], '是', TYPE[r[2]].w, TYPE[r[2]].c.join('、'), '全手動', '4827', '']));
   put('帳號', [['admin', '小林', '管理者', '是', '2026-12-22 09:02', '2026-03-02 10:15'], ['desk', '小陳', '值班人員', '是', '2026-12-22 13:01', '2026-03-02 10:20']]);
-  S('帳號')._d[0][7] = '新增帳號、重設密碼請用選單「求助系統」；停用請把「啟用」改成「否」';
+  S('帳號')._d[0][7] = '新增帳號、重設密碼請用選單「舉手」；停用請把「啟用」改成「否」';
   put('自行排錯', [['全部', '全部', '確認設備電源已開啟\n重新插拔連接線\n關機十秒後重新開機，再試一次']]);
   const set = { 網頁網址: 'https://example.com/help/exec', 通知信箱: 'service@example.com', 自行排錯: '開', 'Teams 通知': '開', 'Email 通知': '開', 密碼連動: '是', 共用密碼模式: '全手動', 共用密碼: '4827' };
   S('設定')._d.forEach(r => { if (r[0] in set) r[1] = set[r[0]]; });
@@ -64,7 +64,7 @@
   const P = W.G.PropertiesService.getScriptProperties(), ev = (d, o) => P.setProperty('EV_' + d, JSON.stringify(o));
   ev('20261221', { '錄音間 1|密碼錯誤': { r: '錄音間 1', e: '密碼錯誤', n: 3, f: '10:12', l: '10:13', m: '第 3 次' } });
   ev('20261217', { '電腦教室 301|逾時未結案': { r: '電腦教室 301', e: '逾時未結案', n: 1, f: '08:31', l: '08:31', m: '2026-12-16 16:40 的求助沒有按「已處理」，隔天自動結案' } });
-  ev('20261209', { '全部|登入失敗': { r: '全部', e: '登入失敗', n: 2, f: '09:01', l: '09:02', m: '帳號：admin' }, '攝影棚 A|鎖定': { r: '攝影棚 A', e: '鎖定', n: 1, f: '15:20', l: '15:20', m: '連續錯誤 5 次，鎖定 15 分鐘' } });
+  ev('20261209', { '全部|登入失敗': { r: '全部', e: '登入失敗', n: 2, f: '09:01', l: '09:02', m: '帳號：admin' }, '攝影棚 A|鎖定': { r: '攝影棚 A', e: '鎖定', n: 1, f: '15:20', l: '15:20', m: '連續錯誤 5 次，鎖定 5 分鐘' } });
   P.setProperty('TEAMS_URL', 'https://demo.logic.azure.com/workflows/example-demo01');
   W.call('setUserPw_', 'admin', 'demo1234'); W.call('setUserPw_', 'desk', 'demo1234');
   W.G.CacheService.getScriptCache(); W.save(); W.reset();
