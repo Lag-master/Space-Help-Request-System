@@ -6,8 +6,7 @@
 
 - **系統介紹**：<https://lag-master.github.io/Space-Help-Request-System/>
 - **結構與功能**：<https://lag-master.github.io/Space-Help-Request-System/structure.html>
-- **操作展示**：<https://lag-master.github.io/Space-Help-Request-System/demo.html>
-  手機頁和辦公頁並排、即時連動，每個畫面都可以直接操作（資料皆為虛構）。
+  資料存在哪裡、誰可以做什麼，以及 34 項功能怎麼用，每一項都有畫面（資料皆為虛構）。
 - **安裝教學**：<https://lag-master.github.io/Space-Help-Request-System/install-guide/>
   從零安裝約 30 分鐘，後半段說明每個功能的用法和注意事項。
 
@@ -65,6 +64,5 @@ flowchart LR
 | 檔案 | 內容 |
 |---|---|
 | `install/` | **安裝用**的三個程式檔 |
-| `install-guide/` | 安裝教學與功能說明 |
+| `install-guide/`、`img/` | 安裝教學與功能說明 |
 | `index.html`、`structure.html`、`site/` | 系統介紹、結構與功能 |
-| `demo.html`、`app/`、`img/` | 操作展示（在瀏覽器裡模擬整個系統） |
