@@ -1,10 +1,11 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>系統結構、詳細功能｜舉手｜空間協助系統</title>
-<meta name="description" content="「舉手｜空間協助系統」由哪些功能組成、資料存在哪裡、誰可以做什麼，以及每項功能怎麼用。"><meta name="theme-color" content="#050b0e">
+<meta name="description" content="「舉手｜空間協助系統」由哪些功能組成、資料存在哪裡、誰可以做什麼，以及每項功能怎麼用。"><meta name="theme-color" content="#dceaf0">
 <link rel="canonical" href="https://lag-master.github.io/Space-Help-Request-System/structure.html"><meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="系統結構、詳細功能｜舉手｜空間協助系統"><meta property="og:description" content="「舉手｜空間協助系統」由哪些功能組成、資料存在哪裡、誰可以做什麼，以及每項功能怎麼用。"><meta property="og:url" content="https://lag-master.github.io/Space-Help-Request-System/structure.html"><meta property="og:image" content="https://lag-master.github.io/Space-Help-Request-System/site/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'19'%20fill%3D'%23007fae'%2F%3E%3Cg%20transform%3D'translate(1.500%205)%20scale(.245)'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20stroke-width%3D'25'%20d%3D'M100%20136Q92%20100%2084%2066M124%20128Q122%2088%20121%2046M148%20130Q153%2096%20160%2060M168%20146Q181%20121%20196%2096M112%20188Q80%20170%2052%20138'%2F%3E%3Cpath%20stroke-width%3D'14'%20fill%3D'%23fff'%20d%3D'M96%20128C97%20150%2099%20164%20101%20178C105%20194%20111%20200%20112%20214V262H159V214C168%20200%20176%20176%20173%20142C163%20126%20112%20120%2096%20128Z'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Chiron+GoRound+TC:wght@700&display=swap">
 <link rel="stylesheet" href="site/site.css">
+<style>:root{--s:var(--f);--h:"Chiron GoRound TC",var(--f)}h1,h2,h3,nav .lg,.fs b,.nx a>b,.big b,.nm b,.nt li b,.tl figcaption,.hb b{font-family:var(--h)!important;font-weight:700!important}h1 small,.tl small,.nm b small{font-family:var(--f);font-weight:500}p,dd,.fs em{font-weight:400}</style>
 <style>
 .mp{width:min(1500px,100% - 48px);margin:92px auto 0;display:grid;grid-template-columns:372px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:16px;height:clamp(640px,100svh - 112px,900px)}
 .sd{border-radius:36px;padding:32px 28px 24px;display:flex;flex-direction:column}.sd h1{font-size:46px}.sd>p{color:var(--mu);margin-top:10px;line-height:1.6}
@@ -67,6 +68,52 @@
 .im.f{background:#d3e6ef;display:flex;justify-content:center;align-items:flex-start;gap:26px;padding:34px 22px 0;box-shadow:none;flex:none}.im.f img{width:min(236px,31%);border-radius:22px 22px 0 0;box-shadow:0 12px 34px rgba(0,60,85,.2)}.big .im.f{height:470px}.h .im.f{height:330px;gap:18px;margin-top:auto;translate:0 0}.h .im.f img{width:min(212px,46%)}.t .im.f{height:250px;gap:12px;padding:24px 16px 0}.t .im.f img{width:min(188px,48%);border-radius:18px 18px 0 0}.fc article>dl{margin-bottom:26px}.fc article>.im{margin-top:auto}.im{flex:none}.h .im:not(.f){height:300px}
 .im.z img{max-width:none}.big .im.lo{height:330px}.ix em,.hb em,.sn em,.ac em{font-family:var(--f)}
 @media(max-width:860px){.big .im.f{height:330px;gap:12px;padding:22px 12px 0}.im.f img{border-radius:14px 14px 0 0}.big .im.f img{width:min(190px,46%)}.big .im.f img:nth-child(3){display:none}.h .im.f{height:280px}.big .im:not(.f):not(.z) img{width:170%;max-width:none}.h .im:not(.f){height:240px}.big .im{max-height:300px}}
+/* 淺色版 */
+:root{--bg:#dceaf0;--mu:#4f626b;--sf:#edf4f7;--ln:#d9e4e9;--ye:#ffc93c;--sky:#005777;--c-q:#00668e;--c-u:#b5501c;--c-g:#3b7428;--c-s:#5f52ad;--c-t:#0d7a6e;--c-r:#b8223f}
+.pn{border-radius:26px}.bt{border-radius:12px;font-weight:700}nav .in a[aria-current]{background:#e6f0f4}
+/* 結構圖：左邊清單、右邊淺色畫布、下方深藍步驟列 */
+.m1{--pg:#fff;--tx:var(--ink);--mut:var(--mu);--li:var(--ln);--sd:#fff;--sdt:var(--ink);--dg:#eef5f8;--dtx:var(--ink);--g-n:#00668e;--g-a:#b5501c;--g-g:#3b7428;--g-s:#5f52ad;--g-d:#0d7a6e;--st:#b9cfe1;--mv:#12201f}
+#zn{width:min(1640px,100% - 48px);margin:84px auto 0;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(0,60,95,.16)}
+.n .mp{height:clamp(660px,100vh - 108px,1000px)}.n .sd{padding:30px 28px 22px}.n .sd h1{font-size:46px}.n .sd>p{color:var(--mu);opacity:1}
+.n .ix{margin:18px -10px 0;gap:2px}.n .ix button{border:0;border-radius:10px;padding:7px 12px}.n .ix i,.n .ix .d i{border-radius:4px;width:14px;height:14px;background:var(--c)}.n .ix em{color:var(--mu)}.n .ix button:hover,.n .ix .on{background:color-mix(in srgb,var(--c) 12%,#fff);font-weight:500}.n .ix .on{font-weight:700}.n .ix button:hover i,.n .ix .on i{box-shadow:none}
+.n .dt{margin-top:14px;border-color:var(--ln);scrollbar-color:#b4c2ca transparent}.n .dt img{border-radius:10px;border:1px solid var(--ln)}.n .dt p{color:#3f4e52}.n .dt .mu,.n .dt dt{color:var(--mu)}
+.n .tg{border-radius:8px;background:var(--sf);box-shadow:none}.n .tg.w1{background:var(--bl);color:#fff}.n button.tg:hover{background:#d5e4f1;color:var(--ink)}.n button.tg.w1:hover{background:var(--sky);color:#fff}
+.n .lk{gap:8px}.n .lk a,.n .lk a.p,.n .lk a:hover{border:0;border-radius:10px;padding:8px 16px;background:var(--sf);font-weight:500}.n .lk a:hover{background:#d5e4f1}.n .lk a.p{background:var(--ye);color:#241a00;font-weight:700}.n .lk a.p:hover{background:#ffd65f}
+.n .dk{padding-top:0}.n .hb,.n .hb.d{width:auto;height:auto;border-radius:11px;padding:10px 16px;background:var(--c);z-index:5}.n .hb b,.n .hb.d b{position:static;transform:none;color:#fff;text-shadow:none;font-size:18px;font-weight:700;line-height:1.3}.n .hb em{color:#fff;opacity:1;font-size:16px;vertical-align:0;margin-left:8px}.n .hb:before{inset:-6px}.n .hb:hover,.n .hb.hi{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 26%,transparent)}
+.n .nd i{border-radius:50%;width:8px;height:8px}.n .nd.s i{border-radius:3px;width:10px;height:10px;background:#fff}.n .nd img{border-radius:6px!important;box-shadow:0 0 0 1.5px var(--c),0 4px 12px rgba(10,40,70,.16)}.n .nd.cd img{border-radius:8px!important}
+.n .bk{border-radius:10px;background:#fff;color:var(--ink);box-shadow:0 3px 12px rgba(0,30,50,.16)}.n .bk:hover{background:var(--ye);color:#241a00}
+.n .fw{background:#0c3a4c;color:#fff;border:0}.n .fw div{gap:6px;padding:12px 12px 0}.n .fw button,.n .fw button:last-child{border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;padding:11px 16px}.n .fw button:hover{background:rgba(255,255,255,.22)}.n .fw [aria-pressed=true],.n .fw [aria-pressed=true]:hover{background:var(--ye);color:#241a00;font-weight:700}.n .fw p{color:#fff;padding:9px 18px 11px}.n .fw .le{opacity:1}.fw :focus-visible{outline-color:#fff}
+/* 段落 */
+.jp a{background:#fff;color:var(--ink);border-radius:10px}.jp a:hover{background:var(--bl);color:#fff}
+.sec{margin-top:22px}.fl li{--c:var(--c-q)}.fl li:nth-child(2){--c:var(--c-r)}.fl li:nth-child(3){--c:var(--c-t)}.fl li:nth-child(4){--c:var(--c-g)}.fl h3{background:var(--c);border-radius:10px}.fl div{border-left:0;border-radius:10px;background:color-mix(in srgb,var(--c) 10%,#fff);padding:12px 16px 14px;color:#33433f}.fl div b{color:color-mix(in srgb,var(--c) 85%,#000)}
+.pl{border-radius:14px}.pl button{border-radius:10px}.rl i{background:var(--c-g)}.rl .no{color:#66757b}
+
+/* 詳細功能 */
+#feat{--g-n:#00668e;--g-a:#b5501c;--g-g:#3b7428;--g-s:#5f52ad}.gp h2{color:var(--ink)}.gp h2 i{border-radius:.1em;background:var(--c)}.gp>p{color:var(--mu)}
+.sn,.sn .gh em{color:var(--mu)}.sn a:after{box-shadow:inset 0 0 0 1.5px #8799a1}.sn a:hover,.sn .on,.sn .gh{color:var(--ink)}.sn .gh{border-color:#bccddb}.sn .op .gh{color:var(--c)}.ln path{stroke:var(--c);opacity:.9}
+.fc article{border-radius:24px}.fc dt{color:var(--c)}.fc article>a{border-radius:10px;background:color-mix(in srgb,var(--c) 11%,#fff);color:color-mix(in srgb,var(--c) 85%,#000)}.fc article>a:hover{background:var(--c)}
+.fc .im,.fc .t .im,.fc .t .im.top{background:var(--c)}.fc .im img{box-shadow:0 8px 28px rgba(0,18,30,.3)}.fc .im img.ph2{box-shadow:none}
+.gj a{color:#fff;background:var(--c,var(--bl));border-radius:10px}
+.nx{color:var(--ink)}.nx .bt{background:#fff;color:var(--ink)}.nx .bt:hover{background:#f3f8fc}.nx .bt.b{background:var(--ye);color:#241a00}.nx .bt.b:hover{background:#ffd65f}footer{color:var(--mu)}
+@media(max-width:1080px){.n .mp{height:auto}.n .ac>details{padding:0 24px}.n .ac>details[data-a=d]{--c:var(--g-d)!important}.n .ac summary>i{border-radius:4px;width:14px;height:14px}.n .ac .bd img{border-radius:10px;border:1px solid var(--ln)}}
+.lm>div{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}.lm>div>div{border-radius:20px;padding:32px 34px;background:var(--c-q);color:#fff}.lm>div>div+div{background:var(--c-g)}.lm h3{font-size:23px;padding-bottom:12px}.lm li{border-top:1px solid rgba(255,255,255,.35);padding:16px 0}.lm li:last-child{padding-bottom:0}.lm h4{font-size:18px;font-weight:700;margin:0}.pn.lm li p{color:#fff;font-size:17px;line-height:1.65;margin:2px 0 0;max-width:none}
+@media(max-width:860px){.pn,.fc article,.fc .h,.fc .t{border-radius:20px}#zn{width:calc(100% - 20px);margin-top:76px;border-radius:20px}.n .sd{padding:24px 20px 20px}.n .sd h1{font-size:38px}.n .hb,.n .hb.d{padding:8px 11px;border-radius:9px;width:auto;height:auto}.n .hb b,.n .hb.d b{font-size:16px}.n .hb em{font-size:15px;margin-left:5px}.n .ac>details{padding:0 18px}.n .fw div{padding:10px 10px 0}.sec{margin-top:12px}}
+
+
+
+.gj a:nth-child(1){--c:var(--g-n)}.gj a:nth-child(2){--c:var(--g-a)}.gj a:nth-child(3){--c:var(--g-g)}.gj a:nth-child(4){--c:var(--g-s)}
+.sn .op .gh{color:color-mix(in srgb,var(--c) 85%,#000)!important}.gp+.gp{margin-top:104px}footer{color:#445760}.n .hb b,.n .hb.d b{font-family:var(--h)}.tb small,.fl div,.rl li{font-weight:400}.dt img,.ac .bd img{aspect-ratio:auto!important;width:auto!important;height:auto;max-width:100%;max-height:180px;object-fit:contain}.ac .bd img{max-height:340px}
+/* 左側目錄 */
+.sn{padding-inline:12px;margin-inline:-12px 0}.sn a:after{display:none}.sn>div>div>a{padding:6px 12px;margin-inline:-12px;border-radius:10px;transition:background .2s,color .2s}.sn>div>div>a:hover{background:rgba(255,255,255,.6)}.sn>div>div>a.on,.sn>div>div>a.on:hover{background:var(--c);color:#fff}
+/* 說明文字的行距，同一排的標題、說明、畫面對齊 */
+.fc article{display:grid;grid-row:span 5;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0;align-content:start}.fc article>p{line-height:1.7;margin-top:8px}.fc dl{font-size:16px;line-height:1.7;gap:12px 14px;margin-top:18px;align-content:start}.fc .t dt:not(:first-child){margin-top:12px}.fc article>dl{margin-bottom:0}.fc article>a{justify-self:start;margin:18px 0 28px;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;font-weight:700;font-size:16px;transition:.2s}.fc article>a:hover{color:#fff}.fc article>.im{margin-top:0!important}.fl div,.fl p,.tb p,.lm li p{line-height:1.7!important}
+/* 功能畫面：完整顯示，點一下放大 */
+.fc article,.fc .h,.fc .t{padding-bottom:0}.im,.im.f,.big .im,.t .im,.h .im:not(.f),.h .im.f,.big .im.f,.t .im.f,.big .im.lo{display:flex;align-items:center;justify-content:center;gap:22px;height:auto;max-height:none;margin:28px -34px 0;padding:30px;border-radius:0;box-shadow:none;background:var(--c);flex:1 0 auto;translate:0 0}.t .im.f{margin-inline:-26px;padding:24px 18px;gap:14px}.im button{display:block;flex:0 1 auto;border-radius:14px;overflow:hidden;cursor:zoom-in;box-shadow:0 10px 30px rgba(0,18,30,.3);transition:transform .35s var(--e)}.im button:hover{transform:translateY(-4px)}.im button:active{transform:scale(.985)}.im button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fc .im img,.im.f img,.big .im.f img,.h .im.f img,.t .im.f img{width:100%;height:auto;max-width:none;border-radius:0;box-shadow:none;display:block}.im:not(.f) button{width:100%;max-width:900px}.big .im.f button{width:270px}.h .im.f button{width:206px}.t .im.f button{width:150px}
+#zm{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:auto;overscroll-behavior:contain}#zm::backdrop{background:rgba(6,24,32,.86)}#zm[open]{display:grid;place-items:center}#zm img{width:auto;height:auto;max-width:min(1500px,96vw);max-height:92dvh;border-radius:14px;cursor:zoom-out}#zm button{position:fixed;right:18px;top:16px;background:#fff;color:var(--ink);border-radius:12px;padding:9px 20px;font-weight:700;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#up{position:fixed;right:22px;bottom:22px;z-index:18;display:grid;place-items:center;width:50px;height:50px;padding:0;background:#0c3a4c;color:#fff;border-radius:99px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,45,65,.28);opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}#up.on{opacity:1;visibility:visible;transform:none}#up:hover{background:#00668e}#up:active{transform:scale(.96)}
+@media(max-width:860px){.pn{border-radius:20px}.gp+.gp{margin-top:72px}.im,.im.f,.big .im,.h .im:not(.f),.h .im.f,.big .im.f,.big .im.lo,.t .im.f{margin-inline:-20px;padding:18px 14px;gap:12px}.big .im.f button:nth-child(3){display:none}.big .im:not(.f):not(.z) img{width:100%}#zm.w{place-items:center start}#zm.w img{max-width:none;max-height:none;height:min(76dvh,520px);margin:0 14px}#up{right:14px;bottom:14px}.lm>div{grid-template-columns:minmax(0,1fr)}.lm>div>div{padding:24px 20px}footer{padding-bottom:90px}}
+.nd.ql:not(.cd) span{left:0;transform:none}.nd.qr:not(.cd) span{left:auto;right:0;transform:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="19" fill="#007fae"/><g transform="translate(1.500 5) scale(.245)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="25" d="M100 136Q92 100 84 66M124 128Q122 88 121 46M148 130Q153 96 160 60M168 146Q181 121 196 96M112 188Q80 170 52 138"/><path stroke-width="14" fill="#fff" d="M96 128C97 150 99 164 101 178C105 194 111 200 112 214V262H159V214C168 200 176 176 173 142C163 126 112 120 96 128Z"/></g></symbol></svg>
 <nav aria-label="網站選單"><a class="lg" href="index.html" aria-label="舉手｜空間協助系統"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg>舉手｜空間協助系統</a><div class="in"><a href="index.html">系統介紹</a><a href="structure.html" aria-current="page">結構與功能</a><a href="install-guide/index.html">安裝教學</a><a href="https://github.com/Lag-master/Space-Help-Request-System" target="_blank" rel="noopener">GitHub</a></div></nav>
@@ -74,18 +121,18 @@
 <div class="n m1" id="zn"><section class="mp" id="map"><div class="pn sd"><h1>系統結構</h1><p>34 項功能分成 4 組，資料放在同一份 Google 試算表。</p><div class="ix" id="ix"></div><div class="dt" id="dt" aria-live="polite"></div></div>
 <div class="dk"><div class="sg" id="sg"><canvas id="cv" aria-hidden="true"></canvas><button class="bk" id="bk" hidden>← 看全部</button></div><div class="fw"><b>一次求助怎麼走</b><div id="fb"></div><p id="fp" aria-live="polite"></p><p class="le"><span>寫入資料</span><span>讀取資料</span></p></div></div></section>
 <div class="ac" id="ac"></div></div><div class="jp w"><a href="#data">資料存在哪裡</a><a href="#state">求助的狀態</a><a href="#role">誰可以做什麼</a><a href="#auto">自動處理和安全</a><a href="#feat">詳細功能</a></div>
-<section class="pn w sec" id="data"><h2>資料存在哪裡</h2><p>安裝後，試算表裡會有這 8 個工作表。平常都在辦公頁改，不用打開試算表；工作表和標題列的名稱不要改，不然系統會找不到資料。另外有一個「系統儲存區」，在試算表裡看不到。</p><ul class="tb" id="tb"></ul></section>
-<section class="pn w sec" id="state"><h2>求助的狀態</h2><p>值班人員在辦公頁按按鈕，手機上的畫面就會跟著換。</p><ol class="fl"><li><h3>沒有求助</h3><p>手機顯示「我需要協助」，辦公頁顯示正常。</p><div><b>不在服務時間</b>手機只顯示服務時間和聯絡方式，不能送出。</div></li><li><h3>求助中</h3><p>辦公頁變成紅色並響鈴，手機顯示等了多久。</p><div><b>沒有人接手</b>每 5 分鐘再提醒一次，直到有人接手。</div></li><li><h3>前往中</h3><p>按「我去處理」後變成綠色，其他同事看得到是誰去。</p><div><b>臨時走不開</b>按「取消前往」，回到求助中，讓別人接手。</div></li><li><h3>已處理</h3><p>按「已處理」結案，30 秒後這一間可以再求助。</p><div><b>忘記按</b>超過 6 小時又過了午夜，自動結案，記成「逾時未結案」。</div></li></ol></section>
-<section class="pn w sec" id="role"><h2>誰可以做什麼</h2><p>使用者不用登入。值班人員和管理者用自己的帳號登入辦公頁。</p><div class="pl" id="rp"></div><ul class="rl" id="rl"></ul></section>
-<section class="pn w sec nm" id="auto"><h2>自動處理和安全</h2><ul><li><b>15<small>秒</small></b><h3>沒選問題也會送出</h3><p>按了「我需要協助」卻沒有選問題，15 秒後直接送出求助。</p></li><li><b>5<small>分鐘</small></b><h3>沒人接手再提醒</h3><p>每 5 分鐘通知一次，直到有人按「我去處理」。時間可以改。</p></li><li><b>30<small>分鐘</small></b><h3>標示等候過久</h3><p>等超過 30 分鐘，監看頁會標出來，統計也會另外算。時間可以改。</p></li><li><b>5<small>次</small></b><h3>密碼輸錯就鎖定</h3><p>門口密碼鎖 5 分鐘，可以改；辦公頁的帳號鎖 15 分鐘。</p></li><li><b>20<small>次</small></b><h3>避免被亂按</h3><p>同一個地點每小時最多受理 20 次求助，超過會請使用者直接打電話。</p></li><li><b>30<small>天</small></b><h3>登入會過期</h3><p>辦公頁登入 30 天後要重新登入。密碼只存加密後的亂碼，不會寫在試算表。</p></li></ul></section>
-<section class="w ft" id="feat"><svg class="ln" id="ln" aria-hidden="true"><path/></svg><div class="sn" id="sn"></div><div><div class="gj" id="gj"></div><div id="gs"></div></div></section>
+<section class="pn w sec" id="data"><h2>資料存在哪裡</h2><p>安裝後，試算表裡會有這 8 個工作表。平常在辦公頁改就好；工作表和標題列的名稱不要改，不然系統會找不到資料。另有一個「系統儲存區」，在試算表裡看不到。</p><ul class="tb" id="tb"></ul></section>
+<section class="pn w sec" id="state"><h2>求助的狀態</h2><p>值班人員在辦公頁按按鈕，手機上的畫面就會跟著換。</p><ol class="fl"><li><h3>沒有求助</h3><p>手機顯示「我需要協助」，辦公頁顯示正常。</p><div><b>不在服務時間</b>手機只顯示服務時間和聯絡方式，不能送出。</div></li><li><h3>求助中</h3><p>辦公頁變成紅色並響鈴，手機顯示等了多久。</p><div><b>沒有人接手</b>每 5 分鐘再提醒一次，直到有人接手。</div></li><li><h3>前往中</h3><p>按「我去處理」後變成綠色，其他同事看得到是誰去。</p><div><b>臨時走不開</b>按「取消前往」，回到求助中，讓別人接手。</div></li><li><h3>已處理</h3><p>按「已處理」結案，30 秒後這一間可以再求助。</p><div><b>忘記按</b>超過 6 小時又過午夜，自動記成「逾時未結案」。</div></li></ol></section>
+<section class="pn w sec" id="role"><h2>誰可以做什麼</h2><p>使用者不用登入。辦公頁的帳號選「管理者」或「值班人員」，在試算表管理，能編輯試算表的人才能新增帳號、改權限或停用。</p><div class="pl" id="rp"></div><ul class="rl" id="rl"></ul></section>
+<section class="pn w sec lm" id="auto"><h2>自動處理和安全</h2><div><div><h3>求助和通知</h3><ul><li><h4>15 秒內沒選問題</h4><p>直接送出求助，不用再按一次。</p></li><li><h4>5 分鐘沒有人接手</h4><p>每 5 分鐘通知一次，直到有人按「我去處理」。時間可以改。</p></li><li><h4>等超過 30 分鐘</h4><p>監看頁標示「等候過久」，統計也會另外算。時間可以改。</p></li><li><h4>同一個地點一小時求助滿 20 次</h4><p>先不受理，請使用者直接打電話。</p></li></ul></div><div><h3>密碼和帳號</h3><ul><li><h4>門口密碼連續輸錯 5 次</h4><p>這個地點鎖 5 分鐘，次數和時間都可以改。</p></li><li><h4>辦公頁密碼連續輸錯 5 次</h4><p>帳號鎖 15 分鐘。</p></li><li><h4>登入滿 30 天</h4><p>要重新登入。</p></li><li><h4>帳號的密碼</h4><p>只存加密後的亂碼，試算表裡看不到。</p></li></ul></div></div></section>
+<section class="w ft" id="feat"><div class="sn" id="sn"></div><div><div class="gj" id="gj"></div><div id="gs"></div></div></section>
 <section class="nx w"><h2>想自己裝一套？</h2><div><a class="bt b" href="install-guide/index.html">安裝教學</a><a class="bt" href="index.html">回系統介紹</a><a class="bt" href="https://github.com/Lag-master/Space-Help-Request-System" target="_blank" rel="noopener">GitHub</a></div></section>
-</main><footer>個人作品，頁面中的人名和資料皆為虛構。</footer><script>{
+</main><dialog id="zm" aria-label="放大畫面"><img alt=""><button type="button">關閉</button></dialog><button id="up" type="button" aria-label="回到頁首"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><footer>個人作品，頁面中的人名和資料皆為虛構。</footer><script>{
 const $=i=>document.getElementById(i),Q=(s,e=document)=>[...e.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 四組功能與資料：代號、名稱、顏色、位置、說明
 const G=[['n','求助的人','#7fd0ee',.215,.245,'用手機掃 QR code 就能用，不用裝 App，也不用登入。'],['a','值班人員','#f2bf5b',.785,.245,'在辦公電腦打開辦公頁，看到求助就去處理。'],['g','統計和紀錄','#a9d483',.785,.765,'每一次求助都會記下來，整理成統計和報表。'],['s','管理設定','#c3b9ff',.215,.765,'管理者在辦公頁的「設定」和「分享」調整，換成自己單位的。'],['d','資料','#ffffff',.5,.505,'8 個工作表，加上試算表裡看不到的系統儲存區。點一個，看哪些功能會用到。']];
 // 資料：代號、名稱、放什麼、在哪裡改
-const S=[['C','求助紀錄','每一次求助一列：哪一間、什麼問題、誰處理、花了多久。','自動寫入，只有「處理說明」自己填'],['R','房間','每個地點的名稱、位置、問題選項和密碼。','辦公頁「設定」的「地點」和「密碼」'],['S','設定','通知、服務時間、次數和時間、外觀。','辦公頁「設定」'],['P','自行排錯','各種問題的排錯步驟。','辦公頁「設定」的「自行排錯」'],['T','翻譯','手機頁的英文內容，第一次用到時才會出現。','辦公頁「設定」，勾選「顯示英文欄位」'],['U','帳號','辦公頁的帳號、權限和最後登入時間，不含密碼。','新增和重設密碼用試算表選單'],['H','設定紀錄','誰在什麼時候，把什麼改成什麼。','自動寫入'],['Z','統計','求助總數、平均處理時間等 6 個數字。','依求助紀錄自動計算'],['K','系統儲存區','目前的求助狀態、加密後的帳號密碼、Teams 網址和近 30 天的異常紀錄。','自動寫入，不會出現在試算表']];
+const S=[['C','求助紀錄','每一次求助一列：哪一間、什麼問題、誰處理、花了多久。','自動寫入，只有「處理說明」自己填'],['R','房間','每個地點的名稱、位置、問題選項和密碼。','辦公頁「設定」的「地點」和「密碼」'],['S','設定','通知、服務時間、密碼鎖定、提醒時間、外觀。','辦公頁「設定」'],['P','自行排錯','各種問題的排錯步驟。','辦公頁「設定」的「自行排錯」'],['T','翻譯','手機頁的英文內容，第一次用到時才會出現。','辦公頁「設定」，勾選「顯示英文欄位」'],['U','帳號','辦公頁的帳號、權限和最後登入時間，不含密碼。','新增和重設密碼用試算表選單'],['H','設定紀錄','誰在什麼時候，把什麼改成什麼。','自動寫入'],['Z','統計','求助總數、平均處理時間等 6 個數字。','依求助紀錄自動計算'],['K','系統儲存區','目前的求助狀態、加密後的帳號密碼、Teams 網址和近 30 天的異常紀錄。','自動寫入，不會出現在試算表']];
 // 功能：代號、組別、名稱、說明、寫入、讀取、平常就露出縮圖、縮圖
 const F=[
 ['n1','n','求助首頁','掃碼後看到這一間的名稱和「我需要協助」按鈕。','','RSTK',1,'p-home'],
@@ -97,7 +144,7 @@ const F=[
 ['n7','n','知道有人來了','有人出發時，手機變成「工作人員正在前往」。','','KC',1,'p-going'],
 ['n8','n','不能求助的時候','下班後或這一間停用時，會說明原因並顯示聯絡方式，不能送出求助。','','RS',0,'p-closed'],
 ['n9','n','英文、深色模式','右上角切換中英文；深色模式可以跟著手機。','T','RSP',0,'p-en'],
-['n10','n','網路中斷','沒連上網路時會說明，並請使用者改打電話。','','S',0,'p-off'],
+['n10','n','網路中斷','斷線時會說明，請使用者改打電話。','','S',0,'p-off'],
 ['a1','a','登入辦公頁','每個人用自己的帳號登入，電腦會記住 30 天。','UK','',0,'o-login'],
 ['a2','a','監看','所有地點放在同一頁，有人求助就變成紅色。','','RKS',1,'o-many'],
 ['a3','a','響鈴和桌面通知','有人求助時電腦會響，也會跳出通知。','','K',0,'o-notify'],
@@ -117,7 +164,7 @@ const F=[
 ['s4','s','排錯步驟','每個地點、每種問題，各寫一份步驟。','PSH','R',0,'o-self'],
 ['s5','s','服務時間、休息日期','設定星期、時間，再從月曆選不服務的日子。','SH','',1,'o-cal'],
 ['s6','s','通知設定','四種通知各自開關，還能調響鈴的音量。','SKH','',0,'o-notify'],
-['s7','s','次數和時間','密碼可以錯幾次、多久再提醒，都能改。','SH','',0,'o-sec'],
+['s7','s','密碼鎖定、提醒時間','密碼可以錯幾次、多久再提醒，都能改。','SH','',0,'o-sec'],
 ['s8','s','外觀','標誌、單位名稱、聯絡方式、深色模式和背景色。','SH','',1,'o-look'],
 ['s9','s','英文內容','英文會自動翻譯，也可以自己改。','TH','',0,'o-en'],
 ['s10','s','帳號','新增同事、重設密碼、停用帳號。','UKH','',0,'x-user'],
@@ -136,7 +183,7 @@ const place=()=>{const cd=!small&&mode!=='all'&&mode!=='d';
  G.forEach(g=>{const o=hubs[g[0]],on=mode==='all'||mode===g[0];o.ta=on?1:0;o.el.classList.toggle('off',!on);o.tx=(mode==='all'?(small?[.24,.74,.68,.25,.5][G.indexOf(g)]:g[3]):cd?.335:.5)*w;o.ty=(mode==='all'?(small?[.17,.17,.86,.86,.51][G.indexOf(g)]:g[4]):.485)*h;
   const L0=(g[0]==='d'?S:F.filter(f=>f[1]===g[0])).map(x=>nodes[x[0]]),n=L0.length;
   L0.forEach((q,i)=>{const s=g[0]==='d',c=q.el.classList;
-   if(mode==='all'){const an=(i+.5)/n*6.283-.1,r=s?1:.72+.28*rnd(i*3+G.indexOf(g)*17),R=small?Math.min(w*.2,h*(w>600?.19:.135)):Math.min(w*.145,h*.215);q.tx=o.tx+Math.cos(an)*r*R*(s?1.02:1.18);q.ty=o.ty+Math.sin(an)*r*R*(s?.8:.95);q.ta=1;c.remove('cd','sm','rw','rg','off');c.toggle('th',!!(q.f&&q.f[6]));if(s){const k=Math.cos(an);c.toggle('q1',k>.22);c.toggle('q2',k<-.22);c.toggle('q3',Math.abs(k)<=.22&&Math.sin(an)<0)}}
+   if(mode==='all'){const an=(i+.5)/n*6.283-.1,r=s?1:.72+.28*rnd(i*3+G.indexOf(g)*17),R=small?Math.min(w*.2,h*(w>600?.19:.135)):Math.min(w*.145,h*.215);q.tx=o.tx+Math.cos(an)*r*R*(s?1.02:1.18);q.ty=o.ty+Math.sin(an)*r*R*(s?.8:.95);q.ta=1;c.remove('cd','sm','rw','rg','off');if(small){const dx=q.tx-o.tx,dy=q.ty-o.ty,H=66,V=29;if(Math.abs(dx)<H&&Math.abs(dy)<V){if(Math.abs(dx)>44)q.tx=o.tx+Math.sign(dx)*H;else q.ty=o.ty+(dy<0?-V:V)}}c.toggle('th',!!(q.f&&q.f[6]));c.toggle('ql',!s&&q.tx<70);c.toggle('qr',!s&&q.tx>w-70);if(s){const k=Math.cos(an);c.toggle('q1',k>.22);c.toggle('q2',k<-.22);c.toggle('q3',Math.abs(k)<=.22&&Math.sin(an)<0)}}
    else if(mode===g[0]){const an=i/n*6.283-1.571;q.ta=1;c.remove('off','th','rw','q1','q2','q3');if(s){q.tx=o.tx+Math.cos(an)*w*.35;q.ty=o.ty+Math.sin(an)*h*.37;c.add('rg')}else{q.tx=o.tx+Math.cos(an)*Math.min(w*(n>8?.272:.252),340);q.ty=o.ty+Math.sin(an)*h*(n>8?.4:.385);c.add('cd');c.toggle('sm',n>8)}}
    else if(!s||!cd){q.ta=0;q.tx=o.tx;q.ty=o.ty;c.add('off');c.remove('cd','sm','rw','rg','q1','q2','q3')}})});
  if(cd){const U=[...new Set(F.filter(f=>f[1]===mode).flatMap(f=>[...(f[4]+f[5])]))],V=S.filter(s=>U.includes(s[0]));S.forEach(s=>{const q=nodes[s[0]],i=V.indexOf(s),c=q.el.classList;c.remove('cd','rg','th','q1','q2','q3');if(i<0){q.ta=0;q.tx=w*.86;q.ty=h*.5;c.add('off');c.remove('rw')}else{q.ta=1;q.tx=w*.81;q.ty=h*(.5+(i-(V.length-1)/2)*Math.min(.082,.8/V.length));c.remove('off');c.add('rw')}})}
@@ -151,7 +198,7 @@ const paint=()=>{hl=lit();const k=hov||sel,focus=mode!=='all';sg.classList.toggl
  Q('#ix button').forEach(b=>b.classList.toggle('on',b.dataset.g===mode||(hl&&hl.g===b.dataset.g)||(k&&nodes[k]&&nodes[k].g===b.dataset.g)));info(k);if(RM)draw(0)};
 const tag=(k,wr)=>`<button class="tg ${wr?'w1':''}" data-go="${k}">${(sh(k)||[,(ft(k)||[])[2]])[1]}</button>`;
 const body=(k,link)=>{const f=ft(k);if(f)return`<img src="site/t-${f[7]}.webp" alt="系統畫面：${f[2]}"><h3>${f[2]}</h3><p>${f[3]}</p><dl>${f[4]?`<dt>寫入</dt><dd>${[...f[4]].map(x=>tag(x,1)).join('')}</dd>`:''}${f[5]?`<dt>讀取</dt><dd>${[...f[5]].map(x=>tag(x,0)).join('')}</dd>`:''}</dl><div class="lk"><a class="p" href="#f-${k}">看說明</a></div>`;const s=sh(k),U=F.filter(f=>(f[4]+f[5]).includes(k));return`<h3>${s[1]}</h3><p>${s[2]}</p><p class="mu">${ed(s)}</p><dl><dt>寫入</dt><dd>${U.filter(f=>f[4].includes(k)).map(f=>tag(f[0],1)).join('')||'<span class="tg">自動或手動建立</span>'}</dd>${U.some(f=>f[5].includes(k))?`<dt>讀取</dt><dd>${U.filter(f=>f[5].includes(k)).map(f=>tag(f[0],0)).join('')}</dd>`:''}</dl>`};
-let last;const info=k=>{const g=k&&k.startsWith('@')?gp(k.slice(1)):!k&&mode!=='all'?gp(mode):null,id=g?'@'+g[0]:k||'';if(id===last)return;last=id;$('dt').innerHTML=g?`<h3>${g[1]}</h3><p>${g[5]}</p><dl style="grid-template-columns:1fr"><dd>${(g[0]==='d'?S:F.filter(f=>f[1]===g[0])).map(x=>tag(x[0],0)).join('')}</dd></dl>${g[0]==='d'?'':`<div class="lk"><a class="p" href="#g-${g[0]}">看這組的說明</a></div>`}`:k?body(k):'<p>滑過圖上的點，看它會用到哪些資料。</p><p>點一組，看裡面有哪些功能。</p><dl style="grid-template-columns:1fr"><dt>可以先看這幾個</dt><dd>'+['n5','a4','C'].map(k=>tag(k,0)).join('')+'</dd></dl>';$('dt').scrollTop=0};
+let last;const info=k=>{const g=k&&k.startsWith('@')?gp(k.slice(1)):!k&&mode!=='all'?gp(mode):null,id=g?'@'+g[0]:k||'';if(id===last)return;last=id;$('dt').innerHTML=g?`<h3>${g[1]}</h3><p>${g[5]}</p><dl style="grid-template-columns:1fr"><dd>${(g[0]==='d'?S:F.filter(f=>f[1]===g[0])).map(x=>tag(x[0],0)).join('')}</dd></dl>${g[0]==='d'?'':`<div class="lk"><a class="p" href="#g-${g[0]}">看這組的說明</a></div>`}`:k?body(k):'<p>滑過圖上的點，看它會用到哪些資料。</p><p>點一組，看裡面有哪些功能。</p><dl style="grid-template-columns:1fr"><dt>可以先看這幾個</dt><dd>'+['n5','a4','C'].map(k=>tag(k,0)).join('')+'</dd></dl>';$('dt').scrollTop=0;window.wb&&wb($('dt'))};
 // 畫線
 const star=[...Array(70)].map((_,i)=>[rnd(i),rnd(i+90),rnd(i+200)]);
 const bez=(a,b)=>{const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y;return[mx-dy*.12,my+dx*.12]};
@@ -186,50 +233,78 @@ $('tb').innerHTML=S.map(s=>`<li><b>${s[1]}</b><p>${s[2]}<small>${ed(s)}</small><
 // 詳細功能：代號、版面、怎麼用、注意、畫面
 const X={n:[
 ['n1','big','掃門口的 QR code，確認最上面是自己所在的地點，再按「我需要協助」。','沒有接下去按就不會通知任何人。每種空間的插圖不一樣，方便確認有沒有掃錯。','p-home,p-DEMOclass1,p-DEMOstudio'],
-['n2','h','輸入 4 位數字，輸完會自動確認。','輸錯時會說還可以試幾次。預設連續輸錯 5 次會鎖定 5 分鐘，整個地點都會鎖。同一支手機輸過一次，換密碼之前不用再輸入。','p-pin'],
+['n2','h','輸入 4 位數字，輸完會自動確認。','預設連續輸錯 5 次，這個地點會鎖 5 分鐘。同一支手機輸過一次，換密碼前不用再輸入。','p-pin'],
 ['n3','h','點選問題，例如「麥克風」或「電腦」。不確定就選「其他」，按錯了可以按「返回」。','15 秒沒有選，會直接送出求助。','p-pick'],
 ['n4','big','照手機上的步驟檢查。好了就按「問題解決了」，不行就按「仍需協助，送出」。','看到步驟時還沒有通知值班人員，要按紅色按鈕才會送出。自己解決的，統計會記成「自行排除」。','p-tip,p-solved'],
-['n5','big','送出後停在這個畫面就好，狀態會自動更新。等太久時，最上面會請你直接打電話。','「通常幾分鐘內」是用最近的處理紀錄算的，紀錄太少時不會顯示。同一間已經有人送出時，其他人掃了會看到同一個進度。','p-sent,p-late,p-other'],
-['n6','h','按「更改類型」重新選一次；按「取消求助」會再確認一次。','只有送出求助的那支手機可以改類型。改了不用重新排隊，值班人員會收到更正通知。','p-recat,p-ask'],
+['n5','big','送出後停在這個畫面就好，狀態會自動更新。等太久時，最上面會請你直接打電話。','「通常幾分鐘內」是用最近的處理紀錄算的，紀錄太少就不顯示。其他人掃同一間，會看到同一個進度。','p-sent,p-late,p-other'],
+['n6','h','按「更改類型」重選；按「取消求助」會先確認。','只有送出求助的那支手機可以改類型。改了不用重新排隊，值班人員會收到更正通知。','p-recat,p-ask'],
 ['n7','h','有人出發後，畫面會自己變成綠色；處理完會顯示「工作人員已處理」。','剛處理完 30 秒內不能再送出，避免連續誤按。','p-going,p-done'],
-['n8','t','不能送出求助時，直接打畫面上的電話。','下班前已經送出的求助不受影響。停用的地點重新打開後，原本的 QR code 就能再用。','p-closed,p-stop'],
-['n9','t','手機不是中文時，會自動顯示英文，也可以按右上角切換。','深色模式由管理者決定要自動或固定。','p-en,p-dark'],
+['n8','t','不能送出時，直接打畫面上的電話。','下班前已經送出的求助不受影響。停用的地點重新打開後，原本的 QR code 就能再用。','p-closed,p-stop'],
+['n9','t','手機不是中文時，會自動顯示英文，也可以按右上角切換。','要自動或固定，由管理者決定。','p-en,p-dark'],
 ['n10','t','網路恢復後會自動重試，也可以按「重新連線」，確認有沒有送出。','還是連不上，就打頁面下方的電話。','p-off']],
 a:[
 ['a2','big','停在「監看」就好，大約每 4 秒自動更新。最上面那一塊是等最久、還沒有人去的，下面列出所有地點。','等超過 30 分鐘會標示「等候過久」。電腦要開聲音，不要進入睡眠。','o-many'],
-['a1','h','輸入帳號和密碼。同一台電腦 30 天內不用再登入。','連續輸錯 5 次會鎖 15 分鐘，同一天再鎖，時間會加倍。公用電腦用完請按「登出」。','o-login'],
-['a3','h','到「設定」的「通知」打開。響鈴每 15 秒一次，直到有人按「我去處理」。可以調音量，先按「試聽」。','每台電腦各自設定。桌面通知可能被 Chrome 擋下，不要只靠它。辦公頁縮小或被蓋住太久，瀏覽器會讓它變慢，值班時最好單獨開一個視窗。','o-notify'],
+['a1','h','輸入帳號和密碼。30 天內不用再登入。','連續輸錯 5 次會鎖 15 分鐘，同一天再鎖，時間會加倍。公用電腦用完請按「登出」。','o-login'],
+['a3','h','在「設定」的「通知」打開，按「試聽」調音量。每 15 秒響一次，直到有人按「我去處理」。','每台電腦各自設定。桌面通知可能被 Chrome 擋下，不要只靠它。辦公頁縮小或被蓋住太久，瀏覽器會讓它變慢，值班時最好單獨開一個視窗。','o-notify'],
 ['a4','big','出發前按「我去處理」。整塊會變成綠色並顯示名字，現場的手機同時更新。','臨時走不開，按「取消前往」，會回到等待中。別人已經接手時，可以按「改由我去」。','o-going'],
 ['a5','h','處理完按「已處理」。沒有人按「我去處理」就直接按時，會先確認一次。','一定要按，不然那一間不能再求助。忘了按，超過 6 小時又過了午夜會自動結案。','o-idle'],
-['a6','h','不用操作。預設每 5 分鐘再通知一次，直到有人接手。','只在服務時間提醒。手機頁和辦公頁都沒開時，要另外加一個定時檢查，做法寫在安裝教學。','x-again'],
+['a6','h','不用操作。每 5 分鐘通知一次，直到有人接手。','只在服務時間提醒。手機頁和辦公頁都沒開時，要另外加一個定時檢查，做法寫在安裝教學。','x-again'],
 ['a7','big','信件標題就看得到是哪一間、什麼問題。Teams 會傳到指定的頻道，有人前往或取消前往時也會再傳。','同一個地點，每小時最多各通知 10 次。Google 帳號每天能寄的信有上限。','x-note']],
 g:[
 ['g1','big','選「本月」「近 3 個月」「年度」或自訂日期，也可以只看一個地點。下面會畫出每月件數，看得出哪個月特別忙。','自訂期間一次最多一年。「平均回應時間」從送出求助算到有人按「我去處理」，沒按的不列入。','o-stats'],
-['g2','h','在統計往下捲。點左邊的地點，右邊會換成那一間的問題排行。','「看完提示就解決」的次數分開列，不算在求助件數裡。','o-stats2'],
-['g3','h','先選好期間和地點，再按「匯出 Excel」或「下載 PDF 報表」。','PDF 選全部地點，每個空間一張圓餅圖；選一個地點，會列出完整的問題排行。Excel 分成總覽、求助件數和問題類型。','x-pdf'],
-['g4','h','在統計最下面。同一天的同類事件會合併，只算次數。','只留近 30 天。看到「通知失敗」，請到「設定」檢查信箱或 Teams 網址。','o-events'],
-['g5','h','打開試算表的「求助紀錄」，在「處理說明」寫怎麼處理的，例如「更換麥克風線」。','「結果」有四種：已處理、使用者取消、自行排除、逾時未結案。其他欄位由系統寫入，不要改。','x-case'],
+['g2','h','在統計往下捲。點左邊的地點，看那一間的排行。','「看完提示就解決」的分開算，不列入求助件數。','o-stats2'],
+['g3','h','選好期間和地點。要明細按「匯出 Excel」，要報表按「下載 PDF 報表」。','PDF 選全部地點，每個空間一張圓餅圖；選一個地點，會列出完整的問題排行。Excel 分成總覽、求助件數和問題類型。','x-pdf'],
+['g4','h','在統計最下面。同一天的同類事件會合併計算。','只留近 30 天。看到「通知失敗」，請到「設定」檢查信箱或 Teams 網址。','o-events'],
+['g5','h','打開試算表的「求助紀錄」，在「處理說明」寫怎麼處理的，例如「更換麥克風線」。','「結果」分成已處理、使用者取消、自行排除、逾時未結案。其他欄位不要自己改。','x-case'],
 ['g6','big','打開試算表的「設定紀錄」，看時間、改了什麼、改之前和之後的內容，以及操作的人。','兩個人同時改同一項時，後儲存的人會先看到提醒，不會直接蓋掉。','x-chg']],
 s:[
-['s1','big','按「新增地點」，輸入名稱、選空間類型，問題選項和排錯步驟會自動帶入。改完按「儲存」。','改名不會影響已經印好的 QR code。不用的地點可以停用，掃了會看到「暫停使用」。問題選項最多 10 個，歡迎提示會顯示在手機首頁。','o-rooms'],
+['s1','big','按「新增地點」，輸入名稱、選空間類型，問題選項和排錯步驟會自動帶入。改完按「儲存」。','改名不影響已經印好的 QR code。停用的地點，掃了會看到「暫停使用」。問題選項最多 10 個。','o-rooms'],
 ['s2','h','到「分享」按「下載 QR code」，印出來貼在門口。也可以複製連結傳給別人。','換門口密碼不用重印。程式更新時不要新增部署，不然網址會變，QR code 就失效了。','o-share'],
-['s3','h','選模式：無密碼、全手動、半自動（按一下換一組）、全自動（每天換一組）。','一換密碼，手機都要重新輸入，門口貼的也要一起換。','o-pw'],
+['s3','h','選模式：無密碼、全手動、半自動（按一下換一組）、全自動（每天換一組）。','換密碼後，手機要重新輸入，門口貼的也要換。','o-pw'],
 ['s5','big','選「指定時間」，勾選星期、填開始和結束時間。再按「選擇休息日期」，在月曆上點選或拖過好幾天。','可以一次選好一年內的日期，過去的日期會自動清掉。沒有指定時間，就是全天都能求助。','o-cal'],
-['s4','h','選地點，在每種問題按「修改」，一行寫一個步驟。','按「改回系統建議」可以恢復。沒寫的會顯示共用步驟。關掉「自行排錯」，選完問題就直接送出。','o-self'],
+['s4','h','選地點，在每種問題按「修改」，一行寫一步。','按「改回系統建議」可以恢復。沒寫的會顯示共用步驟。關掉「自行排錯」，選完問題就直接送出。','o-self'],
 ['s6','h','打開 Email 和 Teams，填信箱（最多 5 個）或貼上頻道的網址，再按「傳送測試」。','響鈴和桌面通知只對這台電腦有效。Teams 網址拿到的人都能傳訊息，不要貼在公開的地方。','o-notify'],
-['s7','h','改密碼錯誤上限、鎖定時間、冷卻時間、等候過久和再次提醒的分鐘數。','再次提醒填 0 就不提醒。改亂了，按「填入預設值」再儲存。','o-sec'],
-['s8','h','貼上標誌的圖片連結，填單位名稱和聯絡方式，頁面會先預覽，儲存後才套用。不想改了，按「放棄變更」。','標誌放在雲端硬碟時，要先開共用；深色模式可以另外放一張。聯絡方式在斷線或鎖定時也會用到，記得填電話。','o-look'],
+['s7','h','改密碼錯誤上限、鎖定時間、冷卻時間、等候過久和再次提醒的分鐘數。','再次提醒填 0 就不提醒。「填入預設值」可還原。','o-sec'],
+['s8','h','貼上標誌的圖片連結，填單位名稱和聯絡方式。先預覽，儲存後才套用；不改就按「放棄變更」。','標誌放雲端硬碟要先開共用，深色模式可以另放一張。記得填電話，斷線或鎖定時會用到。','o-look'],
 ['s9','h','在設定頁右上角勾選「顯示英文欄位」，灰色字是自動翻譯，要改就直接輸入。','自己填的優先。清空就恢復自動翻譯。','o-en'],
 ['s10','h','在試算表上方的選單按「舉手」，選「新增帳號」或「重設帳號密碼」。','試算表格式跑掉時，同一個選單有「整理版面」。停用帳號，把「啟用」改成「否」。有人離職或調動，當天就要停用。能編輯試算表的人就能新增帳號，不要隨便分享。','x-user'],
 ['s11','big','在「危險區」選日期，系統會先說會刪幾筆，再確認一次才刪除。','辦公頁不能復原，統計數字也會跟著減少。刪錯了，要到試算表的「版本記錄」找回。處理中的求助不會刪。','o-clear']]};
 // 權限：項目、使用者、值班人員、管理者
-const P=[['送出求助、查看進度',1,1,1],['更改自己送出的問題類型',1,1,1],['取消求助',1,1,1],['監看所有地點',0,1,1],['我去處理、已處理',0,1,1],['改由自己前往',0,1,1],['統計、異常紀錄',0,1,1],['下載 PDF 報表和 Excel',0,1,1],['下載 QR code、複製連結',0,1,1],['自己電腦的響鈴和桌面通知',0,1,1],['地點、問題選項、排錯步驟',0,0,1],['門口密碼',0,0,1],['服務時間、休息日期',0,0,1],['Email 和 Teams 通知',0,0,1],['次數和時間',0,0,1],['外觀、英文內容',0,0,1],['清除求助紀錄',0,0,1]],R=['使用者','值班人員','管理者'];
-const rs=i=>{$('rp').innerHTML=R.map((r,k)=>`<button data-i="${k}" aria-pressed="${k===i}">${r}　${P.filter(p=>p[k+1]).length} 項</button>`).join('');$('rl').innerHTML=P.map(p=>{const y=p[i+1];return`<li class="${y?'':'no'}"><i></i><span>${p[0]}${y?'':'<span class="mu">（不能用）</span>'}</span></li>`}).join('')};rs(1);$('rp').onclick=e=>{const b=e.target.closest('[data-i]');if(b){rs(+b.dataset.i);$('rp').children[+b.dataset.i].focus({preventScroll:true})}};
-// 卡片裡的畫面：放大幾倍、從左邊和上面多少開始看
-const Z={'a1':[2.3,.29,.04],'a3':[1.75,.26,.5],'a5':[1.35,.05,.1],'a6':[1.9,.49,.03],'g2':[1.85,.05,.02],'g3':[2,.05,.03],'g4':[1.15,.04,.38],'g5':[1.45,.3,.07],'g6':[1.3,0,0],'s2':[1.65,.045,.125],'s3':[1.65,.25,.09],'s4':[1.65,.25,.09],'s6':[1.65,.25,.09],'s7':[1.65,.25,.08],'s8':[1.6,.05,.23],'s9':[1.65,.255,.1],'s10':[1.6,0,0]};
-const im=x=>{const p=x[4].startsWith('p-'),z=Z[x[0]],st=z?`style="width:${z[0]*100}%;margin:${-z[2]*z[0]*65}% 0 0 ${-z[1]*z[0]*100}%"`:'';return`<div class="im${p?' f':z?' z':''}${/^x-(note|chg)/.test(x[4])?' lo':''}">${x[4].split(',').map(k=>`<img src="site/${k}.webp" alt="系統畫面：${ft(x[0])[2]}" loading="lazy" decoding="async" ${st} ${p?'width="585" height="1170"':'width="1680" height="1092"'}>`).join('')}</div>`};
-const G4=G.slice(0,4),card=x=>`<article class="${x[1]}" id="f-${x[0]}"><h3>${ft(x[0])[2]}</h3><p>${ft(x[0])[3]}</p><dl><dt>怎麼用</dt><dd>${x[2]}</dd><dt>注意</dt><dd>${x[3]}</dd></dl>${im(x)}</article>`;
+const P=[["監看所有地點",1,1],
+["我去處理、取消前往、已處理",1,1],
+["改由自己前往",1,1],
+["統計、異常紀錄",1,1],
+["下載 PDF 報表和 Excel",1,1],
+["下載 QR code、複製連結",1,1],
+["自己電腦的響鈴和桌面通知",1,1],
+["地點、問題選項、排錯步驟",1,0],
+["門口密碼",1,0],
+["Email 和 Teams 通知",1,0],
+["服務時間、休息日期",1,0],
+["密碼鎖定、提醒時間",1,0],
+["外觀、英文內容",1,0],
+["清除求助紀錄",1,0]],U=['送出求助、查看進度','更改自己送出的問題類型','取消求助'].map(x=>[x,0,0,1]),R=['管理者','值班人員','使用者'];
+const rs=i=>{const L=k=>k===2?U:P;$('rp').innerHTML=R.map((r,k)=>`<button data-i="${k}" aria-pressed="${k===i}">${r}　${L(k).filter(p=>p[k+1]).length} 項</button>`).join('');$('rl').innerHTML=L(i).map(p=>{const y=p[i+1];return`<li class="${y?'':'no'}"><i></i><span>${p[0]}${y?'':'<span class="mu">（不能用）</span>'}</span></li>`}).join('');window.wb&&wb($('rl'))};rs(1);$('rp').onclick=e=>{const b=e.target.closest('[data-i]');if(b){rs(+b.dataset.i);$('rp').children[+b.dataset.i].focus({preventScroll:true})}};
+// 卡片裡的畫面：完整顯示，點一下放大
+const CR={"a2":["c-a2",1680,996],"a1":["c-a1",920,1000],"a3":["c-a3",1680,900],"a4":["c-a4",1680,944],"a5":["c-a5",1680,1034],"a6":["c-a6",1680,520],"a7":["c-a7",1680,520],"g1":["c-g1",1680,972],"g2":["c-g2",1680,606],"g4":["c-g4",1680,460],"g6":["c-g6",1000,440],"s1":["c-s1",1680,758],"s2":["c-s2",1680,840],"s3":["c-s3",1680,306],"s5":["c-s5",1380,1092],"s4":["c-s4",1500,940],"s7":["c-s7",1680,752],"s8":["c-s8",1680,900],"s9":["c-s9",1680,808],"s10":["c-s10",1060,420],"s11":["c-s11",920,450],"s6":["c-a3",1680,900]};
+const im=x=>{const p=x[4].startsWith('p-'),c=CR[x[0]];return`<div class="im${p?' f':''}">${(c?[c[0]]:x[4].split(',')).map(k=>`<button type="button" data-z aria-label="放大畫面：${ft(x[0])[2]}"${c&&c[1]<1400?` style="max-width:${c[1]*.62|0}px"`:''}><img src="site/${k}.webp" alt="系統畫面：${ft(x[0])[2]}" loading="lazy" decoding="async" width="${p?585:c?c[1]:1680}" height="${p?1170:c?c[2]:1092}"></button>`).join('')}</div>`};
+const GD={"n1":"9s1","n2":"9s5","n3":"9s1","n4":"9s2","n5":"9s3","n6":"9s9","n7":"9s3","n8":"9s10","n9":"9s6","n10":"9s8","a1":"7s1","a2":"10s1","a3":"10s5","a4":"10s2","a5":"10s2","a6":"10s3","a7":"10s4","g1":"11s1","g2":"11s2","g3":"11s3","g4":"11s2","g5":"13s1","g6":"13s3","s1":"12s2","s2":"11s4","s3":"12s4","s4":"12s5","s5":"12s6","s6":"12s3","s7":"12s7","s8":"12s1","s9":"12s2","s10":"13s2","s11":"12s8"},G4=G.slice(0,4),card=x=>`<article class="${x[1]}" id="f-${x[0]}"><h3>${ft(x[0])[2]}</h3><p>${ft(x[0])[3]}</p><dl><dt>怎麼用</dt><dd>${x[2]}</dd><dt>注意</dt><dd>${x[3]}</dd></dl><a href="install-guide/index.html#e${GD[x[0]]}" aria-label="${ft(x[0])[2]}：看操作步驟">看操作步驟</a>${im(x)}</article>`;
 $('gs').innerHTML=G4.map(g=>`<section class="gp" id="g-${g[0]}" style="--c:var(--g-${g[0]})"><h2><i></i>${g[1]}</h2><p>${g[5]}</p><div class="fc">${X[g[0]].map(card).join('')}</div></section>`).join('');
 $('sn').innerHTML=G4.map(g=>`<div data-k="${g[0]}" style="--c:var(--g-${g[0]})"><a class="gh" href="#g-${g[0]}">${g[1]}<em>${g.n}</em></a><div>${X[g[0]].map(x=>`<a href="#f-${x[0]}">${ft(x[0])[2]}</a>`).join('')}</div></div>`).join('');
-$('gj').innerHTML=G4.map(g=>`<a href="#g-${g[0]}">${g[1]}</a>`).join('');const pa=$('ln').firstElementChild,ar=Q('#gs article'),sa=Q('#sn div>div>a');let cur=-1;const link=()=>{if(innerWidth<=860)return;const o=$('feat').getBoundingClientRect();if(o.bottom<0||o.top>innerHeight)return;let i=0;ar.forEach((a,k)=>{const r=a.getBoundingClientRect();if(r.top<innerHeight*.42&&(k===0||r.top>ar[i].getBoundingClientRect().top+4))i=k});const hk=ar.findIndex(a=>'#'+a.id===location.hash);if(hk>=0&&Math.abs(ar[hk].getBoundingClientRect().top-ar[i].getBoundingClientRect().top)<4)i=hk;if(i!==cur){cur=i;sa.forEach((a,k)=>a.classList.toggle('on',k===i));const gk=ar[i].closest('.gp').id.slice(2);Q('#sn [data-k]').forEach(d=>d.classList.toggle('op',d.dataset.k===gk));$('ln').style.setProperty('--c',`var(--g-${gk})`)}const s=sa[i].getBoundingClientRect(),a=ar[i].getBoundingClientRect(),x1=s.right+3-o.left,y1=s.top+s.height/2-o.top,x2=ar[0].getBoundingClientRect().left-o.left,y2=Math.min(Math.max(a.top+54,110),a.bottom-30)-o.top;pa.setAttribute('d',`M${x1} ${y1} L${x2} ${y2}`)};addEventListener('scroll',link,{passive:true});addEventListener('resize',link);addEventListener('hashchange',link);link();
-}</script></body></html>
+$('gj').innerHTML=G4.map(g=>`<a href="#g-${g[0]}">${g[1]}</a>`).join('');const ar=Q('#gs article'),sa=Q('#sn div>div>a');let cur=-1;const link=()=>{if(innerWidth<=860)return;const o=$('feat').getBoundingClientRect();if(o.bottom<0||o.top>innerHeight)return;let i=0;ar.forEach((a,k)=>{const r=a.getBoundingClientRect();if(r.top<innerHeight*.42&&(k===0||r.top>ar[i].getBoundingClientRect().top+4))i=k});const hk=ar.findIndex(a=>'#'+a.id===location.hash);if(hk>=0&&Math.abs(ar[hk].getBoundingClientRect().top-ar[i].getBoundingClientRect().top)<4)i=hk;if(i!==cur){cur=i;sa.forEach((a,k)=>a.classList.toggle('on',k===i));const gk=ar[i].closest('.gp').id.slice(2);Q('#sn [data-k]').forEach(d=>d.classList.toggle('op',d.dataset.k===gk))}};addEventListener('scroll',link,{passive:true});addEventListener('resize',link);addEventListener('hashchange',link);link();
+// 放大畫面、回到最上面
+const zm=$('zm'),zi=zm.querySelector('img');$('gs').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const i=b.querySelector('img');zi.src=i.getAttribute('src');zi.alt=i.alt;zm.classList.toggle('w',i.width>i.height);zm.showModal();zm.scrollTo(0,0)});zm.onclick=()=>zm.close();
+addEventListener('scroll',()=>$('up').classList.toggle('on',scrollY>innerHeight*.7),{passive:true});$('up').onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+}</script><style>[data-w]{word-break:keep-all;overflow-wrap:anywhere}p,[data-w]:not(h1,h2,h3,b,.n *){text-wrap:wrap}body{text-spacing-trim:trim-start}c-l.f{white-space:nowrap}c-l.f wbr{display:none}c-l.b:after{content:"\A";white-space:pre}</style><script>/* 中文換行：一句放得下就整句換行，只在標點後面斷；一句比一行長時，才在詞和詞之間斷開 */
+(()=>{if(!window.Intl||!Intl.Segmenter)return;const sg=new Intl.Segmenter('zh-Hant',{granularity:'word'}),H=/[\u3400-\u9fff]/,HH=/[\u3400-\u9fff].*[\u3400-\u9fff]/,mine=new WeakSet,
+J='貼好 都已貼好 都能改 多久 每一 開機 正確 開啟 轉到 軟體 幻象電源 錄音軟體 提詞機 借用人 申請單位 辦法章程 紙本申請單 借用單 申請單 申請頁 管理員 承辦人 工讀生 試算表 工作表 器材 編號 歸還 配件 逾期 點收 點交 代訂 預訂 後台 網址 辦法 章程 盤點 校內 分機 紙本 簽章 序號 財產 重印 取件 首頁 頁尾 頁首 按鈕 欄位 初始化 部署 授權 貼上 存檔 深色 淺色 截圖 自己 看得到 找得到 看不到 找不到 還沒 不用 不能 不會 不是 才能 就能 就會 就是 也能 也會 也可以 都能 都會 可以 一次 一張 一台 一個 每台 每一台 哪一台 幾台 幾張 這張 那台 這裡 哪裡 裡面 上方 下方 右上角 左上角 左下角 右下角 左邊 右邊 當天 隔天 上架 下架 手機版 深色模式 甘特圖 申請人 去背 勾選 借走 借出 借出中 還回來 抽回來 點回 貼回來 接到 下半部 上半部 修改 資料 剩下 一起 直接 重新 現成 還給 送出 撥打 換人 填上 未還 色塊 限借 財產編號 加借 加入 系統 掉電話 週末 不開放 筆記本 辦公室 清掉 補上 補齊 看是誰 一年內 最近 只剩 只要 只有 只看 只會 也看 舊版 拿不掉 還能 出現 簡稱 另存 忘了 另一頁 另一份 自己的 自己填 別人 用到 同一張 同一個 這一頁 那一頁 那一類 收到 之後 之前 未來 每次 每種 每項 每單 每天 每小時 哪張單 被哪張單 那張單 這張單 點色塊 可以列印 還沒還 最高管理員 借之前 常一起借 還能借幾台 依器材 處理完 代還時 改借 就能改 就不能改 跟著手機 打開 系所 附帶 舉手 值班人員 工作人員 使用者 管理者 求助紀錄 求助 門口密碼 問題選項 問題類型 排錯步驟 自行排錯 自行排除 逾時未結案 處理說明 休息日期 服務時間 辦公頁 手機頁 響鈴 桌面通知 監看 哪一間 那一間 這一間 沒有人 有人 我去處理 已處理 取消前往 改由我去 正在前往 現場 地點 空間 等候過久 再次提醒 設定紀錄 異常紀錄 系統建議 改回 恢復 暫停使用 重新連線 網路中斷 更改類型 取消求助 仍需協助 問題解決了 直接送出 系統儲存區 門口 掃描 語音 一間 另放一張 換一組 每天換 回到 等待中 忘記按 沒人接手 傳送測試 頻道 試聽 音量 建立副本 版本記錄 公開站 平均回應時間 件數 匯出 報表 圓餅圖 排行 打得開 副本 錄音間 攝影棚 教室'.split(' ').sort((a,b)=>b.length-a.length),
+TAIL=/^[的了嗎呢吧著過們裡上下中後前時]$/,HEAD=/^[不沒也都就才再要會能可很最每第這那哪各把被請並或和與在從到用按選填改看]$/;
+const cut=s=>{const b=new Set;for(const x of sg.segment(s))b.add(x.index);b.delete(0);for(let i=0;i<s.length;i++){const w=J.find(w=>s.startsWith(w,i));if(w){for(let k=1;k<w.length;k++)b.delete(i+k);b.add(i+w.length);if(i)b.add(i);i+=w.length-1}}
+let a=[...b].filter(i=>i>0&&i<s.length).sort((x,y)=>x-y),o=[];let p=0;for(let n=0;n<a.length;n++){const i=a[n],e=a[n+1]??s.length,L=s.slice(p,i),R=s.slice(i,e);if(!(H.test(s[i-1])&&H.test(s[i])))continue;if(TAIL.test(R)||(HEAD.test(L)&&L.length===1))continue;o.push(i);p=i}const q=[];s.replace(/「[^」]{1,6}」/g,(m,i)=>{q.push([i,i+m.length])});return o.filter(i=>!q.some(([a,b])=>i>a&&i<b)&&s.slice(i).split(/[，。；：？！]/)[0].replace(/[^\u3400-\u9fff\w]/g,'').length>3)};
+/* 依標點分句，括號和引號裡的標點不算 */const parts=s=>{const o=[];let d=0,p=0;for(let i=0;i<s.length;i++){const h=s[i];if('「『（('.includes(h))d++;else if('」』）)'.includes(h))d--;else if(d<1&&'，。；：？！'.includes(h)){while('，。；：？！'.includes(s[i+1]||' '))i++;if(i<s.length-1){o.push(i+1);p=i}}}return o};
+const fit=e=>{const c=getComputedStyle(e);let b=e;while(b&&getComputedStyle(b).display==='inline')b=b.parentElement;const k=getComputedStyle(b),w=b.clientWidth-parseFloat(k.paddingLeft)-parseFloat(k.paddingRight);if(w<1)return;const L=[...e.children].filter(x=>x.localName==='c-l');L.forEach(x=>{x.classList.remove('b');x.classList.add('f')});const W=L.map(x=>x.getBoundingClientRect().width/(x.offsetWidth?x.getBoundingClientRect().width/x.offsetWidth:1));L.forEach((x,i)=>x.classList.toggle('f',W[i]<=w+1));
+/* 行數最少的前提下，優先在句號後面換行 */if(e!==b||[...e.childNodes].some(x=>x.localName!=='c-l'))return;const n=L.length,D=[0],Q=[];for(let j=1;j<=n;j++){D[j]=1e9;let t=0;for(let i=j-1;i>=0;i--){t+=W[i];if(t>w+1&&i<j-1)break;const end=/[。；？！]$/.test(L[j-1].textContent),v=D[i]+1000*Math.max(1,Math.ceil(t/w-.001))+(j<n&&!end?60:0)+(j<n?20*(1-Math.min(1,t/w))**2:0);if(v<D[j]){D[j]=v;Q[j]=i}}}for(let j=Q[n];j>0;j=Q[j])W[j]<=w+1&&W[j-1]<=w+1&&L[j-1].classList.add('b')};
+const ro=new ResizeObserver(E=>E.forEach(x=>(x.target._c||[x.target]).forEach(e=>e.isConnected&&fit(e)))),watch=e=>{let b=e;while(b.parentElement&&getComputedStyle(b).display==='inline')b=b.parentElement;(b._c??=new Set).add(e);ro.observe(b);fit(e)};document.fonts?.ready.then(()=>document.querySelectorAll('c-l').forEach(x=>x.previousElementSibling?.localName==='c-l'||fit(x.parentElement)));
+const one=t=>{const e=t.parentElement;if(!e||mine.has(t)||!HH.test(t.data)||t.data.length<7||e.closest('script,style,svg,nav,textarea,pre,code,[contenteditable]')||/flex|grid/.test(getComputedStyle(e).display))return;const s=t.data.replace(/(\d|AI|Google|Apps Script|Teams|PDF|QR code) (?=[\u3400-\u9fff])/g,'$1\u00a0').replace(/([\u3400-\u9fff]) (?=\d)/g,'$1\u00a0').replace(/」(?=[\u3400-\u9fff]{1,3}$)/,'」\u2060').replace('Gemini Notebook','Gemini\u00a0Notebook'),c=cut(s),f=document.createDocumentFragment();const P=parts(s),B=[...new Set([...c,...P,s.length])].sort((a,b)=>a-b);let p=0,g=P.length?document.createElement('c-l'):f;for(const i of B){const x=document.createTextNode(s.slice(p,i));mine.add(x);g.append(x);if(P.includes(i)){f.append(g);g=document.createElement('c-l')}else if(i<s.length)g.append(document.createElement('wbr'));p=i}if(g!==f)f.append(g);e.setAttribute('data-w','');t.replaceWith(f);if(P.length)watch(e)};
+const all=r=>{if(r.nodeType===3)return one(r);if(r.nodeType!==1)return;const w=document.createTreeWalker(r,4),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(one)};
+all(document.body);new MutationObserver(M=>M.forEach(m=>m.addedNodes.forEach(n=>n.isConnected&&all(n)))).observe(document.body,{childList:true,subtree:true});dispatchEvent(new Event('resize'))})()</script></body></html>

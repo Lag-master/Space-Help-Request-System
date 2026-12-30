@@ -6,9 +6,9 @@
 
 - **系統介紹**：<https://lag-master.github.io/Space-Help-Request-System/>
 - **結構與功能**：<https://lag-master.github.io/Space-Help-Request-System/structure.html>
-  資料存在哪裡、誰可以做什麼，以及 34 項功能怎麼用，每一項都有畫面（資料皆為虛構）。
+  資料存在哪裡、誰可以做什麼，以及 34 項功能怎麼用，每一項都有畫面和操作步驟（資料皆為虛構）。
 - **安裝教學**：<https://lag-master.github.io/Space-Help-Request-System/install-guide/>
-  從零安裝約 30 分鐘，後半段說明每個功能的用法和注意事項。
+  從零安裝約 30 分鐘。共 14 集，一步一步標出要按哪裡：前 8 集是安裝，後面是功能教學和更新、交接。
 
 ![舉手｜空間協助系統](site/cover.jpg)
 
